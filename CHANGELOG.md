@@ -1,0 +1,29 @@
+# Changelog
+
+## 0.6.0 (beta)
+
+- Renamed from ForeverComfort to **ForeverButRetail** (folders `ForeverButRetail`, `ForeverButRetail_*`; chat command `/fbr`, `/comfy` still works).
+  Updating from ForeverComfort: delete the old `ForeverComfort*` folders; settings start fresh unless copied over.
+- Retail art for Blizzard windows (character, merchant, quest, mail, trainer, professions …), average item level in the character frame.
+- XP bar text with percent ("XP: 11,737 / 34,000 (34%)"), Retail frame for XP and reputation bar.
+- Gather: skill range of the zone on the world map (ores, herbs, fishing) for your professions.
+- Less CPU: shared event dispatcher fast path, minimap pins only update when something moved.
+
+## 0.5.0 (beta)
+
+- New extension **Merchant**: auto repair (guild bank first), sell grey items, fast auto loot – each switchable.
+- Journal: the **9 new Forever dungeons** (levels, zones, bosses and tips where known, Retail artwork),
+  new **Quests** tab with keys/attunements and dungeon quests, prequest chains and progress (quest IDs checked
+  against the server; unknown ones are hidden).
+- Talents: paths for **Mage** and **Warlock** (point split from common Forever leveling guides).
+- Respect other UI add-ons (ElvUI, Bartender, Bagnon, SexyMap, TipTac …): parts they take over stay untouched.
+- Fixes: quest icons after scrolling, blocked-action logging for extensions.
+
+## 0.4.0 (first public test version)
+
+- Base: Retail look for action bars, unit frames, cast bar, minimap and bags; settings in Blizzard's
+  options (Esc → Options → AddOns → ForeverButRetail).
+- First-start setup: Retail Edit Mode layout and comfort settings only with your OK, undo in the options.
+- Quest trackers (e.g. Questie) are kept clear of the right action bars.
+- Extensions: Journal (dungeons, bosses, loot, tips, entrances, boss tooltips), Talents (paths and own plan),
+  Trainer, LevelUp, Gather, Quests, Tooltips, ItemLevel, FlightTimer.

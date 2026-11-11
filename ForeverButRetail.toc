@@ -1,0 +1,44 @@
+## Interface: 16001
+## Title: ForeverButRetail
+## Notes: Retail comfort and look for WoW Forever. Base addon: core, Retail look, setup.
+## Notes-deDE: Retail-Komfort und -Optik für WoW Forever. Basis: Core, Retail-Look, Einrichtung.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## IconTexture: Interface\Icons\INV_Misc_Wrench_01
+## Category: |cff66ccffForever|rButRetail
+## SavedVariables: ForeverButRetailDB
+## SavedVariablesPerCharacter: ForeverButRetailCharDB
+
+Locales\enUS.lua
+Locales\deDE.lua
+
+Core\Init.lua
+Data\RetailAtlas.lua
+Core\RetailArt.lua
+Core\Events.lua
+Core\Combat.lua
+Core\DB.lua
+Core\Modules.lua
+Core\MinimapButton.lua
+Core\Options.lua
+Core\Compat.lua
+Core\Slash.lua
+Core\SelfTest.lua
+Core\Startup.lua
+
+Modules\Bars\Bars.lua
+Modules\Bars\ButtonStyle.lua
+Modules\Bars\HudArt.lua
+
+Modules\Setup\Setup.lua
+Modules\Setup\LayoutExport.lua
+Modules\Setup\Comfort.lua
+Modules\Setup\TrackerAvoid.lua
+Modules\Setup\Wizard.lua
+
+Modules\Frames\Frames.lua
+Modules\Frames\Minimap.lua
+Modules\Frames\NineSlice.lua
+Modules\Frames\Bags.lua
+Modules\Frames\Windows.lua

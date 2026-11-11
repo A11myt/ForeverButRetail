@@ -1,0 +1,71 @@
+# Offene Fragen und Aufgaben
+
+Gesammelt während der Umsetzung. Antworten einfach darunter schreiben oder im Chat nennen.
+Erledigte Punkte nach `## Beantwortet` verschieben.
+
+## Testsession 1 (vor neuen Features – 40 getestet, 44 nur „Code fertig“)
+
+Reihenfolge so gewählt, dass möglichst viel auf einem Weg geprüft wird. Nach jedem Block `/reload` und kurz „Block X fertig“
+schreiben – Selbsttest, Dumps und Screenshot lese ich dann selbst (`tools/read-selftest.ps1`, `tools/screenshot.ps1`).
+Fehler zeigt BugSack; einfach „Fehler in Block X“ sagen, den Text lese ich aus der Datei.
+
+- **Block 0 – Vorbereitung:** ✔ erledigt (Retail-Dump 2026-11-08, Forever neu gestartet).
+- **Block A – Stadt, ohne Kampf (≈10 min):**
+  1. Chat: „ForeverButRetail v… geladen“, keine BugSack-Meldung.
+  2. ✔ Optionsfenster durchgeklickt (alt). Neu: `/fbr` öffnet Esc → Optionen → AddOns → ForeverButRetail – Unterseiten anklicken, einen Schalter umschalten.
+  3. Greifen/Wyvern an der Hauptleiste; Minimap (Ring, Kopfleiste, Knöpfe); Taschen öffnen (B) – kombiniert und einzeln.
+  4. Einheitenfenster: Spieler, Ziel, Begleiter, Gruppe (falls möglich); einen Zauber wirken (Zauberleiste).
+  5. `/fbr levelup` (Vorschau), `/fbr spec` (Spezialisierungs-Seite), Talentfenster (N) mit Pfad.
+- **Block B – Lehrer:** Klassenlehrer öffnen, ein paar Zeilen anklicken, Filter einmal umschalten, schließen, `/fbr trainer`.
+- **Block C – Draußen:** ein Kraut/Erz sammeln → `/fbr gather`, Weltkarte (M), Minimap; Quest annehmen/abgeben → `/fbr quests`, `/fbr quests debug`.
+- **Block D – Dungeon (wenn es passt):** einen Dungeon betreten (gern einen neuen Forever-Dungeon), Hinweis im Chat?
+  Einen Boss als Ziel → `/fbr journal debug`, nach dem Kill plündern → `/fbr journal`.
+  Wichtig: Geht Boss-Beute über ein Plünderfenster oder direkt in die Taschen? Nur mit Fenster lernt das Journal die Beute.
+- **Block E – Kampf:** ein paar Mobs, dabei `/fbr` öffnen/schließen – keine „Aktion blockiert“-Meldung.
+
+## Für dich zu tun (bringt die nächsten Module voran)
+
+1. **Andere Klassen einmal einloggen** – jeder Charakter einer anderen Klasse kurz einloggen, `/reload`, fertig.
+   Die Talents-Erweiterung liest dabei automatisch den echten Forever-Talentbaum aus. Ohne diesen Baum kann ich
+   für die Klasse keine Talent-Pfade bauen (Forever-Bäume sind neu gestaltet, Classic-Daten passen nicht).
+   Welche Klassen haben deine Charaktere? (Namen bitte nicht ins Repo schreiben.)
+3. **Quests testen:** `/fbr quests` öffnen; `/fbr quests debug` zweimal ausführen und sagen, ob „Questreihe gefunden“ vorkommt.
+   Eine Quest abgeben und den Nachfolger beim selben NPC annehmen → zeigt die Timeline 2 Schritte?
+5. **Talente:** Passen die Pfade (Heilig/Schutz/Vergeltung)? Die Wirkung der neuen Forever-Talente kenne ich nur aus den Namen –
+   wenn dir eine Wahl falsch vorkommt, nenne das Talent.
+
+## Zum Testen (ingame)
+
+6. **LevelUp:** Vorschau ist „nice“ ✔ – beim nächsten echten Level-Up kurz schauen, ob Talent- und Lehrer-Zeile stimmen.
+7. **Sound** beim Level-Up – gut oder anderer?
+8. **Bars im Retail-Stil:** Kommen Buttons, Effekte, Taschen, Mikromenü und XP-Leiste nah genug an Retail?
+
+## Entscheidungen (offen)
+
+
+## Beantwortet
+
+- Quests „!“-Knöpfchen → entfällt mit „What's Next“ (Code entfernt 2026-11-08).
+
+- Retail-Dump (2026-11-08) → erledigt: 3515 Atlanten.
+- Dungeon-Karten → gebaut, dann auf Nutzerwunsch komplett entfernt (2026-11-08).
+- Gather (2026-11-08) → Speichern und Minimap funktionieren; Wunsch: dezente farbige Ringe statt Symbol (umgesetzt).
+- Dungeon-Karten der neuen Forever-Dungeons → gibt es nirgends (Forever hat keine, Retail kennt die Dungeons nicht).
+- Wowhead-Daten → nicht automatisch abrufen (Nutzungsbedingungen + Projektregel); Listen kann der Nutzer in den Chat kopieren.
+
+- Trainer – weitere Klassen → alle Klassen (Bewertungen für die übrigen 8 Klassen werden gerade erstellt).
+- Quests / Journal → Ingame-Tests erledigt: kein Encounter Journal, keine Quest-Wegpunkte → Journal mit eigenen Daten + selbst gelernter Beute, Quests mit gelernter Timeline („What's Next“ später gestrichen).
+- Spezialisierung → Forever hat 1 Spec pro Klasse; Trainer nimmt den Talentbaum mit den meisten Punkten bzw. den gewählten Talent-Pfad.
+- Talente → Erweiterung „Talents“ wie Retail: 3 Presets, Anfänger-Pfad, Hervorhebung, „Nach Pfad verteilen“ (ingame bestätigt: „das sieht gut aus“).
+- Architektur → Basis (Core + Retail-Look + Setup) + Erweiterungen als eigene Addons in der Liste.
+- Setup – Fonts → **egal**, entfällt; höchstens im Quest-Modul prüfen, falls es dort anders aussieht.
+- Setup – Begrüßung → **ja**, kurze Zusammenfassung im Chat statt Assistent (umgesetzt).
+- Retail-Layout → **automatisch anwenden**, kein manueller Import (umgesetzt per `C_EditMode`, AGENTS.md angepasst). Positionen bestätigt: „sieht clean aus“.
+- Level-Up-Fenster: groß, RPG-Stil, mit Sound, nicht genau mittig → umgesetzt (oberes Drittel), mit X, nicht verschiebbar.
+- Retail-Look: Stein-Hintergrund und Greifen weg → bestätigt; Retail-Stil statt flacher Buttons → originale Retail-Grafik aus dem Client.
+- Bars – was noch? → selbst entschieden nach Retail-Vorbild, alles einzeln abschaltbar unter `/fbr`.
+- Zauber-Empfehlungen nach Spezialisierung → eigenes Modul „Trainer“.
+- Gather → Karte + Minimap. Punkte aus Höhlen/Unterkarten erscheinen auch auf der Zonenkarte (nicht auf Kontinentkarten, zu voll) – selbst entschieden 2026-11-07.
+- Name → **ForeverButRetail**.
+- Quests/Journal – wichtig sind: Questreihen-Timeline, Dungeon Journal (kein Wegpunkt-Pfeil; „What's Next“ später gestrichen).
+- Git → ja, lokal, Commit nach jedem fertigen Schritt.

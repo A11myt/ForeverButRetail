@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffItemLevel|r
+## Notes: Item level on equipment like Retail: character frame, bags and bank.
+## Notes-deDE: Gegenstandsstufe auf der Ausrüstung wie in Retail: Charakterfenster, Taschen und Bank.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+ItemLevel.lua

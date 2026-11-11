@@ -1,0 +1,8 @@
+## Interface: 120100, 120105, 120107
+## Title: ForeverComfort Atlas Dump (Retail helper)
+## Notes: Dev helper: saves atlas file IDs and coordinates from the Retail client for ForeverComfort.
+## SavedVariables: ForeverComfortAtlasDumpDB
+
+Names.lua
+ExtraNames.lua
+Dump.lua

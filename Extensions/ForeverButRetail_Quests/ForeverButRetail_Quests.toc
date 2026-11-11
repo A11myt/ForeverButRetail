@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffQuests|r
+## Notes: Quest window: your quests by priority and a quest-chain timeline with short lore.
+## Notes-deDE: Quest-Fenster: deine Quests nach Priorität und eine Questreihen-Zeitleiste mit Kurz-Lore.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+Quests.lua
+QuestsUI.lua

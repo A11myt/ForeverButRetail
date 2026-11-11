@@ -1,0 +1,33 @@
+# CLAUDE.md
+
+@AGENTS.md
+
+## Claude-Code-spezifisch
+
+### Blizzard-UI-Referenz
+- Der Blizzard-UI-Code liegt in `blizzard-ui/` (Klon von `Gethe/wow-ui-source`, Branch `forever`; aktualisieren mit `git -C blizzard-ui pull`). Er ist sehr groß.
+- API-Doku: `blizzard-ui/Interface/AddOns/Blizzard_APIDocumentationGenerated/`. Ergebnisse in `docs/api-check.md`.
+- **Nie komplett einlesen.** Gezielt per `grep`/`rg` nach Funktionen, Events oder Frame-Namen suchen und nur die relevanten Stellen öffnen.
+
+### Token sparen
+- Standardmodell: Sonnet. Opus nur für Architektur-Entscheidungen.
+- Pro Aufgabe ein Modul. Fortschritt **immer** in der Checkliste `docs/progress.md` pflegen (Häkchen setzen, neue Punkte ergänzen, Übersichtstabelle mit Balken und x/x neu zählen), damit nach `/clear` weitergearbeitet werden kann.
+- Keine langen Dateien komplett ausgeben, nur geänderte Stellen.
+
+### Lokale Umgebung
+- WoW-Ordner: steht in `tools/local.config` (`WowRoot=…`, nicht im Repo; alternativ Umgebungsvariable
+  `FOREVERBUTRETAIL_WOW`). Forever liegt darin unter `_forever_` (Client 1.60.x, Produkt `wowf`).
+- Keine persönlichen Daten ins Repo (Charakternamen, Account-Nummern, lokale Pfade) – das Repo wird öffentlich.
+- Ingame-Test: **Junction funktioniert nicht** (Forever-Client erkennt sie nicht). Stattdessen nach jeder Änderung
+  `pwsh -File tools\deploy.ps1` ausführen – kopiert nur Addon-Dateien (ohne `blizzard-ui/`, `docs/`, `tools/`, `*.md`)
+  nach `<WoW>\_forever_\Interface\AddOns\`.
+- Release-Paket: `pwsh -File tools\package.ps1` → `dist\ForeverButRetail-<Version>.zip`.
+- Button-Texturen ändern: `tools/make-textures.ps1` anpassen und ausführen (optional `-PreviewDir <scratchpad>` für PNG-Vorschauen), dann deployen.
+
+### Testablauf (ohne Screenshots vom Nutzer)
+1. `pwsh -File tools\deploy.ps1`
+2. Nutzer: `/reload` (neue Dateien/TOC: Spiel neu starten). Der Selbsttest läuft 3 s nach Login automatisch – nur im **Entwicklermodus** (Esc → Optionen → AddOns → ForeverButRetail; bestehende Installationen haben ihn an); danach braucht es ein weiteres `/reload`, damit WoW die SavedVariables schreibt.
+3. `pwsh -File tools\read-selftest.ps1` – Module, Retail-Grafik-Status, Positionen wichtiger Frames, eigene Lua-Fehler.
+4. `pwsh -File tools\screenshot.ps1 -Out <scratchpad>\wow.png [-Crop "x,y,w,h"]` – Screenshot des WoW-Monitors (X=0) und mit Read ansehen.
+- Spiel nie per Tastendruck-Simulation steuern (Blizzard-ToS), nie hart beenden (SavedVariables gehen verloren).
+- Retail-Atlas-Daten neu erzeugen: Hilfs-Addon `tools/RetailAtlasDump` liegt in `_retail_\Interface\AddOns`; Retail einloggen, `/reload`, dann `pwsh -File tools\build-retail-atlas.ps1`.

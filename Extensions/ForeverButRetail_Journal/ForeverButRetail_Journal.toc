@@ -1,0 +1,24 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffJournal|r
+## Notes: Adventure Guide for all dungeons incl. the new Forever ones: bosses, loot, tips, dungeon quests and entrances on the world map.
+## Notes-deDE: Abenteuerführer für alle Dungeons inkl. der neuen aus Forever: Bosse, Beute, Tipps, Dungeon-Quests und Eingänge auf der Weltkarte.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+Data\Dungeons.lua
+Data\Quests.lua
+Journal.lua
+JournalQuests.lua
+JournalEntries.lua
+JournalEntrances.lua
+JournalUI.lua
+JournalGrid.lua
+JournalPages.lua
+JournalMinimap.lua
+JournalMapPins.lua
+JournalTooltip.lua

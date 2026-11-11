@@ -1,0 +1,23 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffTrainer|r
+## Notes: Spec-based buy/optional/skip ratings at the class trainer.
+## Notes-deDE: Kaufen/Optional/Überspringen-Bewertungen je Spezialisierung beim Klassenlehrer.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+Data\Paladin.lua
+Data\Warrior.lua
+Data\Hunter.lua
+Data\Rogue.lua
+Data\Priest.lua
+Data\Shaman.lua
+Data\Mage.lua
+Data\Warlock.lua
+Data\Druid.lua
+Trainer.lua
+TrainerUI.lua
