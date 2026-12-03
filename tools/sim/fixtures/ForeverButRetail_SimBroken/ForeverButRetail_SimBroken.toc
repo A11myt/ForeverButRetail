@@ -1,0 +1,7 @@
+## Interface: 16001
+## Title: ForeverButRetail SimBroken (simulator self-test, never shipped)
+## Version: 0
+## Dependencies: ForeverButRetail
+
+Broken.lua
+Missing.lua

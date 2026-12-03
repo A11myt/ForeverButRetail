@@ -66,6 +66,7 @@ comfyUi/            # Basis, wird als AddOns\ForeverButRetail ausgeliefert (tool
 ├── Media/           # Eigene Texturen/Fonts (nur freie Lizenzen), Buttons/ aus tools/make-textures.ps1
 ├── docs/            # progress.md (Checkliste), questions.md (offene Fragen/Tests), release.md (Weg zur öffentlichen Version), api-check.md
 ├── tools/           # deploy, package (Release-Zip), lint, read-selftest, screenshot, Generatoren; Config.ps1 + local.config (WoW-Pfad, nicht im Repo) – nicht ausgeliefert
+│   └── sim/         # Headless-WoW-Simulator für Linux (lua5.1): run.sh, lint.sh, Szenarien, generierte API-Daten (README.md)
 ├── README.md, CHANGELOG.md, LICENSE (MIT), .pkgmeta (CurseForge/Wago)
 └── blizzard-ui/     # Export des Blizzard-UI-Codes – NUR Referenz, gitignored, nie ausliefern
 ```
@@ -167,6 +168,10 @@ Die Version steht **nur** in den TOCs (`## Version`), für Basis und alle Erweit
 - Fehler-Addons: **BugGrabber + BugSack**.
 - Frame-Inspektion: `/fstack`, Events: `/etrace`.
 - Code-Änderungen: `/reload` reicht. **Neue Dateien oder geänderte `.toc`: Spiel komplett neu starten.**
+- **Ohne Spiel (Linux):** `tools/sim/run.sh` lädt alle Addons wie der Client in einem Simulator und spielt Szenarien
+  (Login, Selbsttest, Level-Up, Händler, Kampf, Flug, Lehrer, Tooltips, Optionen, Ruf, Logout) durch; `tools/sim/lint.sh`
+  = luacheck mit den WoW-Globals der Forever-API. Fängt Lua-/API-/Taint-Fehler früh ab, ersetzt aber keinen Ingame-Test
+  (kein Rendering). Neue Features bekommen ein Szenario in `tools/sim/scenarios/` (siehe `tools/sim/README.md`).
 - Jede Änderung im Ergebnis mit kurzer Test-Anleitung abschließen (was ingame prüfen, welcher Slash-Command).
 
 ## Arbeitsweise für Agents
@@ -176,6 +181,7 @@ Die Version steht **nur** in den TOCs (`## Version`), für Basis und alle Erweit
 3. API-Annahmen immer gegen `blizzard-ui/` prüfen, nie aus dem Gedächtnis raten.
 4. Lieber nachfragen als Features erfinden.
 5. **Selbst-Review vor jedem Deploy/Commit** (Nutzer-Wunsch 2026-11-07):
+   - Auf Linux (claude-box): `tools/sim/lint.sh` und `tools/sim/run.sh` (siehe CLAUDE.md „Verify“).
    - `pwsh -File tools\lint.ps1` ausführen. Es prüft Tabs, Datei-Kopf, versehentliche Globals,
      fehlende Locale-Keys (enUS/deDE) und TOC-Einträge ohne Datei. `tools\deploy.ps1` ruft es automatisch auf
      und bricht bei Fehlern ab.

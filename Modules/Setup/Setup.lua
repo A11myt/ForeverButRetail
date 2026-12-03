@@ -2,7 +2,6 @@ local addonName, ns = ...
 
 -- First-login setup. Part 1: Retail HUD layout, applied automatically via the Edit Mode C API
 -- (decision 2026-11-07: automatic instead of manual import, see docs/questions.md).
-local L = ns.L
 
 local Setup = ns:RegisterModule("Setup", {
     defaults = {

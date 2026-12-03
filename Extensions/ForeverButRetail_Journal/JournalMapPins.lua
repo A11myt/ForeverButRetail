@@ -45,7 +45,11 @@ local function TranslatePosition(entrance, mapID)
         return nil
     end
     local _, mapPos = C_Map.GetMapPosFromWorldPos(continentID, worldPos, mapID)
-    local x, y = mapPos and mapPos:GetXY()
+    if not mapPos then
+        return nil
+    end
+    -- Not "mapPos and mapPos:GetXY()": an and-expression keeps only the first return value (y = nil).
+    local x, y = mapPos:GetXY()
     if not x or x < 0 or x > 1 or y < 0 or y > 1 then
         return nil
     end

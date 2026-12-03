@@ -25,7 +25,8 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 | 11. FlightTimer | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 1 | 2 | 1/4 |
 | 12. Merchant | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 1 | 2 | 1/4 |
 | 13. Reputation | `███████▓▓▓▓▓▓▓░░░░░░` | 1 | 1 | 1/3 |
-| **Gesamt** | `████████▓▓▓▓▓▓▓▓▓▓░░` | **57** | **70** | **57/140 (41 %)** – mit ungetestetem Code 127/140 (91 %) |
+| 14. Simulator (Linux) | `████████████████████` | 7 | 0 | 7/7 |
+| **Gesamt** | `█████████▓▓▓▓▓▓▓▓▓░░` | **64** | **70** | **64/147 (44 %)** – mit ungetestetem Code 134/147 (91 %) |
 
 Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Export). Bars mit Original-Retail-Grafik ingame bestätigt (Buttons, Mikromenü, XP-Leiste)
 
@@ -249,3 +250,17 @@ Offen: Sammel-Zauber-IDs und `UnitName("softinteract")` sind nicht in blizzard-u
 - [x] Auf Nutzerwunsch (2026-11-09): Rufleiste wie in Retail
 - [~] Leiste folgt der Fraktion mit Rufgewinn (`FACTION_STANDING_CHANGED` → `SetWatchedFactionByID`), ehrfürchtige überspringen, Chat-Meldung optional
 - [ ] Ingame-Test: Quest mit Ruf abgeben / Ruf-Gegner töten → Leiste wechselt
+
+## 14. Simulator (Linux, `tools/sim/`)
+
+Headless-Test ohne Spiel auf der claude-box (`lua5.1`); Details in [tools/sim/README.md](../tools/sim/README.md).
+„Erledigt“ heißt hier: läuft und ist auf der Box ausgeführt – das ersetzt keinen Ingame-Test der Module.
+
+- [x] Loader: TOCs parsen, Basis zuerst, Erweiterungen nach Abhängigkeiten, `(addonName, ns)`-Varargs, `.wip` überspringen, Locale-Dateien, SavedVariables vor `ADDON_LOADED` (auch aus Fixture für den /reload-Lauf)
+- [x] API-Liste aus `Blizzard_APIDocumentationGenerated` generiert (`tools/sim/data/api.lua`, Client 1.60.1.71139): undokumentierte `C_*`-Aufrufe schlagen fehl, dokumentierte liefern Stub-Werte; Blizzard-UI-Globals/Templates nur aus Dateien, die Forever lädt (`camelot`)
+- [x] Nachbildung: `CreateFrame`/Widgets (alle dokumentierten Methoden, Skripte, Hooks, Events, Templates mit `parentKey`), Event-Bus, simulierte Uhr (`C_Timer`, `OnUpdate`), `hooksecurefunc`, Kampfsperre mit `ADDON_ACTION_BLOCKED`, CVars, Taint-/Global-Erkennung
+- [x] Szenarien: Login + Selbsttest, Level-Up, Händler/Beute, Kampf, Flugmeister, Lehrer, Tooltips/Gegenstandsstufe, Optionen (jede Einstellung umschalten), Ruf, Logout
+- [x] Matrix in `tools/sim/run.sh`: alle Klassen, deDE nach /reload, jede Erweiterung allein und ohne sie, Selbsttest mit absichtlich fehlerhaftem Fixture-Addon
+- [x] `.luacheckrc` + `tools/sim/lint.sh` (WoW-Globals aus der generierten API-Liste, `C_*`-Felder werden geprüft)
+- [x] Erste Funde behoben (2026-12-03): `Core/SelfTest.lua` kompilierte nicht (Kopf von `DescribeBarFill` fehlte → Selbsttest und `/fbr selftest` ingame tot); `local x, y = mapPos and mapPos:GetXY()` in Gather-/Journal-Kartenpins lieferte immer `y = nil` (Vergleichsfehler bei Pins aus anderen Karten); unbenutzte Locals
+

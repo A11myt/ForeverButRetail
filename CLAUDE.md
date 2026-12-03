@@ -31,3 +31,13 @@
 4. `pwsh -File tools\screenshot.ps1 -Out <scratchpad>\wow.png [-Crop "x,y,w,h"]` – Screenshot des WoW-Monitors (X=0) und mit Read ansehen.
 - Spiel nie per Tastendruck-Simulation steuern (Blizzard-ToS), nie hart beenden (SavedVariables gehen verloren).
 - Retail-Atlas-Daten neu erzeugen: Hilfs-Addon `tools/RetailAtlasDump` liegt in `_retail_\Interface\AddOns`; Retail einloggen, `/reload`, dann `pwsh -File tools\build-retail-atlas.ps1`.
+
+### Verify (Linux/claude-box)
+Vor jedem PR (alle drei müssen mit Exit 0 enden; `pwsh` gibt es auf der Box nicht):
+1. `tools/sim/lint.sh` – luacheck über alle Addon-Dateien (`.luacheckrc`, WoW-Globals aus der generierten API-Liste).
+2. `tools/sim/run.sh` – Headless-Simulator: alle Addons, /reload mit SavedVariables (deDE), jede Klasse, jede
+   Erweiterung allein und ohne sie, Simulator-Selbsttest. Einzelner Lauf zum Debuggen:
+   `tools/sim/run.sh --scenario <name> --verbose --chat`.
+3. Bei neuer API/neuen Events: `blizzard-ui` aktualisieren und `tools/sim/gen/generate.sh --pull`, `tools/sim/data/api.lua` mitcommitten.
+- Neue Features: Szenario in `tools/sim/scenarios/` ergänzen; neue erwartete Proben (`if X then`) nur mit Begründung in `tools/sim/allow.lua`.
+- Der Simulator rendert nicht: Aussehen/Positionen bleiben Ingame-Test (Testablauf oben) – im PR als „ingame ungetestet“ nennen.

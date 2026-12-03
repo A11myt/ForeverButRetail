@@ -107,7 +107,6 @@ local function CountRetailTextures(frame)
     return ("%d/%d nodata=[%s] kept=[%s]"):format(retail, total, table.concat(nodata, ", "), table.concat(kept, ", "))
 end
 
--- Status bar fill: atlas, the file behind it in this client vs. the Retail file, and colors.
 -- Which Retail atlases a window currently shows (to find ones whose file Forever lacks = green).
 local function ListRetailAtlases(frame)
     if not frame then
@@ -133,6 +132,8 @@ local function ListRetailAtlases(frame)
     return #list > 0 and table.concat(list, ", ") or "none"
 end
 
+-- Status bar fill: atlas, the file behind it in this client vs. the Retail file, and colors.
+local function DescribeBarFill(bar)
     local fill = bar and bar.GetStatusBarTexture and bar:GetStatusBarTexture()
     if not fill then
         return "missing"
