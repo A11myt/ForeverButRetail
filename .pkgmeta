@@ -23,3 +23,4 @@ ignore:
   - AGENTS.md
   - CLAUDE.md
   - .gitattributes
+  - .luacheckrc

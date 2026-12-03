@@ -2,3 +2,4 @@ blizzard-ui/
 .wip
 tools/local.config
 dist/
+tools/sim/.cache/
