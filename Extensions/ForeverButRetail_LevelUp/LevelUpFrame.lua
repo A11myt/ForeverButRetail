@@ -208,8 +208,8 @@ local function LayoutContent(frame, info)
     anchor, added = PlaceLine(frame.trainerCount, anchor, trainer and FormatTrainerCount(trainer), 3)
     height = height + added
     local spellText = trainer and #trainer.spells > 0 and FormatTrainerSpells(trainer) or nil
-    anchor, added = PlaceLine(frame.trainerSpells, anchor, spellText, 3)
-    return height + added
+    local _, lastAdded = PlaceLine(frame.trainerSpells, anchor, spellText, 3)
+    return height + lastAdded
 end
 
 local function ResizeBands(frame, height)
