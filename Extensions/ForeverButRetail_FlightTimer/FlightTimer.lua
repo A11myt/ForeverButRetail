@@ -21,7 +21,7 @@ local FlightTimer = ns:RegisterModule("FlightTimer", {
     },
     options = {
         { type = "header", label = "FlightTimer_HeaderShow" },
-        { key = "showBar", label = "FlightTimer_OptBar" },
+        { key = "showBar", label = "FlightTimer_OptBar", tooltip = "FlightTimer_OptBarTip" },
         { key = "tooltip", label = "FlightTimer_OptTooltip", tooltip = "FlightTimer_OptTooltipTip" },
         { type = "header", label = "FlightTimer_HeaderData" },
         { type = "button", label = "FlightTimer_BtnClear", tooltip = "FlightTimer_BtnClearTip", confirm = true,

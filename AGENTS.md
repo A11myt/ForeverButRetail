@@ -169,7 +169,7 @@ Die Version steht **nur** in den TOCs (`## Version`), für Basis und alle Erweit
 - Frame-Inspektion: `/fstack`, Events: `/etrace`.
 - Code-Änderungen: `/reload` reicht. **Neue Dateien oder geänderte `.toc`: Spiel komplett neu starten.**
 - **Ohne Spiel (Linux):** `tools/sim/run.sh` lädt alle Addons wie der Client in einem Simulator und spielt Szenarien
-  (Login, Selbsttest, Level-Up, Händler, Kampf, Flug, Lehrer, Tooltips, Optionen, Ruf, Sammeln, Journal, Quests,
+  (Login, Selbsttest, Einrichtungs-Assistent, Level-Up, Händler, Kampf, Flug, Lehrer, Tooltips, Optionen, Ruf, Sammeln, Journal, Quests,
   Talente, Logout) durch; `tools/sim/lint.sh`
   = luacheck mit den WoW-Globals der Forever-API. Fängt Lua-/API-/Taint-Fehler früh ab, ersetzt aber keinen Ingame-Test
   (kein Rendering). Neue Features bekommen ein Szenario in `tools/sim/scenarios/` (siehe `tools/sim/README.md`).

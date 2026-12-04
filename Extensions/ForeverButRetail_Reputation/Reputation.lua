@@ -19,7 +19,7 @@ local Reputation = ns:RegisterModule("Reputation", {
         { type = "header", label = "Reputation_HeaderBar" },
         { key = "autoWatch", label = "Reputation_OptAutoWatch", tooltip = "Reputation_OptAutoWatchTip" },
         { key = "skipMax", label = "Reputation_OptSkipMax", tooltip = "Reputation_OptSkipMaxTip", parent = "autoWatch" },
-        { key = "chat", label = "Reputation_OptChat", parent = "autoWatch" },
+        { key = "chat", label = "Reputation_OptChat", tooltip = "Reputation_OptChatTip", parent = "autoWatch" },
     },
 })
 

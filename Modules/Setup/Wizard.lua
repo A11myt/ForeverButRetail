@@ -95,6 +95,9 @@ local function CreateWizard()
     skip:SetPoint("RIGHT", apply, "LEFT", -8, 0)
     skip:SetText(L["Setup_WizardSkip"])
     skip:SetScript("OnClick", function() Finish(false) end)
+    wizard.applyButton, wizard.skipButton = apply, skip
+    -- Reachable for the simulator scenario (tools/sim/scenarios/02_setup.lua).
+    Setup.wizard = wizard
 end
 
 function Setup:ShowWizard()
