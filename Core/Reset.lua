@@ -28,8 +28,18 @@ function ns:ResetModuleSettings(name, announce)
     if not module then
         return false
     end
+    -- In combat several queued module updates share one RunOutOfCombat key and only the first survives
+    -- (e.g. Merchant's loot icons would keep the old value): run the whole reset after the fight.
+    if InCombatLockdown() then
+        self:RunOutOfCombat(function() ns:ResetModuleSettings(name, announce) end, "Reset:" .. name)
+        if announce then
+            self:Print(L["Reset_AfterCombat"])
+        end
+        return true
+    end
     local enabled = module.defaultEnabled ~= false
-    if (module.db.enabled and true or false) ~= enabled then
+    -- Also retries a module whose OnEnable failed earlier (db on, module off).
+    if (module.db.enabled and true or false) ~= enabled or (enabled and not module.enabled) then
         self:SetModuleEnabled(name, enabled)
     end
     ResetOptions(module)
@@ -44,6 +54,11 @@ function ns:ResetModuleSettings(name, announce)
 end
 
 function ns:ResetAllSettings()
+    if InCombatLockdown() then
+        self:RunOutOfCombat(function() ns:ResetAllSettings() end, "Reset:all")
+        self:Print(L["Reset_AfterCombat"])
+        return
+    end
     for _, name in ipairs(self.moduleOrder) do
         self:ResetModuleSettings(name)
     end

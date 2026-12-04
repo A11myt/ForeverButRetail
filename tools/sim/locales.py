@@ -34,7 +34,7 @@ def lua_files():
 
 def main():
     strict = "--strict" in sys.argv
-    en, de, used, literals = {}, {}, {}, set()
+    en, de, used, literals, literal_where = {}, {}, {}, set(), {}
     errors, warnings = [], []
     for rel, lines in lua_files():
         rel_s = rel.as_posix()
@@ -62,7 +62,9 @@ def main():
                 table[key] = where
             if is_locale:
                 continue
-            literals.update(LITERAL.findall(code))
+            for literal in LITERAL.findall(code):
+                literals.add(literal)
+                literal_where.setdefault(literal, where)
             for key in USE.findall(code):
                 used.setdefault(key, where)
             for _, key in FIELD.findall(code):
@@ -85,12 +87,21 @@ def main():
                 option_row[3] += code.count("{") - code.count("}")
                 if option_row[3] <= 0:
                     start, kind, text, _ = option_row
-                    if kind in NEEDS_TOOLTIP and "label" in text and "tooltip" not in text:
+                    if kind in NEEDS_TOOLTIP and "label" in text and not re.search(r"\btooltip\s*=", text):
                         errors.append(f"{start}: Option ohne Hilfetext (tooltip)")
                     option_row = None
             elif options_depth > 0:
                 options_depth += code.count("{") - code.count("}")
 
+    # Keys passed as plain strings (RegisterSlashCommand(..., "Help_X"), { "Options_Base", ... }, LocaleOr):
+    # a literal with a known locale prefix that is no key at all is most likely a missing key.
+    prefixes_known = {k.split("_", 1)[0] for k in en if "_" in k}
+    for literal, where in sorted(literal_where.items()):
+        prefix = literal.split("_", 1)[0]
+        if ("_" in literal and not literal.endswith("_") and prefix in prefixes_known
+                and literal not in en and literal not in de and literal not in used
+                and not any(k.startswith(literal) for k in en)):  # "Prefix_Role" .. role
+            errors.append(f"{where}: '{literal}' sieht aus wie ein Locale-Key, fehlt aber in enUS und deDE")
     for key, where in sorted(used.items()):
         if key not in en:
             errors.append(f"{where}: Locale-Key '{key}' fehlt in enUS")

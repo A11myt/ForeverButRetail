@@ -32,7 +32,7 @@ Journal-Funde) zu verlieren.
       Simulator-Szenario.
 - [x] **M4 Hilfe & Befehle** – `RegisterSlashCommand` bekommt optional einen Hilfetext; `/fbr help` listet alle Befehle
       der geladenen Module; Hauptseite der Optionen mit „Erste Schritte“ (Assistent, Befehle, Minimap-Knopf).
-- [ ] **M5 Doku & Abschluss** – README (Optionen/Befehle, deDE+enUS), CHANGELOG, `docs/progress.md`, release.md 10/11,
+- [x] **M5 Doku & Abschluss** – README (Optionen/Befehle, deDE+enUS), CHANGELOG, `docs/progress.md`, release.md 10/11,
       Kurz-Testanleitung für die nächste Ingame-Session in `docs/questions.md`.
 
 ## Risiken
@@ -78,3 +78,16 @@ Journal-Funde) zu verlieren.
     haben einen Hilfetext (Trennzeichen „ · “; `<name|1-3>` in der Talente-Hilfe ersetzt – `|1` ist in WoW ein
     Escape-Code). Hauptseite: Buttons „Einrichtungs-Assistent“ und „Befehle anzeigen“; `SlashHelp`-Key entfällt.
     Szenario `15_help.lua`.
+  - **M5 fertig:** README (Befehlstabelle enUS, Absatz deDE, „Retail-Look“), CHANGELOG „Unreleased“, Kurztest N1–N5 in
+    `docs/questions.md`, zwei Punkte in `TODO-Jason.md`.
+  - **Review-Agent** über den ganzen Diff (AGENTS.md Schritt 5). Behoben: (1) `locales.py` übersah Keys, die als
+    einfache Strings übergeben werden (`RegisterSlashCommand(..., "Help_X")`, `{ "Options_Base", … }`) – jetzt Fehler
+    für Literale mit bekanntem Locale-Präfix ohne Eintrag (Mutationstest ok); Tooltip-Prüfung per `tooltip =`.
+    (2) Zurücksetzen im Kampf: `RunOutOfCombat` behält je Key nur die erste Funktion → Merchant-Loot-Icons hätten den
+    alten Wert behalten; jetzt läuft das ganze Zurücksetzen nach dem Kampf. (3) Module mit fehlgeschlagenem
+    `OnEnable` werden beim Zurücksetzen neu versucht. (4) Szenario prüft `noReset` jetzt auch mit abweichendem Wert.
+    Bewusst offen: Zurücksetzen betrifft charakterbezogene Optionen (Trainer-Spezialisierung, Talent-Pfad) nur für
+    den aktuellen Charakter.
+
+**Nächster Lauf:** Alle 5 Meilensteine sind fertig. Sinnvoll wären nur noch Ingame-Funde aus N1–N5 (braucht Jason)
+oder – nach Jasons OK – das Folgevorhaben Profile/Import-Export. Ohne OK: nichts Neues anfangen.

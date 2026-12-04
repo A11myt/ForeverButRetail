@@ -179,6 +179,7 @@ L["Reset_ModuleDone"] = "%s: Einstellungen auf Standard zurückgesetzt."
 L["Reset_AllDone"] = "Alle Einstellungen auf Standard zurückgesetzt. Gesammelte Daten sind erhalten."
 L["Reset_Usage"] = "/fbr reset <Modul> oder /fbr reset all – setzt Einstellungen auf Standard (gesammelte Daten bleiben)."
 L["Reset_Confirm"] = "%s zurücksetzen? Zum Bestätigen %s innerhalb von 5 Sekunden noch einmal eingeben."
+L["Reset_AfterCombat"] = "Im Kampf – die Einstellungen werden nach dem Kampf zurückgesetzt."
 L["Reset_AllName"] = "Alle Einstellungen"
 
 -- Help (/fbr help, Core/Slash.lua)

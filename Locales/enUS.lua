@@ -182,6 +182,7 @@ L["Reset_ModuleDone"] = "%s: settings reset to defaults."
 L["Reset_AllDone"] = "All settings reset to defaults. Collected data was kept."
 L["Reset_Usage"] = "/fbr reset <module> or /fbr reset all – resets settings to defaults (collected data is kept)."
 L["Reset_Confirm"] = "Reset %s? Type %s again within 5 seconds to confirm."
+L["Reset_AfterCombat"] = "In combat – settings will be reset after the fight."
 L["Reset_AllName"] = "all settings"
 
 -- Help (/fbr help, Core/Slash.lua)

@@ -100,6 +100,21 @@ return {
         t:Check(not Bars.enabled, "abgelaufene Bestätigung trotzdem ausgeführt")
         ns:SetModuleEnabled("Bars", true)
 
+        -- In combat the reset waits for the end of the fight.
+        ns:SetModuleEnabled("Bars", false)
+        t:Combat(true)
+        ns:ResetModuleSettings("Bars", true)
+        t:Check(not Bars.enabled, "Zurücksetzen im Kampf sofort ausgeführt")
+        t:Combat(false)
+        t:Advance(1)
+        t:Check(Bars.enabled, "Zurücksetzen nach dem Kampf nicht nachgeholt")
+
+        -- noReset rows keep a non-default value (comfortCVars defaults to on).
+        if Setup then
+            Setup.db.comfortCVars = false
+            setupBefore[2] = false
+        end
+
         -- Everything via the button on the main settings page (second click within 5 s).
         local button = FindButton(t, "Options_ResetAll")
         if t:Check(button ~= nil, "Button „Alle Einstellungen zurücksetzen“ fehlt") then
@@ -123,6 +138,9 @@ return {
         end
         for _, name in ipairs(ns.moduleOrder) do
             ns.modules[name].db[DATA_KEY] = nil
+        end
+        if Setup then
+            Setup.db.comfortCVars = true
         end
     end,
 }
