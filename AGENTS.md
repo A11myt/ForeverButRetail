@@ -65,7 +65,7 @@ comfyUi/            # Basis, wird als AddOns\ForeverButRetail ausgeliefert (tool
 ├── Locales/         # deDE, enUS
 ├── Media/           # Eigene Texturen/Fonts (nur freie Lizenzen), Buttons/ aus tools/make-textures.ps1
 ├── docs/            # progress.md (Checkliste), questions.md (offene Fragen/Tests), release.md (Weg zur öffentlichen Version), api-check.md
-├── tools/           # deploy, package (Release-Zip), lint, read-selftest, screenshot, Generatoren; Config.ps1 + local.config (WoW-Pfad, nicht im Repo) – nicht ausgeliefert
+├── tools/           # deploy, package (Release-Zip; package.sh für Linux/CI), lint, read-selftest, screenshot, Generatoren; Config.ps1 + local.config (WoW-Pfad, nicht im Repo) – nicht ausgeliefert
 │   └── sim/         # Headless-WoW-Simulator für Linux (lua5.1): run.sh, lint.sh, Szenarien, generierte API-Daten (README.md)
 ├── README.md, CHANGELOG.md, LICENSE (MIT), .pkgmeta (CurseForge/Wago)
 └── blizzard-ui/     # Export des Blizzard-UI-Codes – NUR Referenz, gitignored, nie ausliefern
@@ -182,7 +182,7 @@ Die Version steht **nur** in den TOCs (`## Version`), für Basis und alle Erweit
 3. API-Annahmen immer gegen `blizzard-ui/` prüfen, nie aus dem Gedächtnis raten.
 4. Lieber nachfragen als Features erfinden.
 5. **Selbst-Review vor jedem Deploy/Commit** (Nutzer-Wunsch 2026-11-07):
-   - Auf Linux (claude-box): `tools/sim/lint.sh` und `tools/sim/run.sh` (siehe CLAUDE.md „Verify“).
+   - Auf Linux (claude-box): `tools/sim/lint.sh`, `tools/sim/run.sh` und `tools/package.sh --check` (siehe CLAUDE.md „Verify“).
    - `pwsh -File tools\lint.ps1` ausführen. Es prüft Tabs, Datei-Kopf, versehentliche Globals,
      fehlende Locale-Keys (enUS/deDE) und TOC-Einträge ohne Datei. `tools\deploy.ps1` ruft es automatisch auf
      und bricht bei Fehlern ab.

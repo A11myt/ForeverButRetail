@@ -19,6 +19,9 @@ Ziel: ForeverButRetail öffentlich anbieten (CurseForge/Wago/GitHub). Stand 2026
 
 - [x] Keine persönlichen Daten im Repo (WoW-Pfad in `tools/local.config`, Charakternamen entfernt). Achtung: die **Git-Historie** enthält sie noch – vor dem Veröffentlichen ein neues Repo ohne Historie anlegen.
 - [x] `tools/package.ps1` baut `dist/ForeverButRetail-<Version>.zip`; `.pkgmeta` für CurseForge/Wago (move-folders je Erweiterung).
+- [x] `tools/package.sh` baut dasselbe Zip auf Linux/CI und prüft TOC-Dateien, Suite-Version und `.pkgmeta`
+      (2026-12-04: `TODO-Jason.md` und `Extensions/ForeverButRetail_Journal/AGENTS.md` wären über `.pkgmeta` mit ausgeliefert worden – behoben).
+- [ ] CI-Workflow: Entwurf in `docs/ci/ci.yml` (Lint, Simulator, Paket-Prüfung; Release-Entwurf bei Tag `v*`) – aktivieren muss der Maintainer.
 
 - [~] **7. Paket** – `.pkgmeta` (Basis + alle Erweiterungen, ohne docs/tools/blizzard-ui), TOC-Felder
       (Author, IconTexture, X-Curse-Project-ID, X-Wago-ID, X-License), Changelog.

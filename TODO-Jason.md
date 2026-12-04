@@ -14,8 +14,13 @@ oder die nur ingame gehen. Ingame-Fragen im Detail: [docs/questions.md](docs/que
 
 - [ ] **Roadmap** (`docs/ROADMAP.md`) durchsehen: Reihenfolge ok? Ideen unter „Ideen“ verwerfen oder freigeben.
 - [ ] **CI auf GitHub** für den öffentlichen Zweig (Lint + Simulator laufen auf Linux in ~20 s)? Braucht einen Token mit
-      `workflow`-Scope oder einen Commit von dir; Achtung: `blizzard-ui` wird dabei geklont (öffentliches Repo von Gethe).
+      `workflow`-Scope oder einen Commit von dir – fertiger Entwurf: `docs/ci/ci.yml` nach `.github/workflows/ci.yml` kopieren; Achtung: `blizzard-ui` wird dabei geklont (öffentliches Repo von Gethe).
 - [ ] **Marketing-Entwürfe** (`docs/marketing/`): Positionierung, Plan, Store-Texte, Social-Posts – Kanäle und Zeitpunkt festlegen.
+
+- [ ] **Ungetestete Erweiterungen in der Beta:** Vorschlag – Erweiterungen, die ingame noch nie gelaufen sind
+      (Tooltips, ItemLevel, FlightTimer, Merchant, Reputation, Quests, Journal), in der Addon-Liste mit „(experimentell)“
+      im `## Notes`-Feld kennzeichnen, aber **nicht** standardmäßig abschalten (sonst findet sie niemand). Alternative:
+      erst nach der Kurz-Testsession (`docs/questions.md`, 15 Punkte) veröffentlichen. Deine Entscheidung.
 
 ## Accounts / Veröffentlichung (nur du)
 

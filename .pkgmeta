@@ -22,5 +22,7 @@ ignore:
   - dist
   - AGENTS.md
   - CLAUDE.md
+  - TODO-Jason.md
+  - Extensions/ForeverButRetail_Journal/AGENTS.md
   - .gitattributes
   - .luacheckrc
