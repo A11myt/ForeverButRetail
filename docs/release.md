@@ -32,7 +32,8 @@ Ziel: ForeverButRetail öffentlich anbieten (CurseForge/Wago/GitHub). Stand 2026
 
 - [x] **10.** Einheitliche Begriffe/Tooltips, Hilfetexte in den Optionen – Glossar [glossary.md](glossary.md), jede Option
       mit Hilfetext (geprüft von `tools/sim/locales.py` in `tools/sim/lint.sh`), 2026-12-04.
-- [ ] **11.** Profile, Import/Export, „Alles zurücksetzen“.
+- [~] **11.** Profile, Import/Export, „Alles zurücksetzen“ – Zurücksetzen umgesetzt (`Core/Reset.lua`, je Modul + alles,
+      `/fbr reset`, 2026-12-04, ingame ungetestet); Profile/Import-Export offen (nur nach OK, siehe ROADMAP).
 - [ ] **12.** Weitere Sprachen (Fallback Englisch).
 
 ## Veröffentlichen (seit 2026-11-10: github.com/A11myt/ForeverButRetail, öffentlich)

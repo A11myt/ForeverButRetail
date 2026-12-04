@@ -16,7 +16,7 @@ L["ModuleListHeader"] = "Module:"
 L["ModuleStateOn"] = "an"
 L["ModuleStateOff"] = "aus"
 L["NoModules"] = "Keine Module registriert."
-L["SlashHelp"] = "/fbr - Einstellungen | /fbr list | /fbr enable <Modul> | /fbr disable <Modul>"
+L["SlashHelp"] = "/fbr - Einstellungen | /fbr list | /fbr enable <Modul> | /fbr disable <Modul> | /fbr reset <Modul>"
 
 -- Modulnamen (Optionsseite)
 L["Module_Bars"] = "Aktionsleisten (moderner Look)"
@@ -170,3 +170,14 @@ L["Setup_BtnApplyCVars"] = "Komfort-Einstellungen jetzt setzen"
 L["Setup_BtnApplyCVarsTip"] = "Setzt die Komfort-Einstellungen erneut, z.B. nachdem du einzelne davon in den Spieleinstellungen geändert hast."
 L["Setup_BtnRestoreCVars"] = "Vorherige Spieleinstellungen wiederherstellen"
 L["Setup_BtnRestoreCVarsTip"] = "Stellt deine Werte von vor ForeverButRetail wieder her und schaltet die Komfort-Einstellungen aus."
+
+-- Reset (Core/Reset.lua)
+L["Options_ResetModule"] = "Einstellungen zurücksetzen"
+L["Options_ResetModuleTip"] = "Setzt alle Einstellungen dieser Seite auf den Standard und schaltet das Modul wieder auf seinen Standardzustand. Gesammelte Daten (Sammelorte, Flugzeiten, Journal-Funde) bleiben erhalten. Braucht einen zweiten Klick."
+L["Options_ResetAll"] = "Alle Einstellungen zurücksetzen"
+L["Options_ResetAllTip"] = "Setzt alle Einstellungen von ForeverButRetail auf den Standard, auch den Minimap-Button. Gesammelte Daten bleiben erhalten; HUD-Layout und Komfort-Einstellungen bleiben wie im Einrichtungs-Assistenten gewählt (/fbr setup). Braucht einen zweiten Klick."
+L["Reset_ModuleDone"] = "%s: Einstellungen auf Standard zurückgesetzt."
+L["Reset_AllDone"] = "Alle Einstellungen auf Standard zurückgesetzt. Gesammelte Daten sind erhalten."
+L["Reset_Usage"] = "/fbr reset <Modul> oder /fbr reset all – setzt Einstellungen auf Standard (gesammelte Daten bleiben)."
+L["Reset_Confirm"] = "%s zurücksetzen? Zum Bestätigen %s innerhalb von 5 Sekunden noch einmal eingeben."
+L["Reset_AllName"] = "Alle Einstellungen"

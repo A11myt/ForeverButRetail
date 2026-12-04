@@ -19,7 +19,7 @@ L["ModuleListHeader"] = "Modules:"
 L["ModuleStateOn"] = "on"
 L["ModuleStateOff"] = "off"
 L["NoModules"] = "No modules registered."
-L["SlashHelp"] = "/fbr - settings | /fbr list | /fbr enable <module> | /fbr disable <module>"
+L["SlashHelp"] = "/fbr - settings | /fbr list | /fbr enable <module> | /fbr disable <module> | /fbr reset <module>"
 
 -- Module names (options page)
 L["Module_Bars"] = "Action bars (modern look)"
@@ -173,3 +173,14 @@ L["Setup_BtnApplyCVars"] = "Apply comfort settings now"
 L["Setup_BtnApplyCVarsTip"] = "Sets the comfort settings again, e.g. after you changed some of them in the game settings."
 L["Setup_BtnRestoreCVars"] = "Restore previous game settings"
 L["Setup_BtnRestoreCVarsTip"] = "Restores your values from before ForeverButRetail changed them and turns the comfort settings off."
+
+-- Reset (Core/Reset.lua)
+L["Options_ResetModule"] = "Reset settings"
+L["Options_ResetModuleTip"] = "Sets every option on this page back to its default and switches the module back to its default state. Collected data (gathering spots, flight times, journal finds) is kept. Needs a second click."
+L["Options_ResetAll"] = "Reset all settings"
+L["Options_ResetAllTip"] = "Sets every ForeverButRetail setting back to its default, including the minimap button. Collected data is kept; HUD layout and comfort settings stay as chosen in the setup wizard (/fbr setup). Needs a second click."
+L["Reset_ModuleDone"] = "%s: settings reset to defaults."
+L["Reset_AllDone"] = "All settings reset to defaults. Collected data was kept."
+L["Reset_Usage"] = "/fbr reset <module> or /fbr reset all – resets settings to defaults (collected data is kept)."
+L["Reset_Confirm"] = "Reset %s? Type %s again within 5 seconds to confirm."
+L["Reset_AllName"] = "all settings"

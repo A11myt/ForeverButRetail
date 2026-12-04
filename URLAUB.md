@@ -27,7 +27,7 @@ Journal-Funde) zu verlieren.
       Beschriftung und Hilfetext.
 - [x] **M2 Hilfetexte & Begriffe** – Glossar `docs/glossary.md` (deDE/enUS: Erweiterung, Modul, Bearbeitungsmodus, …),
       alle Optionen ohne Hilfetext ergänzen, uneinheitliche Begriffe in `Locales/` und Erweiterungs-`Locales.lua` angleichen.
-- [ ] **M3 Zurücksetzen** – je Modul „Einstellungen zurücksetzen“ (nur Schlüssel aus `module.options` + an/aus, keine
+- [x] **M3 Zurücksetzen** – je Modul „Einstellungen zurücksetzen“ (nur Schlüssel aus `module.options` + an/aus, keine
       gesammelten Daten), auf der Hauptseite „Alles zurücksetzen“ (mit Bestätigung) und `/fbr reset [modul]`;
       Simulator-Szenario.
 - [ ] **M4 Hilfe & Befehle** – `RegisterSlashCommand` bekommt optional einen Hilfetext; `/fbr help` listet alle Befehle
@@ -63,3 +63,13 @@ Journal-Funde) zu verlieren.
     Menüpfad Esc → Optionen), „Knopf“ → „Button“, „Retail-Optik/-Stil“ → „Retail-Look“ (≠ „Retail-Grafik“ = Original-
     Texturen), enUS britisch („Coloured“) und „add-on“, „Komfort-Einstellungen zurücksetzen“ →
     „Vorherige Spieleinstellungen wiederherstellen“ (zurücksetzen = Standard, wiederherstellen = vorheriger Zustand).
+  - **M3 fertig:** `Core/Reset.lua` (`ns:ResetModuleSettings`, `ns:ResetAllSettings`, `/fbr reset <Modul|all>` mit
+    zweiter Eingabe binnen 5 s), Button am Ende jeder Modulseite, „Alle Einstellungen zurücksetzen“ auf der Hauptseite
+    (beide mit zweitem Klick wie die bestehenden `confirm`-Buttons). Neues Schema-Feld `noReset` (Setup: Layout und
+    Komfort-CVars bleiben, die ändern das Spiel – dafür gibt es den Assistenten). Angezeigte Werte werden per
+    `Setting:NotifyUpdate()` neu gelesen (Blizzard_Setting.lua). Szenario `14_reset.lua`, Mutationstest: ohne
+    `ResetOptions` schlagen die Prüfungen an.
+  - Ingame offen: Ob der neue Button unten auf jeder Modulseite gut aussieht und ob `NotifyUpdate` die offene Seite
+    sofort aktualisiert. Hinweis: Blizzards eigener „Standard“-Button der Einstellungen würde über die Proxy-Defaults
+    auch `autoLayout` zurück auf an setzen (und damit das Layout bauen) – ingame prüfen, ob es den Button für
+    AddOn-Seiten in Forever überhaupt gibt.

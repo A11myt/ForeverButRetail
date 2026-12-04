@@ -21,7 +21,10 @@ local L = ns.L
         get = function(module) return value end,
         set = function(module, value) end,
         default = value,          -- reset value for get/set options
+        noReset = true,           -- "reset settings" (Core/Reset.lua) leaves this row alone
     }
+
+    Every module page ends with a "reset settings" button (confirm); the main page has "reset all".
 
     Changing a db value calls module:OnOptionChanged(key, value) while the module is enabled
     (same behaviour as the old Blizzard settings page). Plain { key, label, tooltip } entries
@@ -110,6 +113,15 @@ local function GetOptionDefault(module, option)
     return option.key and module.defaults and module.defaults[option.key]
 end
 
+-- Default of a toggle/slider/select row, as the settings page shows it (toggles: nil = off).
+function ns:GetOptionDefault(module, option)
+    local default = GetOptionDefault(module, option)
+    if self:GetOptionType(option) == "toggle" then
+        return default and true or false
+    end
+    return default
+end
+
 -- Module lists for navigation and overview ------------------------------------------------------
 
 local function IsBaseModule(name)
@@ -164,6 +176,23 @@ end
 local VAR_PREFIX = "FOREVERBUTRETAIL_"
 local CONFIRM_SECONDS = 5
 local categories = {}
+-- Every registered setting, so their controls can re-read values changed from outside (reset).
+local registered = {}
+
+local function RegisterProxy(category, variable, varType, name, default, getValue, setValue)
+    local setting = Settings.RegisterProxySetting(category, variable, varType, name, default, getValue, setValue)
+    registered[#registered + 1] = setting
+    return setting
+end
+
+-- Shown controls re-read their values (Blizzard_Setting.lua: NotifyUpdate).
+function ns:RefreshOptions()
+    for _, setting in ipairs(registered) do
+        if setting.NotifyUpdate then
+            self:SafeCall(setting.NotifyUpdate, setting)
+        end
+    end
+end
 
 local function Text(key)
     return key and L[key] or nil
@@ -196,7 +225,7 @@ local function RegisterValue(category, variable, module, option, default)
     local function Set(value)
         ns:SetOptionValue(module, option, value)
     end
-    return Settings.RegisterProxySetting(category, variable, SettingType(default), Text(option.label), default, Get, Set)
+    return RegisterProxy(category, variable, SettingType(default), Text(option.label), default, Get, Set)
 end
 
 local function AddSelect(category, variable, module, option)
@@ -290,7 +319,7 @@ end
 
 local function RegisterEnabledSetting(category, variable, name)
     local module = ns.modules[name]
-    return Settings.RegisterProxySetting(category, variable, Settings.VarType.Boolean, ns:GetModuleTitle(name),
+    return RegisterProxy(category, variable, Settings.VarType.Boolean, ns:GetModuleTitle(name),
         module.defaultEnabled ~= false,
         function() return module.enabled and true or false end,
         function(value) ns:SetModuleEnabled(name, value) end)
@@ -309,6 +338,8 @@ local function RegisterModuleCategory(parent, name)
     for index, option in ipairs(module.options or {}) do
         ns:SafeCall(AddOption, state, index, option)
     end
+    AddButton(layout, module, { label = "Options_ResetModule", tooltip = "Options_ResetModuleTip", confirm = true,
+        func = function(m) ns:ResetModuleSettings(m.name, true) end })
 end
 
 local function NotLoadedText()
@@ -327,7 +358,7 @@ end
 local function FillMainCategory(category, layout)
     layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(L["Options_General"],
         L["Options_Version"]:format(ns.version) .. "\n\n" .. L["Options_OverviewDesc"] .. "\n\n" .. L["Options_SlashHint"]))
-    local minimap = Settings.RegisterProxySetting(category, VAR_PREFIX .. "MINIMAP_BUTTON", Settings.VarType.Boolean,
+    local minimap = RegisterProxy(category, VAR_PREFIX .. "MINIMAP_BUTTON", Settings.VarType.Boolean,
         L["Options_MinimapButton"], UI_DEFAULTS.minimapButton,
         function() return ns:GetUISettings().minimapButton and true or false end,
         function(value)
@@ -335,16 +366,19 @@ local function FillMainCategory(category, layout)
             ns:UpdateMinimapButton()
         end)
     Settings.CreateCheckbox(category, minimap, L["Options_MinimapButtonTip"])
-    local devMode = Settings.RegisterProxySetting(category, VAR_PREFIX .. "DEV_MODE", Settings.VarType.Boolean,
+    local devMode = RegisterProxy(category, VAR_PREFIX .. "DEV_MODE", Settings.VarType.Boolean,
         L["Options_DevMode"], UI_DEFAULTS.devMode,
         function() return ns:IsDevMode() end,
         function(value) ns:GetUISettings().devMode = value end)
     Settings.CreateCheckbox(category, devMode, L["Options_DevModeTip"])
-    local respect = Settings.RegisterProxySetting(category, VAR_PREFIX .. "RESPECT_ADDONS", Settings.VarType.Boolean,
+    local respect = RegisterProxy(category, VAR_PREFIX .. "RESPECT_ADDONS", Settings.VarType.Boolean,
         L["Options_RespectAddons"], true,
         function() return ns:GetUISettings().respectOtherAddons ~= false end,
         function(value) ns:GetUISettings().respectOtherAddons = value end)
     Settings.CreateCheckbox(category, respect, L["Options_RespectAddonsTip"])
+
+    AddButton(layout, nil, { label = "Options_ResetAll", tooltip = "Options_ResetAllTip", confirm = true,
+        func = function() ns:ResetAllSettings() end })
 
     local base, extensions = ns:GetOptionModules()
     for _, group in ipairs({ { "Options_Base", base }, { "Options_Extensions", extensions } }) do
@@ -396,6 +430,19 @@ local MINIMAP_BUTTON = {
     getAngle = function() return ns:GetUISettings().minimapAngle or UI_DEFAULTS.minimapAngle end,
     setAngle = function(angle) ns:GetUISettings().minimapAngle = angle end,
 }
+
+-- General page (minimap button, developer mode, respect other add-ons, button position).
+function ns:ResetUISettings()
+    local settings = self:GetUISettings()
+    if not settings then
+        return
+    end
+    for key, value in pairs(UI_DEFAULTS) do
+        settings[key] = value
+    end
+    settings.respectOtherAddons = nil
+    self:UpdateMinimapButton()
+end
 
 function ns:UpdateMinimapButton()
     local settings = self:GetUISettings()

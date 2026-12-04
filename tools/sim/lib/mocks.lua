@@ -843,6 +843,7 @@ return function(Sim)
             function setting:GetName() return self.name end
             function setting:GetDefaultValue() return self.default end
             function setting:SetValueChangedCallback() end
+            function setting:NotifyUpdate() Sim:RecordCall("Setting.NotifyUpdate", self.variable) end
             table.insert(Sim.settings, setting)
             return setting
         end,

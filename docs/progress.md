@@ -10,7 +10,7 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 | Bereich | Fortschritt | ✓ | ~ | Punkte |
 |---|---|---|---|---|
 | 0. Grundlagen | `█████████████████▓▓▓` | 13 | 2 | 13/15 |
-| 1. Core | `█████████▓▓▓▓▓▓▓▓▓░░` | 7 | 7 | 7/15 |
+| 1. Core | `████████▓▓▓▓▓▓▓▓▓▓░░` | 7 | 8 | 7/16 |
 | 2. LevelUp | `██████████▓▓▓▓▓▓▓▓░░` | 4 | 3 | 4/8 |
 | 3. Bars | `█████████▓▓▓▓▓▓▓▓▓░░` | 10 | 10 | 10/22 |
 | 4. Setup | `███████▓▓▓▓▓▓▓▓▓▓▓░░` | 3 | 6 | 3/10 |
@@ -26,7 +26,7 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 | 12. Merchant | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 1 | 2 | 1/4 |
 | 13. Reputation | `███████▓▓▓▓▓▓▓░░░░░░` | 1 | 1 | 1/3 |
 | 14. Simulator (Linux) | `████████████████████` | 11 | 0 | 11/11 |
-| **Gesamt** | `█████████▓▓▓▓▓▓▓▓▓░░` | **68** | **70** | **68/151 (45 %)** – mit ungetestetem Code 138/151 (91 %) |
+| **Gesamt** | `█████████▓▓▓▓▓▓▓▓▓░░` | **68** | **71** | **68/152 (45 %)** – mit ungetestetem Code 139/152 (91 %) |
 
 Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Export). Bars mit Original-Retail-Grafik ingame bestätigt (Buttons, Mikromenü, XP-Leiste)
 
@@ -63,6 +63,7 @@ Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Exp
 - [x] Eigenes Optionsfenster im Retail-Stil – getestet („durch klicken war erst mal ok“), dann auf Nutzerwunsch durch Blizzards Einstellungen ersetzt (2026-11-08)
 - [~] Optionen in Blizzards Einstellungen (Esc → Optionen → AddOns → ForeverButRetail): Hauptseite mit Allgemein + Modul-Schaltern, je Modul eine Unterseite, automatisch aus `module.options` (Proxy-Settings, Häkchen/Auswahl/Regler/Knöpfe, Hinweise im Überschrift-Tooltip); `/fbr` und Minimap-Button öffnen sie; eigenes Fenster entfernt
 - [~] `Core/Slash.lua` – `/fbr` (auch `/foreverbutretail`, alt `/comfy`), `list`, `enable|disable <Modul>`, Modul-Befehle via `ns:RegisterSlashCommand`
+- [~] `Core/Reset.lua` – Einstellungen zurücksetzen: Button je Modulseite und „Alle Einstellungen zurücksetzen“ auf der Hauptseite (zweiter Klick), `/fbr reset <Modul|all>` (zweimal eingeben); nur Schlüssel aus `module.options` + An/Aus, gesammelte Daten und Assistenten-Wahl (`noReset`) bleiben; Simulator-Szenario `14_reset.lua` (2026-12-04)
 - [x] `Core/Probe.lua` – `/fbr probe` hat seinen Zweck erfüllt (Retail-Dateien im Client nachgewiesen) und ist entfernt (2026-11-08)
 - [x] `Core/Startup.lua` – `ADDON_LOADED` → DB + `OnInitialize`; `PLAYER_LOGIN` → `OnEnable` + Optionen
 - [x] `Locales/enUS.lua`, `Locales/deDE.lua` (fehlende Keys zeigen den Key selbst)
@@ -80,7 +81,7 @@ Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Exp
 - Modul-Dateien kommen in der TOC **nach** `Core\Startup.lua`.
 - Ein Modul registriert Events mit sich selbst als Owner: `ns:RegisterEvent("EVENT", module, handler)`. Beim Deaktivieren entfernt Core die Events automatisch.
 - Modulnamen im Optionsfenster: Locale-Keys `Module_<Name>` (lang), `ModuleShort_<Name>` (Navigation), `ModuleDesc_<Name>` (Seitenbeschreibung).
-- Unter-Optionen: `options = { { type, key, label, tooltip, ... } }` (Schema siehe Kopf von `Core/Options.lua`: toggle/slider/select/button/header/description, `disabled`, `get`/`set`, `confirm`), Default aus `defaults[key]`, Änderung → `module:OnOptionChanged(key, value)`.
+- Unter-Optionen: `options = { { type, key, label, tooltip, ... } }` (Schema siehe Kopf von `Core/Options.lua`: toggle/slider/select/button/header/description, `disabled`, `get`/`set`, `confirm`, `noReset`; jede Option braucht `tooltip`), Default aus `defaults[key]`, Änderung → `module:OnOptionChanged(key, value)`.
 - Slash-Befehle: `ns:RegisterSlashCommand("name", handler)` in `OnInitialize`.
 
 ## 2. LevelUp
