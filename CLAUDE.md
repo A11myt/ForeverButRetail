@@ -21,7 +21,7 @@
 - Ingame-Test: **Junction funktioniert nicht** (Forever-Client erkennt sie nicht). Stattdessen nach jeder Änderung
   `pwsh -File tools\deploy.ps1` ausführen – kopiert nur Addon-Dateien (ohne `blizzard-ui/`, `docs/`, `tools/`, `*.md`)
   nach `<WoW>\_forever_\Interface\AddOns\`.
-- Release-Paket: `pwsh -File tools\package.ps1` → `dist\ForeverButRetail-<Version>.zip`.
+- Release-Paket: `pwsh -File tools\package.ps1` → `dist\ForeverButRetail-<Version>.zip` (Linux: `tools/package.sh`, prüft zusätzlich TOC-Dateien, Versionen und `.pkgmeta`).
 - Button-Texturen ändern: `tools/make-textures.ps1` anpassen und ausführen (optional `-PreviewDir <scratchpad>` für PNG-Vorschauen), dann deployen.
 
 ### Testablauf (ohne Screenshots vom Nutzer)
@@ -33,11 +33,13 @@
 - Retail-Atlas-Daten neu erzeugen: Hilfs-Addon `tools/RetailAtlasDump` liegt in `_retail_\Interface\AddOns`; Retail einloggen, `/reload`, dann `pwsh -File tools\build-retail-atlas.ps1`.
 
 ### Verify (Linux/claude-box)
-Vor jedem PR (alle drei müssen mit Exit 0 enden; `pwsh` gibt es auf der Box nicht):
+Vor jedem PR (alle müssen mit Exit 0 enden; `pwsh` gibt es auf der Box nicht):
 1. `tools/sim/lint.sh` – luacheck über alle Addon-Dateien (`.luacheckrc`, WoW-Globals aus der generierten API-Liste).
 2. `tools/sim/run.sh` – Headless-Simulator: alle Addons, /reload mit SavedVariables (deDE), jede Klasse, jede
    Erweiterung allein und ohne sie, Simulator-Selbsttest. Einzelner Lauf zum Debuggen:
    `tools/sim/run.sh --scenario <name> --verbose --chat`.
-3. Bei neuer API/neuen Events: `blizzard-ui` aktualisieren und `tools/sim/gen/generate.sh --pull`, `tools/sim/data/api.lua` mitcommitten.
+3. `tools/package.sh --check` – baut das Release-Zip probeweise: jede TOC-Datei vorhanden, gleiche Suite-Version,
+   `.pkgmeta` (move-folders, ignore) passt zu `Extensions/` und den Entwicklerdateien.
+4. Bei neuer API/neuen Events: `blizzard-ui` aktualisieren und `tools/sim/gen/generate.sh --pull`, `tools/sim/data/api.lua` mitcommitten.
 - Neue Features: Szenario in `tools/sim/scenarios/` ergänzen; neue erwartete Proben (`if X then`) nur mit Begründung in `tools/sim/allow.lua`.
 - Der Simulator rendert nicht: Aussehen/Positionen bleiben Ingame-Test (Testablauf oben) – im PR als „ingame ungetestet“ nennen.

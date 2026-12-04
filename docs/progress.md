@@ -25,8 +25,8 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 | 11. FlightTimer | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 1 | 2 | 1/4 |
 | 12. Merchant | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 1 | 2 | 1/4 |
 | 13. Reputation | `███████▓▓▓▓▓▓▓░░░░░░` | 1 | 1 | 1/3 |
-| 14. Simulator (Linux) | `████████████████████` | 8 | 0 | 8/8 |
-| **Gesamt** | `█████████▓▓▓▓▓▓▓▓▓░░` | **65** | **70** | **65/148 (44 %)** – mit ungetestetem Code 135/148 (91 %) |
+| 14. Simulator (Linux) | `████████████████████` | 9 | 0 | 9/9 |
+| **Gesamt** | `█████████▓▓▓▓▓▓▓▓▓░░` | **66** | **70** | **66/149 (44 %)** – mit ungetestetem Code 136/149 (91 %) |
 
 Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Export). Bars mit Original-Retail-Grafik ingame bestätigt (Buttons, Mikromenü, XP-Leiste)
 
@@ -264,4 +264,5 @@ Headless-Test ohne Spiel auf der claude-box (`lua5.1`); Details in [tools/sim/RE
 - [x] `.luacheckrc` + `tools/sim/lint.sh` (WoW-Globals aus der generierten API-Liste, `C_*`-Felder werden geprüft)
 - [x] Erste Funde behoben (2026-12-03): `Core/SelfTest.lua` kompilierte nicht (Kopf von `DescribeBarFill` fehlte → Selbsttest und `/fbr selftest` ingame tot); `local x, y = mapPos and mapPos:GetXY()` in Gather-/Journal-Kartenpins lieferte immer `y = nil` (Vergleichsfehler bei Pins aus anderen Karten); unbenutzte Locals
 - [x] Szenarien für Gather (Fund speichern/zusammenlegen, falsche Casts ignorieren, „nur eigene Berufe“, `/fbr gather [clear]`), Journal (Dungeon-Hinweis, Bosskill, Wipe, unbekannte Instanz → `discovered`, Slash-Befehle), Quests (Fenster, gebündelte Refreshs, Debug) und Talents (alle Slash-Befehle ohne Talentbaum, im Kampf); Mocks für Spielerposition, Kartengröße und Berufe (2026-12-04)
+- [x] `tools/package.sh` (Release-Zip auf Linux) mit Paket-Prüfung: TOC-Dateien vorhanden, Suite-Version, `.pkgmeta` move-folders/ignore; Fund: `.pkgmeta` hätte `TODO-Jason.md` und die Journal-`AGENTS.md` ausgeliefert (2026-12-04). CI-Entwurf in `docs/ci/ci.yml`
 
