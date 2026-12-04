@@ -1,4 +1,4 @@
-# TODO – Jason
+# TODO – Maintainer
 
 Punkte, die ein Agent nicht selbst erledigen darf (Geld, Accounts, Veröffentlichung, Recht, Produktentscheidungen)
 oder die nur ingame gehen. Ingame-Fragen im Detail: [docs/questions.md](docs/questions.md).

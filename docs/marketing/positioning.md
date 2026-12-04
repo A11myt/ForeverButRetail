@@ -1,6 +1,6 @@
 # Positionierung & Zielgruppe (Entwurf)
 
-> Entwurf vom Agenten, 2026-12-04. Nichts davon ist veröffentlicht. Kanäle, Accounts und Zeitpunkt entscheidet Jason
+> Entwurf vom Agenten, 2026-12-04. Nichts davon ist veröffentlicht. Kanäle, Accounts und Zeitpunkt entscheidet der Maintainer
 > (siehe TODO-Jason.md). Keine Preise – das Addon ist MIT-lizenziert und kostenlos.
 
 ## Ein Satz
@@ -36,7 +36,7 @@ In allen Texten klar sagen: Beta, Talent-Pfade erst für Paladin/Magier/Hexenmei
 Locker, spielernah, knapp. Keine Superlative („das beste UI“), kein Vergleich mit namentlich genannten fremden
 Addons in Werbetexten. Screenshots sprechen lassen (vorher/nachher).
 
-## Offene Punkte für Jason
+## Offene Punkte für den Maintainer
 
 - Screenshots/GIF: vorher/nachher Aktionsleisten, Journal-Fenster, Talent-Overlay, Lehrer-Markierungen (ingame aufnehmen).
 - Logo/Icon für CurseForge/Wago (TOC `IconTexture` ist schon vorgesehen).

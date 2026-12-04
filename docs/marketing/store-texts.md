@@ -70,7 +70,7 @@ nicht aus Classic portiert.
 
 Action Bars · Unit Frames · Map & Minimap · Dungeons · Quests & Leveling · Tooltips · Bags & Inventory
 
-## Screenshot-Liste (aufnehmen: Jason, ingame)
+## Screenshot-Liste (aufnehmen: Maintainer, ingame)
 
 1. Hauptleiste vorher/nachher (Greif, Knöpfe, Mikromenü)
 2. Journal-Raster mit den neuen Forever-Dungeons

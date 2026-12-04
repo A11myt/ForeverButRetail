@@ -8,11 +8,11 @@ Weg zur öffentlichen Version: [release.md](release.md). Regel aus AGENTS.md: **
 
 | # | Punkt | Warum | Wer |
 |---|---|---|---|
-| 1 | **Testsession 1** ([questions.md](questions.md)) – Blöcke A–E | 70 Punkte nur „Code fertig“; Simulator deckt Lua-/API-Fehler ab, nicht Aussehen und echte Server-Daten | Jason ingame, Agent wertet aus |
+| 1 | **Testsession 1** ([questions.md](questions.md)) – Blöcke A–E | 70 Punkte nur „Code fertig“; Simulator deckt Lua-/API-Fehler ab, nicht Aussehen und echte Server-Daten | Maintainer ingame, Agent wertet aus |
 | 2 | Funde aus der Testsession beheben, `[~]` → `[x]` | Testschuld abbauen | Agent |
-| 3 | Talent-Pfade für weitere Klassen | README „known limitations“; braucht den Baum-Dump je Klasse (einmal einloggen) | Jason Dump, Agent Daten |
+| 3 | Talent-Pfade für weitere Klassen | README „known limitations“; braucht den Baum-Dump je Klasse (einmal einloggen) | Maintainer Dump, Agent Daten |
 | 4 | Lehrer-Bewertungen gegen den Lehrer-Dump prüfen | heute aus Classic-Wissen; Regel „Client-Dumps schlagen Handdaten“ | Agent nach Dump |
-| 5 | Neue Forever-Dungeons: Instanz-/NPC-IDs aus `discovered` nachtragen | 4 Dungeons ohne Bossliste | Jason spielt, Agent trägt ein |
+| 5 | Neue Forever-Dungeons: Instanz-/NPC-IDs aus `discovered` nachtragen | 4 Dungeons ohne Bossliste | Maintainer spielt, Agent trägt ein |
 | 6 | Release-Feinschliff (release.md 10–12): einheitliche Begriffe, Hilfetexte, „Alles zurücksetzen“ | öffentliche Version soll ohne Erklärung funktionieren | Agent |
 
 ## Danach (1.x, nur nach OK)
@@ -23,7 +23,7 @@ Weg zur öffentlichen Version: [release.md](release.md). Regel aus AGENTS.md: **
 - **Gather:** Export/Import der Fundorte zwischen Accounts (nur eigene Daten, keine fremden Datenbanken).
 - **Simulator:** Szenarien für Bars/Frames/Setup-Assistent vertiefen (Wizard-Durchlauf, Layout wiederherstellen) und
   Mocks für C_Traits, damit „Nach Pfad verteilen“ mit einem Beispielbaum geprüft werden kann.
-- **CI:** `tools/sim/lint.sh` + `tools/sim/run.sh` als GitHub-Action auf dem öffentlichen Zweig (braucht Jasons OK,
+- **CI:** `tools/sim/lint.sh` + `tools/sim/run.sh` als GitHub-Action auf dem öffentlichen Zweig (braucht OK des Maintainers,
   siehe TODO-Jason.md).
 
 ## Ideen (ungeprüft, erst fragen)

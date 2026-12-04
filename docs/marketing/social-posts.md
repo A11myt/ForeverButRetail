@@ -1,6 +1,6 @@
 # Social-Posts (Entwürfe)
 
-> Entwurf, 2026-12-04 – **nicht posten** ohne Jason. Kanalregeln (Eigenwerbung, Flair) vorher prüfen.
+> Entwurf, 2026-12-04 – **nicht posten** ohne den Maintainer. Kanalregeln (Eigenwerbung, Flair) vorher prüfen.
 > Platzhalter: `<LINK>` = GitHub/CurseForge/Wago, `<SCREENSHOT>` = Bild aus store-texts.md.
 
 ## 1. Beta-Ankündigung (Reddit, Forever-Community) – EN

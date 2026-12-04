@@ -1,6 +1,6 @@
 # Marketingplan (Entwurf)
 
-> Entwurf, 2026-12-04. Nichts wird ohne Jason veröffentlicht; alle Accounts/Kanäle sind seine Entscheidung.
+> Entwurf, 2026-12-04. Nichts wird ohne den Maintainer veröffentlicht; Accounts und Kanäle entscheidet der Maintainer.
 > Positionierung: [positioning.md](positioning.md) · Texte: [store-texts.md](store-texts.md) · Posts: [social-posts.md](social-posts.md)
 
 ## Ziel
@@ -14,10 +14,10 @@ sammeln (das ist der größte Nutzen der Beta) und die Talent-/Dungeon-Daten mit
 |---|---|---|---|
 | 0. Bereit machen | vor jedem Post | Testsession 1 durch, README-Screenshots, Issue-Vorlagen (Bug/Datenkorrektur), Release-Zip | release.md „Muss“ |
 | 1. Leise Beta | Woche 1–2 | GitHub-Release + WowUp-Installation per URL; ein Post in einer Forever-Community (Reddit/Discord) mit Bitte um Feedback | Phase 0 |
-| 2. Listing | nach den ersten Fixes | CurseForge + Wago (gleiche Texte, `.pkgmeta` existiert); Changelog je Version | Accounts (Jason) |
+| 2. Listing | nach den ersten Fixes | CurseForge + Wago (gleiche Texte, `.pkgmeta` existiert); Changelog je Version | Accounts (Maintainer) |
 | 3. Wiederkehrend | je Version | kurzer Changelog-Post mit einem GIF/Screenshot des neuen Teils | – |
 
-## Kanäle (Vorschläge, Jason entscheidet)
+## Kanäle (Vorschläge, Maintainer entscheidet)
 
 - **GitHub Releases** – schon vorhanden (`public`-Zweig), Installationsweg für WowUp.
 - **CurseForge / Wago** – wo WoW-Spieler Addons suchen; beide lesen `.pkgmeta`.
@@ -34,7 +34,7 @@ sammeln (das ist der größte Nutzen der Beta) und die Talent-/Dungeon-Daten mit
 
 Die Erweiterungen lernen beim Spielen (Lehrer-Dump, Talentbaum, entdeckte Instanzen, Flugzeiten). Idee: eine
 Anleitung „So hilfst du mit Daten“ (SavedVariables-Ausschnitt als Issue anhängen) – **ohne Charakternamen**.
-Vorher klären: Datenschutz-Hinweis im Issue-Template (rechtliche Prüfung = Jason).
+Vorher klären: Datenschutz-Hinweis im Issue-Template (rechtliche Prüfung = Maintainer).
 
 ## Risiken
 
