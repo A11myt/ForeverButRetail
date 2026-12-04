@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Reset settings**: a button at the end of every module page, **Reset all settings** on the main page and
+  `/fbr reset <module|all>` (second click / second command to confirm). Only settings are reset – gathering spots,
+  flight times, journal finds and the setup wizard's choices are kept.
+- **`/fbr help`** lists every command of the loaded modules with a description (also after a mistyped command);
+  the main settings page has buttons for the setup wizard and the command list.
+- Every option now has a help text; wording unified in English and German (e.g. "settings", "Retail look").
+- "Reset comfort settings" is now called "Restore previous game settings" (it brings back your own values).
+
 ## 0.6.0 (beta)
 
 - Renamed from ForeverComfort to **ForeverButRetail** (folders `ForeverButRetail`, `ForeverButRetail_*`; chat command `/fbr`, `/comfy` still works).

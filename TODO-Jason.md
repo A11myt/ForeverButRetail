@@ -9,6 +9,8 @@ oder die nur ingame gehen. Ingame-Fragen im Detail: [docs/questions.md](docs/que
       prüft inzwischen Gather, Journal, Quests und Talente auf Lua-/API-Fehler – im Spiel geht es vor allem um Aussehen,
       echte Server-Daten (Lehrer, Talentbaum, Dungeon-IDs) und ob Boss-Beute über ein Plünderfenster kommt.
 - [ ] Charaktere anderer Klassen einmal einloggen (Talentbaum-Dump für neue Talent-Pfade).
+- [ ] **Urlaubs-Branch** (Draft-PR `[urlaub]`): Kurztest N1–N5 in `docs/questions.md` (Zurücksetzen, `/fbr help`,
+      neue Buttons) – ≈ 5 min, dazu Blizzards „Standard“-Button bei AddOn-Seiten nur ansehen, nicht klicken.
 
 ## Entscheidungen
 
@@ -21,6 +23,9 @@ oder die nur ingame gehen. Ingame-Fragen im Detail: [docs/questions.md](docs/que
       (Tooltips, ItemLevel, FlightTimer, Merchant, Reputation, Quests, Journal), in der Addon-Liste mit „(experimentell)“
       im `## Notes`-Feld kennzeichnen, aber **nicht** standardmäßig abschalten (sonst findet sie niemand). Alternative:
       erst nach der Kurz-Testsession (`docs/questions.md`, 15 Punkte) veröffentlichen. Deine Entscheidung.
+
+- [ ] **Profile / Import-Export** der Einstellungen (release.md 11, ROADMAP „Danach“): als nächstes Vorhaben
+      freigeben? „Alles zurücksetzen“ ist inzwischen umgesetzt (setzt nur Einstellungen zurück, keine Daten).
 
 ## Accounts / Veröffentlichung (nur du)
 

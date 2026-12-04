@@ -44,8 +44,19 @@ Extensions – separate add-ons, listed under ForeverButRetail in the add-on lis
 
 ## Commands
 
-`/fbr` settings · `/fbr setup` setup again · `/fbr list` modules · `/fbr journal` · `/fbr talents` ·
-`/fbr quests` · `/fbr gather`
+`/fbr help` lists every command of the loaded modules with a short description. The most important ones:
+
+| Command | What it does |
+|---|---|
+| `/fbr` | open the settings |
+| `/fbr setup` | open the setup wizard again (Retail layout, comfort settings) |
+| `/fbr list` · `/fbr enable <module>` · `/fbr disable <module>` | modules and switching them |
+| `/fbr reset <module>` · `/fbr reset all` | settings back to defaults (type twice to confirm; collected data is kept) |
+| `/fbr journal` · `/fbr talents` · `/fbr quests` · `/fbr gather` · `/fbr trainer` · `/fbr levelup` | extensions |
+
+Every option has a help text in the settings. Every module page ends with **Reset settings**; the main page has
+**Reset all settings** (both need a second click). Gathering spots, flight times and journal finds are never deleted
+by a reset, and the Retail layout and comfort settings stay as chosen in the setup wizard.
 
 ## Beta – known limitations
 
@@ -67,15 +78,20 @@ This is a **beta**. Built for WoW Forever (Interface 16001), which differs from 
 
 ## Deutsch
 
-Retail-Komfort und Retail-Optik für **WoW Forever**.
+Retail-Komfort und Retail-Look für **WoW Forever**.
 
 **Installation mit WowUp:** *Addons holen → Von URL installieren* → `https://github.com/A11myt/ForeverButRetail`
 einfügen; Updates kommen dann automatisch. **Von Hand:** Zip aus den Releases nach `World of Warcraft\_forever_\Interface\AddOns` entpacken, Spiel starten. Beim ersten
 Login fragt eine kurze Einrichtung, ob Retail-Layout und Komfort-Einstellungen gesetzt werden – ohne dein OK
 wird nichts geändert. Einstellungen: **Esc → Optionen → AddOns → ForeverButRetail** oder `/fbr`.
 
-Enthalten sind die Basis (Retail-Optik, Einrichtung) und die oben aufgeführten Erweiterungen – jede einzeln
+Enthalten sind die Basis (Retail-Look, Einrichtung) und die oben aufgeführten Erweiterungen – jede einzeln
 abschaltbar.
+
+**Befehle:** `/fbr help` zeigt alle Befehle mit kurzer Beschreibung. `/fbr reset <Modul>` bzw. `/fbr reset all`
+(zweimal eingeben) setzt Einstellungen auf Standard; in den Einstellungen hat jede Modulseite unten „Einstellungen
+zurücksetzen“, die Hauptseite „Alle Einstellungen zurücksetzen“. Gesammelte Daten (Sammelorte, Flugzeiten,
+Journal-Funde) bleiben dabei immer erhalten.
 
 **Beta:** Talent-Pfade bisher für Paladin, Magier und Hexenmeister; Lehrer-Bewertungen und Endgame-Beute noch
 nicht vollständig geprüft; bei den neuen Forever-Dungeons fehlen teils Bosslisten und Quest-IDs (werden beim
