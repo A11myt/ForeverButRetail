@@ -30,7 +30,8 @@ Ziel: ForeverButRetail öffentlich anbieten (CurseForge/Wago/GitHub). Stand 2026
 
 ## Feinschliff
 
-- [ ] **10.** Einheitliche Begriffe/Tooltips, Hilfetexte in den Optionen.
+- [x] **10.** Einheitliche Begriffe/Tooltips, Hilfetexte in den Optionen – Glossar [glossary.md](glossary.md), jede Option
+      mit Hilfetext (geprüft von `tools/sim/locales.py` in `tools/sim/lint.sh`), 2026-12-04.
 - [ ] **11.** Profile, Import/Export, „Alles zurücksetzen“.
 - [ ] **12.** Weitere Sprachen (Fallback Englisch).
 

@@ -64,7 +64,7 @@ comfyUi/            # Basis, wird als AddOns\ForeverButRetail ausgeliefert (tool
 ├── Data/            # Basis-Daten (RetailAtlas.lua, generiert aus dem Retail-Client)
 ├── Locales/         # deDE, enUS
 ├── Media/           # Eigene Texturen/Fonts (nur freie Lizenzen), Buttons/ aus tools/make-textures.ps1
-├── docs/            # progress.md (Checkliste), questions.md (offene Fragen/Tests), release.md (Weg zur öffentlichen Version), api-check.md
+├── docs/            # progress.md (Checkliste), questions.md (offene Fragen/Tests), release.md (Weg zur öffentlichen Version), api-check.md, glossary.md (Begriffe deDE/enUS)
 ├── tools/           # deploy, package (Release-Zip; package.sh für Linux/CI), lint, read-selftest, screenshot, Generatoren; Config.ps1 + local.config (WoW-Pfad, nicht im Repo) – nicht ausgeliefert
 │   └── sim/         # Headless-WoW-Simulator für Linux (lua5.1): run.sh, lint.sh, Szenarien, generierte API-Daten (README.md)
 ├── README.md, CHANGELOG.md, LICENSE (MIT), .pkgmeta (CurseForge/Wago)
@@ -113,7 +113,7 @@ comfyUi/            # Basis, wird als AddOns\ForeverButRetail ausgeliefert (tool
 - Module registrieren sich über `ns:RegisterModule(name, module)` mit `OnInitialize`, `OnEnable`, `OnDisable`.
 - Events über den zentralen Dispatcher in `Core/`, nicht ein Frame pro Modul.
 - Defaults pro Modul in einer `defaults`-Tabelle; Merge mit SavedVariables beim Laden, nie Nutzerdaten überschreiben.
-- Alle sichtbaren Texte über `ns.L["Key"]` (Locales deDE + enUS).
+- Alle sichtbaren Texte über `ns.L["Key"]` (Locales deDE + enUS), Begriffe nach `docs/glossary.md`, jede Option mit Hilfetext (`tooltip`).
 - Funktionen kurz halten, sprechende Namen, Kommentare nur wo das Warum nicht offensichtlich ist.
 - Keine externen Libraries ohne Rücksprache. Falls nötig (z.B. LibStub, CallbackHandler): eingebettet via `.pkgmeta` `externals`, nicht kopiert.
 

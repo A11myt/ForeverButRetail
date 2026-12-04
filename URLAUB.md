@@ -25,7 +25,7 @@ Journal-Funde) zu verlieren.
       Übernehmen/Überspringen, erneut öffnen, Komfort-CVars zurück, vorheriges Layout wiederherstellen) und eine
       Locale-Prüfung im Simulator: jeder benutzte `L[...]`-Schlüssel in enUS und deDE vorhanden, jede Option mit
       Beschriftung und Hilfetext.
-- [ ] **M2 Hilfetexte & Begriffe** – Glossar `docs/glossary.md` (deDE/enUS: Erweiterung, Modul, Bearbeitungsmodus, …),
+- [x] **M2 Hilfetexte & Begriffe** – Glossar `docs/glossary.md` (deDE/enUS: Erweiterung, Modul, Bearbeitungsmodus, …),
       alle Optionen ohne Hilfetext ergänzen, uneinheitliche Begriffe in `Locales/` und Erweiterungs-`Locales.lua` angleichen.
 - [ ] **M3 Zurücksetzen** – je Modul „Einstellungen zurücksetzen“ (nur Schlüssel aus `module.options` + an/aus, keine
       gesammelten Daten), auf der Hauptseite „Alles zurücksetzen“ (mit Bestätigung) und `/fbr reset [modul]`;
@@ -59,3 +59,7 @@ Journal-Funde) zu verlieren.
   - Stolperstein: Szenarien mit `01_`-Präfix laufen bei jedem `--scenario`-Filter mit (sim.lua behandelt sie als Basis)
     → Setup heißt `02_setup.lua`. Der Optionen-Test klickt „Vorheriges Layout wiederherstellen“ (ohne Bestätigung),
     daher ist nach /reload `autoLayout` aus – im Szenario berücksichtigt.
+  - **M2 fertig:** `docs/glossary.md` (Grundsätze + 20 Begriffe). Angeglichen: „Optionen“ → „Einstellungen“ (außer
+    Menüpfad Esc → Optionen), „Knopf“ → „Button“, „Retail-Optik/-Stil“ → „Retail-Look“ (≠ „Retail-Grafik“ = Original-
+    Texturen), enUS britisch („Coloured“) und „add-on“, „Komfort-Einstellungen zurücksetzen“ →
+    „Vorherige Spieleinstellungen wiederherstellen“ (zurücksetzen = Standard, wiederherstellen = vorheriger Zustand).
