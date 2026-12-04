@@ -1,5 +1,5 @@
 # Baut das Release-Paket: dist\ForeverButRetail-<Version>.zip mit der Basis (ForeverButRetail\) und allen
-# Erweiterungen (ForeverButRetail_*\) – ohne Entwicklerdateien (docs, tools, blizzard-ui, *.md, Git).
+# Erweiterungen (ForeverButRetail_*\) – ohne Entwicklerdateien (docs, tools inkl. tools/sim, blizzard-ui, *.md, .luacheckrc, Git).
 # Spieler entpacken die Zip einfach nach World of Warcraft\_forever_\Interface\AddOns.
 # Aufruf: pwsh -File tools\package.ps1
 param(
@@ -23,7 +23,7 @@ if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Force $stage | Out-Null
 
 $excludeDirs = @("blizzard-ui", "docs", "tools", "dist", ".git", ".claude", ".vscode")
-$excludeFiles = @("*.md", ".gitignore", ".gitattributes", ".pkgmeta", "local.config", "*.ps1")
+$excludeFiles = @("*.md", ".gitignore", ".gitattributes", ".pkgmeta", ".luacheckrc", "local.config", "*.ps1")
 
 function Copy-Addon([string]$from, [string]$name, [string[]]$extraExcludeDirs) {
     $target = Join-Path $stage $name
