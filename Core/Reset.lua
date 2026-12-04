@@ -94,4 +94,4 @@ local function HandleReset(args)
     end
 end
 
-ns:RegisterSlashCommand("reset", HandleReset)
+ns:RegisterSlashCommand("reset", HandleReset, "Help_Reset")

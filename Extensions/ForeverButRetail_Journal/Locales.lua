@@ -100,6 +100,8 @@ L["Journal_MinimapDrag"] = "Drag: move button"
 L["Journal_Debug"] = "Instance: %s (type %s, ID %s), known: %s. Target: %s (NPC ID %s)."
 L["Journal_DebugNone"] = "none"
 
+L["Journal_SlashHelp"] = "/fbr journal - open the Adventure Guide · /fbr journal entrances - recorded dungeon entrances"
+
 if GetLocale() ~= "deDE" then
     return
 end
@@ -198,3 +200,4 @@ L["Journal_MinimapClick"] = "Klick: öffnen/schließen"
 L["Journal_MinimapDrag"] = "Ziehen: Button verschieben"
 L["Journal_Debug"] = "Instanz: %s (Typ %s, ID %s), bekannt: %s. Ziel: %s (NPC-ID %s)."
 L["Journal_DebugNone"] = "keine"
+L["Journal_SlashHelp"] = "/fbr journal - Abenteuerführer öffnen · /fbr journal entrances - erfasste Dungeon-Eingänge"

@@ -395,7 +395,7 @@ end
 -- Lifecycle
 
 function Gather:OnInitialize()
-    ns:RegisterSlashCommand("gather", HandleSlash)
+    ns:RegisterSlashCommand("gather", HandleSlash, "Gather_Help")
 end
 
 function Gather:OnEnable()

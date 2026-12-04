@@ -808,7 +808,7 @@ function Talents:OnInitialize()
             return
         end
         HandleSlash(args)
-    end)
+    end, "Talents_SlashHelp")
 end
 
 function Talents:OnEnable()

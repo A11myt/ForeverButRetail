@@ -225,7 +225,7 @@ end
 function LevelUp:OnInitialize()
     ns:RegisterSlashCommand("levelup", function()
         LevelUp:ShowTest()
-    end)
+    end, "LevelUp_SlashHelp")
 end
 
 function LevelUp:OnEnable()

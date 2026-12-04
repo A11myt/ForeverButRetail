@@ -14,7 +14,7 @@ Kein Ersatz des Blizzard-UIs, sondern **Reskin + Zusatzmodule**. Alles, was Bliz
   (`## Dependencies: ForeverButRetail`, `## Group: ForeverButRetail`, `## Category: |cff66ccffForever|rButRetail`), eigenen
   Texten (`Locales.lua`) und eigenen Daten. In der Addon-Liste erscheint sie eingeklappt unter der Basis und ist dort einzeln abschaltbar.
 - Erweiterungen nutzen nur die öffentliche Basis-API `ForeverButRetail` (= `ns` der Basis): `RegisterModule`, `RegisterEvent`, `RegisterUnitEvent` (nur für bestimmte Einheiten, z.B. "player" – spart CPU),
-  `RegisterSlashCommand`, `RunOutOfCombat`, `L`, `SetRetailAtlas`/`RetailizeFrame`, `SetMinimapButtonShown`, `IsSecret`, `GetAtlasName`
+  `RegisterSlashCommand` (3. Argument: Locale-Key des Hilfetexts für `/fbr help`, 4.: nur im Entwicklermodus), `RunOutOfCombat`, `L`, `SetRetailAtlas`/`RetailizeFrame`, `SetMinimapButtonShown`, `IsSecret`, `GetAtlasName`
   usw. Ihre Daten liegen in `ForeverButRetailDB.modules[<Name>]`. Gemeinsame Helfer gehören in die Basis, nicht kopiert in Erweiterungen.
 - Neue Features **standardmäßig als Erweiterung** bauen; in die Basis nur, was zum Standard-Styling oder Core gehört.
 - Andere UI-Addons (ElvUI, Bartender, Bagnon, SexyMap, TipTac …): Bereiche, die sie übernehmen, fragen `ns:GetConflict(part)`

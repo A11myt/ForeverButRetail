@@ -345,7 +345,7 @@ end)
 
 ns:RegisterSlashCommand("selftest", function()
     ns:RunSelfTest("manual")
-end)
+end, "Help_SelfTest", true)
 
 local selfTestOwner = {}
 ns:RegisterEvent("PLAYER_LOGIN", selfTestOwner, function()

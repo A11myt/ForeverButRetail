@@ -377,6 +377,12 @@ local function FillMainCategory(category, layout)
         function(value) ns:GetUISettings().respectOtherAddons = value end)
     Settings.CreateCheckbox(category, respect, L["Options_RespectAddonsTip"])
 
+    if ns.modules.Setup then
+        AddButton(layout, nil, { label = "Options_BtnWizard", tooltip = "Options_BtnWizardTip",
+            func = function() ns:RunSlashCommand("setup") end })
+    end
+    AddButton(layout, nil, { label = "Options_BtnHelp", tooltip = "Options_BtnHelpTip",
+        func = function() ns:PrintSlashHelp() end })
     AddButton(layout, nil, { label = "Options_ResetAll", tooltip = "Options_ResetAllTip", confirm = true,
         func = function() ns:ResetAllSettings() end })
 

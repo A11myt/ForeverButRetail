@@ -30,7 +30,7 @@ Journal-Funde) zu verlieren.
 - [x] **M3 Zurücksetzen** – je Modul „Einstellungen zurücksetzen“ (nur Schlüssel aus `module.options` + an/aus, keine
       gesammelten Daten), auf der Hauptseite „Alles zurücksetzen“ (mit Bestätigung) und `/fbr reset [modul]`;
       Simulator-Szenario.
-- [ ] **M4 Hilfe & Befehle** – `RegisterSlashCommand` bekommt optional einen Hilfetext; `/fbr help` listet alle Befehle
+- [x] **M4 Hilfe & Befehle** – `RegisterSlashCommand` bekommt optional einen Hilfetext; `/fbr help` listet alle Befehle
       der geladenen Module; Hauptseite der Optionen mit „Erste Schritte“ (Assistent, Befehle, Minimap-Knopf).
 - [ ] **M5 Doku & Abschluss** – README (Optionen/Befehle, deDE+enUS), CHANGELOG, `docs/progress.md`, release.md 10/11,
       Kurz-Testanleitung für die nächste Ingame-Session in `docs/questions.md`.
@@ -73,3 +73,8 @@ Journal-Funde) zu verlieren.
     sofort aktualisiert. Hinweis: Blizzards eigener „Standard“-Button der Einstellungen würde über die Proxy-Defaults
     auch `autoLayout` zurück auf an setzen (und damit das Layout bauen) – ingame prüfen, ob es den Button für
     AddOn-Seiten in Forever überhaupt gibt.
+  - **M4 fertig:** `ns:RegisterSlashCommand(cmd, handler, helpKey, devOnly)`; `/fbr help` (und jeder unbekannte
+    Befehl) listet Grundbefehle + alle Modul-Befehle sortiert, `selftest` nur im Entwicklermodus. Alle 11 Modul-Befehle
+    haben einen Hilfetext (Trennzeichen „ · “; `<name|1-3>` in der Talente-Hilfe ersetzt – `|1` ist in WoW ein
+    Escape-Code). Hauptseite: Buttons „Einrichtungs-Assistent“ und „Befehle anzeigen“; `SlashHelp`-Key entfällt.
+    Szenario `15_help.lua`.

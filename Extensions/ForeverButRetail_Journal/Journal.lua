@@ -551,7 +551,7 @@ function Journal:OnInitialize()
         else
             Journal:ToggleWindow()
         end
-    end)
+    end, "Journal_SlashHelp")
 end
 
 -- Client names of the hand-written loot tables (item IDs from memory): lootCheck["DM/smite/7230"] = name.

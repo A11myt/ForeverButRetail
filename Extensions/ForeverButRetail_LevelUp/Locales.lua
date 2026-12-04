@@ -45,6 +45,8 @@ L["Power_ENERGY"] = "Energy"
 L["Power_FOCUS"] = "Focus"
 L["Power_RUNIC_POWER"] = "Runic Power"
 
+L["LevelUp_SlashHelp"] = "/fbr levelup - preview of the level-up window"
+
 if GetLocale() ~= "deDE" then
     return
 end
@@ -89,3 +91,4 @@ L["Power_RAGE"] = "Wut"
 L["Power_ENERGY"] = "Energie"
 L["Power_FOCUS"] = "Fokus"
 L["Power_RUNIC_POWER"] = "Runenmacht"
+L["LevelUp_SlashHelp"] = "/fbr levelup - Vorschau des Level-Up-Fensters"

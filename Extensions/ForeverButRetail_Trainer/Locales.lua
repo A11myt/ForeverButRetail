@@ -32,6 +32,8 @@ L["Trainer_OptSpecTip"] = "Specialization used for the ratings on this character
 L["Trainer_BtnStatus"] = "Show status in chat"
 L["Trainer_BtnStatusTip"] = "Class, specialization and number of rated abilities (same as /fbr trainer)."
 
+L["Trainer_SlashHelp"] = "/fbr trainer - status and abilities without a rating · /fbr trainer spec <1-3 or auto> - choose the specialisation"
+
 if GetLocale() ~= "deDE" then
     return
 end
@@ -62,3 +64,4 @@ L["Trainer_OptSpec"] = "Bewerten für Spezialisierung"
 L["Trainer_OptSpecTip"] = "Spezialisierung für die Bewertungen auf diesem Charakter (wie /fbr trainer spec). Automatisch: Talent-Pfad oder Baum mit den meisten Punkten."
 L["Trainer_BtnStatus"] = "Status im Chat zeigen"
 L["Trainer_BtnStatusTip"] = "Klasse, Spezialisierung und Anzahl bewerteter Fähigkeiten (wie /fbr trainer)."
+L["Trainer_SlashHelp"] = "/fbr trainer - Status und Fähigkeiten ohne Bewertung · /fbr trainer spec <1-3 oder auto> - Spezialisierung festlegen"

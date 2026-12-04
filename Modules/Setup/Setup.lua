@@ -52,7 +52,7 @@ function Setup:OnInitialize()
         self.db.setupDone = true
     end
     self.db.welcomeShown = nil
-    ns:RegisterSlashCommand("setup", function() Setup:ShowWizard() end)
+    ns:RegisterSlashCommand("setup", function() Setup:ShowWizard() end, "Help_Setup")
     -- /fbr layout = apply now, /fbr layout string = show the import string (sharing).
     ns:RegisterSlashCommand("layout", function(args)
         if args == "string" then
@@ -60,7 +60,7 @@ function Setup:OnInitialize()
         else
             Setup:ApplyRetailLayout(true)
         end
-    end)
+    end, "Help_Layout")
 end
 
 function Setup:OnEnable()
