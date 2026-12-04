@@ -9,6 +9,32 @@ Reihenfolge so gewählt, dass möglichst viel auf einem Weg geprüft wird. Nach 
 schreiben – Selbsttest, Dumps und Screenshot lese ich dann selbst (`tools/read-selftest.ps1`, `tools/screenshot.ps1`).
 Fehler zeigt BugSack; einfach „Fehler in Block X“ sagen, den Text lese ich aus der Datei.
 
+### Kurzfassung – 15 Punkte, ≈ 30 min (zuerst die Basis)
+
+Wenn die Zeit knapp ist: nur diese Liste. Sie deckt die Basis-Module (Setup, Bars, Frames, Core) ab, die jeder Nutzer
+sieht; Erweiterungen kommen nur mit je einem Stichprobenpunkt vor. In Klammern: Abschnitt in `progress.md`.
+Am Ende `/reload`, dann „Kurzfassung fertig“ (oder „Fehler bei Punkt N“) schreiben.
+
+| # | Wo | Prüfen | Erwartung |
+|---|---|---|---|
+| 1 | Login | Chat-Meldung, BugSack | „ForeverButRetail v… geladen“, keine Fehler (1. Core) |
+| 2 | `/fbr setup` | Assistent: Retail-Layout + Komfort-CVars zustimmen | Leisten springen ins Retail-Layout, kein Fehler (4. Setup) |
+| 3 | `/fbr setup` | „Vorheriges Layout wiederherstellen“ – danach Punkt 2 wiederholen | altes Layout kommt zurück (4. Setup) |
+| 4 | `/fbr` | Unterseite „Leisten“: einen Schalter aus/an | Optionen öffnen sich, Änderung wirkt sofort (1. Core) |
+| 5 | Aktionsleisten | alle sichtbaren Leisten, Haltung/Begleiter, Tastenkürzel, Stapelzahl | Retail-Rahmen, Text lesbar (3. Bars) |
+| 6 | Mikromenü, Taschenleiste | Aussehen, Hover | ohne Stein-Platte, Retail-Knöpfe (3. Bars) |
+| 7 | XP-Leiste | Farbe (ausgeruht = blau), Maus darüber | schlank, „EP: … (x %)“ (3. Bars) |
+| 8 | Einheitenfenster | Spieler, Ziel, Ziel des Ziels, Begleiter/Gruppe falls da | Retail-Rahmen, grüne Lebensleiste, flache Ressourcenleiste (3b. Frames) |
+| 9 | Zauber wirken | Spieler-Zauberleiste | Retail-Grafik, nicht verrutscht (3b. Frames) |
+| 10 | Minimap | Ring, Kopfleiste, Kalender mit Datum, Post, Addon-Knopf | Retail-Anordnung, nichts doppelt (3b. Frames) |
+| 11 | Taschen (B) | kombiniert und einzeln (Interface-Einstellung) | Retail-Rahmen, Ecken sauber (3b. Frames) |
+| 12 | Fenster | Charakter (C), einen Händler, eine Quest öffnen | Metallrahmen, keine Lücken (3b. Frames) |
+| 13 | Kampf | ein paar Mobs; dabei `/fbr` öffnen/schließen und einen Leisten-Schalter umlegen | keine „Aktion blockiert“-Meldung, Änderung greift nach dem Kampf (1. Core) |
+| 14 | Händler | mit Grauzeug und beschädigter Rüstung hin | repariert + verkauft, Chat-Meldung (12. Merchant) |
+| 15 | Stichprobe | `/fbr levelup`, Talentfenster (N), Klassenlehrer öffnen | Fenster erscheinen, keine BugSack-Meldung (2./5./5b.) |
+
+### Ausführlich (Blöcke 0–E)
+
 - **Block 0 – Vorbereitung:** ✔ erledigt (Retail-Dump 2026-11-08, Forever neu gestartet).
 - **Block A – Stadt, ohne Kampf (≈10 min):**
   1. Chat: „ForeverButRetail v… geladen“, keine BugSack-Meldung.

@@ -17,6 +17,11 @@ oder die nur ingame gehen. Ingame-Fragen im Detail: [docs/questions.md](docs/que
       `workflow`-Scope oder einen Commit von dir – fertiger Entwurf: `docs/ci/ci.yml` nach `.github/workflows/ci.yml` kopieren; Achtung: `blizzard-ui` wird dabei geklont (öffentliches Repo von Gethe).
 - [ ] **Marketing-Entwürfe** (`docs/marketing/`): Positionierung, Plan, Store-Texte, Social-Posts – Kanäle und Zeitpunkt festlegen.
 
+- [ ] **Ungetestete Erweiterungen in der Beta:** Vorschlag – Erweiterungen, die ingame noch nie gelaufen sind
+      (Tooltips, ItemLevel, FlightTimer, Merchant, Reputation, Quests, Journal), in der Addon-Liste mit „(experimentell)“
+      im `## Notes`-Feld kennzeichnen, aber **nicht** standardmäßig abschalten (sonst findet sie niemand). Alternative:
+      erst nach der Kurz-Testsession (`docs/questions.md`, 15 Punkte) veröffentlichen. Deine Entscheidung.
+
 ## Accounts / Veröffentlichung (nur du)
 
 - [ ] CurseForge- und Wago-Projekt anlegen, IDs in die TOCs (`X-Curse-Project-ID`, `X-Wago-ID`) – erst nach Testsession 1.
