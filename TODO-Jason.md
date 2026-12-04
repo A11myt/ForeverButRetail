@@ -1,0 +1,30 @@
+# TODO – Maintainer
+
+Punkte, die ein Agent nicht selbst erledigen darf (Geld, Accounts, Veröffentlichung, Recht, Produktentscheidungen)
+oder die nur ingame gehen. Ingame-Fragen im Detail: [docs/questions.md](docs/questions.md).
+
+## Ingame (blockiert den Fortschritt am meisten)
+
+- [ ] **Testsession 1** (`docs/questions.md`, Blöcke A–E). 70 Punkte sind „Code fertig, ungetestet“. Der Simulator
+      prüft inzwischen Gather, Journal, Quests und Talente auf Lua-/API-Fehler – im Spiel geht es vor allem um Aussehen,
+      echte Server-Daten (Lehrer, Talentbaum, Dungeon-IDs) und ob Boss-Beute über ein Plünderfenster kommt.
+- [ ] Charaktere anderer Klassen einmal einloggen (Talentbaum-Dump für neue Talent-Pfade).
+
+## Entscheidungen
+
+- [ ] **Roadmap** (`docs/ROADMAP.md`) durchsehen: Reihenfolge ok? Ideen unter „Ideen“ verwerfen oder freigeben.
+- [ ] **CI auf GitHub** für den öffentlichen Zweig (Lint + Simulator laufen auf Linux in ~20 s)? Braucht einen Token mit
+      `workflow`-Scope oder einen Commit von dir; Achtung: `blizzard-ui` wird dabei geklont (öffentliches Repo von Gethe).
+- [ ] **Marketing-Entwürfe** (`docs/marketing/`): Positionierung, Plan, Store-Texte, Social-Posts – Kanäle und Zeitpunkt festlegen.
+
+## Accounts / Veröffentlichung (nur du)
+
+- [ ] CurseForge- und Wago-Projekt anlegen, IDs in die TOCs (`X-Curse-Project-ID`, `X-Wago-ID`) – erst nach Testsession 1.
+- [ ] Screenshots für README und Store aufnehmen (Liste in `docs/marketing/store-texts.md`).
+- [ ] Logo/Icon für die Listings.
+- [ ] Posts in Reddit/Discord (Entwürfe in `docs/marketing/social-posts.md`) – Eigenwerbungsregeln der Kanäle prüfen.
+
+## Recht
+
+- [ ] Issue-Vorlage „Daten beitragen“ (SavedVariables-Ausschnitte) nur mit Datenschutz-Hinweis – Text prüfen, bevor es
+      sie gibt (Idee in `docs/marketing/plan.md`).

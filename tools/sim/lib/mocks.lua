@@ -27,6 +27,9 @@ return function(Sim)
     world.taxi = { nodes = {}, mapID = 1415 } -- nodes: { name, type, x, y }
     world.trainer = nil            -- { services = { { name, rank, category, cost, level } }, tradeskill }
     world.spells = {}              -- known spell IDs
+    world.position = { x = 0.5, y = 0.5 } -- player position on world.mapID (0..1)
+    world.mapSize = { 3470, 2314 } -- world size of world.mapID in yards, false = none (some instance maps)
+    world.professions = {}         -- list of { name, rank, maxRank, skillLine } (prof1, prof2)
 
     local function Player(unit)
         return unit == "player" or (unit and world.units[unit] and world.units[unit].isMe)
@@ -477,8 +480,16 @@ return function(Sim)
     function G.GetTrainerServiceTypeFilter() return true end
 
     -- Professions ---------------------------------------------------------------------------------------
-    function G.GetProfessions() return nil, nil, nil, nil, nil end
-    function G.GetProfessionInfo() return nil end
+    -- Returns prof1, prof2, archaeology, fishing, cooking as indices into world.professions (nil gaps).
+    function G.GetProfessions()
+        return world.professions[1] and 1 or nil, world.professions[2] and 2 or nil, nil, nil, nil
+    end
+    function G.GetProfessionInfo(index)
+        local p = world.professions[index]
+        if p then
+            return p.name, 136246, p.rank, p.maxRank or 300, 0, 0, p.skillLine
+        end
+    end
     function G.GetAverageItemLevel() return 20, 20, 20 end
 
     -- CVars ---------------------------------------------------------------------------------------------
@@ -537,8 +548,14 @@ return function(Sim)
     function C_Map.GetBestMapForUnit(unit) return Player(unit) and world.mapID or nil end
     function C_Map.GetPlayerMapPosition(mapID, unit)
         if Player(unit) and mapID == world.mapID then
-            return env.CreateVector2D(0.5, 0.5)
+            return env.CreateVector2D(world.position.x, world.position.y)
         end
+    end
+    function C_Map.GetMapWorldSize(mapID)
+        if mapID == world.mapID and world.mapSize then
+            return world.mapSize[1], world.mapSize[2]
+        end
+        return 0, 0
     end
     function C_Map.GetMapInfo(mapID)
         return { mapID = mapID, name = mapID == world.mapID and world.zone or ("Map " .. mapID), mapType = 3,

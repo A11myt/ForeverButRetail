@@ -25,8 +25,8 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 | 11. FlightTimer | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 1 | 2 | 1/4 |
 | 12. Merchant | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 1 | 2 | 1/4 |
 | 13. Reputation | `███████▓▓▓▓▓▓▓░░░░░░` | 1 | 1 | 1/3 |
-| 14. Simulator (Linux) | `████████████████████` | 7 | 0 | 7/7 |
-| **Gesamt** | `█████████▓▓▓▓▓▓▓▓▓░░` | **64** | **70** | **64/147 (44 %)** – mit ungetestetem Code 134/147 (91 %) |
+| 14. Simulator (Linux) | `████████████████████` | 8 | 0 | 8/8 |
+| **Gesamt** | `█████████▓▓▓▓▓▓▓▓▓░░` | **65** | **70** | **65/148 (44 %)** – mit ungetestetem Code 135/148 (91 %) |
 
 Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Export). Bars mit Original-Retail-Grafik ingame bestätigt (Buttons, Mikromenü, XP-Leiste)
 
@@ -263,4 +263,5 @@ Headless-Test ohne Spiel auf der claude-box (`lua5.1`); Details in [tools/sim/RE
 - [x] Matrix in `tools/sim/run.sh`: alle Klassen, deDE nach /reload, jede Erweiterung allein und ohne sie, Selbsttest mit absichtlich fehlerhaftem Fixture-Addon
 - [x] `.luacheckrc` + `tools/sim/lint.sh` (WoW-Globals aus der generierten API-Liste, `C_*`-Felder werden geprüft)
 - [x] Erste Funde behoben (2026-12-03): `Core/SelfTest.lua` kompilierte nicht (Kopf von `DescribeBarFill` fehlte → Selbsttest und `/fbr selftest` ingame tot); `local x, y = mapPos and mapPos:GetXY()` in Gather-/Journal-Kartenpins lieferte immer `y = nil` (Vergleichsfehler bei Pins aus anderen Karten); unbenutzte Locals
+- [x] Szenarien für Gather (Fund speichern/zusammenlegen, falsche Casts ignorieren, „nur eigene Berufe“, `/fbr gather [clear]`), Journal (Dungeon-Hinweis, Bosskill, Wipe, unbekannte Instanz → `discovered`, Slash-Befehle), Quests (Fenster, gebündelte Refreshs, Debug) und Talents (alle Slash-Befehle ohne Talentbaum, im Kampf); Mocks für Spielerposition, Kartengröße und Berufe (2026-12-04)
 
