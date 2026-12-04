@@ -19,8 +19,8 @@ Am Ende `/reload`, dann „Kurzfassung fertig“ (oder „Fehler bei Punkt N“)
 |---|---|---|---|
 | 1 | Login | Chat-Meldung, BugSack | „ForeverButRetail v… geladen“, keine Fehler (1. Core) |
 | 2 | `/fbr setup` | Assistent: Retail-Layout + Komfort-CVars zustimmen | Leisten springen ins Retail-Layout, kein Fehler (4. Setup) |
-| 3 | `/fbr setup` | „Vorheriges Layout wiederherstellen“ – danach Punkt 2 wiederholen | altes Layout kommt zurück (4. Setup) |
-| 4 | `/fbr` | Unterseite „Leisten“: einen Schalter aus/an | Optionen öffnen sich, Änderung wirkt sofort (1. Core) |
+| 3 | `/fbr` → „Einrichtung“ | Knopf „Vorheriges Layout wiederherstellen“, danach Punkt 2 wiederholen | altes Layout kommt zurück (4. Setup) |
+| 4 | `/fbr` | Unterseite „Aktionsleisten“: einen Schalter aus/an | Optionen öffnen sich, Änderung wirkt sofort (1. Core) |
 | 5 | Aktionsleisten | alle sichtbaren Leisten, Haltung/Begleiter, Tastenkürzel, Stapelzahl | Retail-Rahmen, Text lesbar (3. Bars) |
 | 6 | Mikromenü, Taschenleiste | Aussehen, Hover | ohne Stein-Platte, Retail-Knöpfe (3. Bars) |
 | 7 | XP-Leiste | Farbe (ausgeruht = blau), Maus darüber | schlank, „EP: … (x %)“ (3. Bars) |
