@@ -36,7 +36,7 @@ Kein Ersatz des Blizzard-UIs, sondern **Reskin + Zusatzmodule**. Alles, was Bliz
 | `Journal` | `ForeverButRetail_Journal` | Abenteuerführer im Retail-Look: Dungeons, Bosse, Loot, Eingänge auf der Weltkarte (eigene Daten, EJ fehlt in Forever) | umgesetzt, ingame ungetestet |
 | `Tooltips` | `ForeverButRetail_Tooltips` | Tooltips wie Retail: Spieler in Klassenfarbe (Name + Lebensleiste), Ziel der Einheit, Gegenstandsstufe | umgesetzt, ingame ungetestet |
 | `ItemLevel` | `ForeverButRetail_ItemLevel` | Gegenstandsstufe auf Ausrüstung im Charakterfenster, in Taschen und Bank (Hook `SetItemButtonQuality`) | umgesetzt, ingame ungetestet |
-| `FlightTimer` | `ForeverButRetail_FlightTimer` | Flugzeiten lernen (account-weit), Countdown-Leiste im Flug, Flugzeit im Flugmeister-Tooltip | umgesetzt, ingame ungetestet |
+| `FlightTimer` | `ForeverButRetail_FlightTimer` | Flugzeiten lernen (account-weit), Countdown-Leiste im Flug, Flugzeit im Flugmeister-Tooltip (klassische und Retail-Flugkarte) | umgesetzt, ingame ungetestet |
 | `Merchant` | `ForeverButRetail_Merchant` | Automatisch reparieren (Gildenbank zuerst), Grauzeug verkaufen, schnelles Plündern, Plünder-Symbol (Interaktions-CVars) – alles einzeln abschaltbar | umgesetzt, ingame ungetestet |
 | `Reputation` | `ForeverButRetail_Reputation` | Rufleiste folgt automatisch der Fraktion mit Rufgewinn | umgesetzt, ingame ungetestet |
 

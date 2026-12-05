@@ -230,13 +230,13 @@ Offen: Sammel-Zauber-IDs und `UnitName("softinteract")` sind nicht in blizzard-u
 
 - [x] Auf Nutzerwunsch (2026-11-08): Gegenstandsstufe wie Retail
 - [x] Zahl in Qualitätsfarbe oben links auf Ausrüstung im Charakterfenster, in Taschen und Bank (ein Hook auf `SetItemButtonQuality`, Optionen je Ort) – Charakterfenster ingame gesehen 2026-11-10
-- [~] Durchschnittliche Gegenstandsstufe oben im Charakterfenster unter „Stufe X, Klasse“ (Retail-Banner, Tooltip mit Taschen-Bestwert, Option)
+- [~] Durchschnittliche Gegenstandsstufe oben im Charakterfenster unter „Stufe X, Klasse“ (Retail-Banner, Tooltip mit Taschen-Bestwert, Option); 2026-12-05 behoben: nach Aus/An der Erweiterung folgte der Wert keinem Ausrüstungswechsel mehr (Events wurden nur einmal registriert)
 - [ ] Ingame-Test: Charakterfenster (C), Taschen (B), Bank
 
 ## 11. FlightTimer (Erweiterung `ForeverButRetail_FlightTimer`)
 
 - [x] Auf Nutzerwunsch (2026-11-08): Flug-Timer
-- [~] Flugzeiten lernen (Hook `TakeTaxiNode`, `UnitOnTaxi` zwischen `PLAYER_CONTROL_LOST/GAINED`, account-weit), Countdown-Leiste oben, übersteht `/reload` im Flug, Flugzeit im Flugmeister-Tooltip
+- [~] Flugzeiten lernen (Hook `TakeTaxiNode`, `UnitOnTaxi` zwischen `PLAYER_CONTROL_LOST/GAINED`, account-weit), Countdown-Leiste oben, übersteht `/reload` im Flug, Flugzeit im Flugmeister-Tooltip – seit 2026-12-05 auch auf der Retail-Flugkarte (`Blizzard_FlightMap`, Hook auf `FlightMap_FlightPointPinMixin.OnMouseEnter` beim Laden), Simulator prüft beide Kartentypen
 - [~] Unbekannte Strecken zählen auch runter (2026-11-11): Schätzung aus Streckenlänge auf der Flugkarte (`GetNumRoutes`/`TaxiGetNodeSlot`/`TaxiNodePosition`) × gelerntes Tempo je Flugkarte, sonst Rückweg; Anzeige mit „~“, auch im Tooltip
 - [ ] Ingame-Test: Strecke zweimal fliegen (1. Mal misst, 2. Mal Countdown), Tooltip beim Flugmeister
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Flight timer: the flight time now also shows in the tooltip of Retail's flight map (not only the classic one).
+- Item level: the average in the character frame kept its old value after switching the extension off and on – fixed.
 - Own add-on icon in the add-on list (gold-to-blue infinity loop) and a project banner in the README.
 - **Reset settings**: a button at the end of every module page, **Reset all settings** on the main page and
   `/fbr reset <module|all>` (second click / second command to confirm). Only settings are reset – gathering spots,

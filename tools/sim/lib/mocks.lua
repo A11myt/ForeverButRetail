@@ -490,7 +490,10 @@ return function(Sim)
             return p.name, 136246, p.rank, p.maxRank or 300, 0, 0, p.skillLine
         end
     end
-    function G.GetAverageItemLevel() return 20, 20, 20 end
+    function G.GetAverageItemLevel()
+        Sim:RecordCall("GetAverageItemLevel")
+        return 20, 20, 20
+    end
 
     -- CVars ---------------------------------------------------------------------------------------------
     local C_CVar = env.C_CVar

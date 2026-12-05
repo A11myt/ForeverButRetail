@@ -43,6 +43,13 @@ Am Ende `/reload`, dann „Kurzfassung fertig“ (oder „Fehler bei Punkt N“)
 | N4 | `/fbr reset all` | einmal → Rückfrage im Chat; binnen 5 s nochmal | „Alle Einstellungen … zurückgesetzt“; Sammelorte (`/fbr gather`) und Layout unverändert (1. Core) |
 | N5 | Esc → Optionen → AddOns | Gibt es unten einen Blizzard-Button „Standard“ für AddOn-Seiten? | Wenn ja: **nicht** klicken, nur melden – er würde „Retail-Layout automatisch“ wieder einschalten (URLAUB.md M3) |
 
+### Neu seit 2026-12-05 (Auto-Lauf) – 2 Punkte, ≈ 5 min, nebenbei
+
+| # | Wo | Prüfen | Erwartung |
+|---|---|---|---|
+| A1 | Flugmeister | Eine bekannte Strecke auf der Karte überfahren; **welche Karte** öffnet sich (alte kleine Taxi-Karte oder Retail-Weltkarte)? | Zeile „Flugzeit: m:ss“ im Tooltip auf beiden Kartentypen; Kartentyp bitte melden (11. FlightTimer) |
+| A2 | `/fbr` → ItemLevel | Erweiterung aus- und wieder einschalten, dann Charakterfenster (C) offen lassen und ein Teil wechseln | Durchschnitt oben ändert sich sofort mit (10. ItemLevel) |
+
 ### Ausführlich (Blöcke 0–E)
 
 - **Block 0 – Vorbereitung:** ✔ erledigt (Retail-Dump 2026-11-08, Forever neu gestartet).
