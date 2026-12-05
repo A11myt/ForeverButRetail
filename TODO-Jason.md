@@ -18,6 +18,10 @@ oder die nur ingame gehen. Ingame-Fragen im Detail: [docs/questions.md](docs/que
 - [ ] **CI auf GitHub** für den öffentlichen Zweig (Lint + Simulator laufen auf Linux in ~20 s)? Braucht einen Token mit
       `workflow`-Scope oder einen Commit von dir – fertiger Entwurf: `docs/ci/ci.yml` nach `.github/workflows/ci.yml` kopieren; Achtung: `blizzard-ui` wird dabei geklont (öffentliches Repo von Gethe).
 - [ ] **Marketing-Entwürfe** (`docs/marketing/`): Positionierung, Plan, Store-Texte, Social-Posts – Kanäle und Zeitpunkt festlegen.
+- [ ] **Medienpaket & Landingpage** (`docs/marketing/media-kit.md`, `docs/site/index.html`): Shotlist (10 Bilder + 4 GIFs),
+      Video-Skript, 4-Wochen-Kalender. Entscheiden: Instagram/TikTok-Account überhaupt? Landingpage über GitHub Pages
+      veröffentlichen (Settings → Pages → Branch `main`, Ordner `/docs` → Seite unter `…/site/`)? Footer-Hinweis
+      „inoffiziell/Trademark“ ist ein Entwurf – rechtlich prüfen. Musik für das Video nur lizenzfrei.
 
 - [ ] **Ungetestete Erweiterungen in der Beta:** Vorschlag – Erweiterungen, die ingame noch nie gelaufen sind
       (Tooltips, ItemLevel, FlightTimer, Merchant, Reputation, Quests, Journal), in der Addon-Liste mit „(experimentell)“

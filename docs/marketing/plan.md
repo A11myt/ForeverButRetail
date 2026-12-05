@@ -1,7 +1,7 @@
 # Marketingplan (Entwurf)
 
 > Entwurf, 2026-12-04. Nichts wird ohne den Maintainer veröffentlicht; Accounts und Kanäle entscheidet der Maintainer.
-> Positionierung: [positioning.md](positioning.md) · Texte: [store-texts.md](store-texts.md) · Posts: [social-posts.md](social-posts.md)
+> Positionierung: [positioning.md](positioning.md) · Texte: [store-texts.md](store-texts.md) · Posts: [social-posts.md](social-posts.md) · Medien/Kalender: [media-kit.md](media-kit.md)
 
 ## Ziel
 
