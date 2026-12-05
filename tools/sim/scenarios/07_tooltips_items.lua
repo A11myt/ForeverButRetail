@@ -40,6 +40,15 @@ return {
         t:Show("CharacterFrame")
         t:Fire("PLAYER_EQUIPMENT_CHANGED", 1, false)
         t:Fire("PLAYER_AVG_ITEM_LEVEL_UPDATE")
+        -- Off and on again in the options: the average still follows equipment changes.
+        if t:Module("ItemLevel") then
+            t.ns:SetModuleEnabled("ItemLevel", false)
+            t.ns:SetModuleEnabled("ItemLevel", true)
+            local before = t:Calls("GetAverageItemLevel")
+            t:Fire("PLAYER_EQUIPMENT_CHANGED", 1, false)
+            t:Check(t:Calls("GetAverageItemLevel") > before,
+                "ItemLevel: Durchschnitt nach Aus/An nicht mehr bei Ausrüstungswechsel aktualisiert")
+        end
         t:Hide("CharacterFrame")
         w.units.target, w.units.targettarget = nil, nil
     end,

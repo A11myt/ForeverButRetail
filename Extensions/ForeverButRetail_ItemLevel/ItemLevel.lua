@@ -181,13 +181,16 @@ end
 
 local averageHooked = false
 local function WatchCharacterFrame()
-    if averageHooked or not CharacterFrame then
+    if not CharacterFrame then
         return
     end
-    averageHooked = true
-    CharacterFrame:HookScript("OnShow", function()
-        ns:SafeCall(UpdateAverage)
-    end)
+    if not averageHooked then
+        averageHooked = true
+        CharacterFrame:HookScript("OnShow", function()
+            ns:SafeCall(UpdateAverage)
+        end)
+    end
+    -- Events again on every enable: disabling the module unregisters all of its events.
     ns:RegisterEvent("PLAYER_AVG_ITEM_LEVEL_UPDATE", ItemLevel, OnAverageEvent)
     ns:RegisterEvent("PLAYER_EQUIPMENT_CHANGED", ItemLevel, OnAverageEvent)
 end
