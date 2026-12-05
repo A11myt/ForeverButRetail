@@ -308,15 +308,14 @@ local function OnEnteringWorld(self, _, isInitialLogin)
     self:RefreshBar()
 end
 
--- Flight map tooltip (classic TaxiFrame) ------------------------------------------------------
+-- Flight map tooltips: classic TaxiFrame (node buttons) and Retail's Blizzard_FlightMap (map pins).
 
-local function AddTooltipLine(button)
-    if not (FlightTimer.enabled and FlightTimer.db.tooltip and button and button.GetID) then
+local function AddTooltipLine(slot)
+    if not (FlightTimer.enabled and FlightTimer.db.tooltip and slot) then
         return
     end
-    local slot = button:GetID()
     local from, to = GetCurrentNodeName(), TaxiNodeName(slot)
-    if not from or not to or ns:IsSecret(from) or ns:IsSecret(to) then
+    if not from or not to or ns:IsSecret(from) or ns:IsSecret(to) or from == to then
         return
     end
     local total, estimated = FlightTimer:GetDuration(from, to, GetRouteLength(slot), GetMapID())
@@ -325,6 +324,38 @@ local function AddTooltipLine(button)
         GameTooltip:AddLine(L["FlightTimer_Tooltip"]:format(text), 0.4, 0.8, 1)
         GameTooltip:Show()
     end
+end
+
+local function OnTaxiButtonEnter(button)
+    if button and button.GetID then
+        AddTooltipLine(button:GetID())
+    end
+end
+
+-- TODO(verify): which zones open Blizzard_FlightMap instead of the TaxiFrame in Forever
+-- (TAXIMAP_OPENED with uiMapSystem ~= Enum.UIMapSystem.Taxi).
+local REACHABLE = Enum and Enum.FlightPathState and Enum.FlightPathState.Reachable or 1
+
+local function OnFlightPinEnter(pin)
+    local data = pin and pin.taxiNodeData
+    if data and data.state == REACHABLE and data.slotIndex then
+        AddTooltipLine(data.slotIndex)
+    end
+end
+
+-- The pin template copies the mixin when a pin is created, so the hook must be in place before
+-- the first flight map opens: right after Blizzard_FlightMap loads (load-on-demand).
+local flightMapHooked = false
+
+local function HookFlightMap()
+    local mixin = FlightMap_FlightPointPinMixin
+    if flightMapHooked or type(mixin) ~= "table" or type(mixin.OnMouseEnter) ~= "function" then
+        return
+    end
+    flightMapHooked = true
+    hooksecurefunc(mixin, "OnMouseEnter", function(pin)
+        ns:SafeCall(OnFlightPinEnter, pin)
+    end)
 end
 
 local hooked = false
@@ -342,10 +373,16 @@ function FlightTimer:OnEnable()
         end
         if TaxiNodeOnButtonEnter then
             hooksecurefunc("TaxiNodeOnButtonEnter", function(button)
-                ns:SafeCall(AddTooltipLine, button)
+                ns:SafeCall(OnTaxiButtonEnter, button)
             end)
         end
     end
+    HookFlightMap()
+    ns:RegisterEvent("ADDON_LOADED", self, function(_, _, loaded)
+        if loaded == "Blizzard_FlightMap" then
+            HookFlightMap()
+        end
+    end)
     ns:RegisterEvent("PLAYER_CONTROL_LOST", self, OnControlLost)
     ns:RegisterEvent("PLAYER_CONTROL_GAINED", self, OnControlGained)
     ns:RegisterEvent("PLAYER_ENTERING_WORLD", self, OnEnteringWorld)

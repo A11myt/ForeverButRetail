@@ -1,4 +1,19 @@
--- Flight master: TAXIMAP_OPENED, TakeTaxiNode (hooked), control lost, flight, landing → duration learned.
+-- Flight master: TAXIMAP_OPENED, TakeTaxiNode (hooked), control lost, flight, landing → duration learned,
+-- then the learned time in the tooltip of the classic flight map and of Retail's Blizzard_FlightMap pins.
+
+-- Number of GameTooltip lines that show a flight time (the "m:ss" from FormatTime).
+local function TimeLines(t)
+    local tooltip, count = t.env.GameTooltip, 0
+    for index = 1, tooltip:NumLines() do
+        local line = t.env["GameTooltipTextLeft" .. index]
+        local text = line and line:GetText()
+        if type(text) == "string" and text:find("%d+:%d%d") then
+            count = count + 1
+        end
+    end
+    return count
+end
+
 return {
     name = "flight",
     needs = "ForeverButRetail_FlightTimer",
@@ -39,6 +54,25 @@ return {
         t:Check(learned == 1, "Flugzeit nicht gelernt (Anzahl " .. learned .. ")")
         -- Second visit: the tooltip now knows the time.
         t:Fire("TAXIMAP_OPENED", 0)
+        local tooltip = t.env.GameTooltip
+        tooltip:ClearLines()
+        if t.env.TaxiNodeOnButtonEnter then
+            t:CallBlizzard("TaxiNodeOnButtonEnter", button)
+            t:Check(TimeLines(t) == 1, "Flugzeit fehlt im Tooltip der klassischen Flugkarte")
+        end
+        -- Blizzard_FlightMap (load on demand): the hook sits on the pin mixin, only reachable nodes.
+        t:Fire("ADDON_LOADED", "Blizzard_FlightMap")
+        local mixin = t.env.FlightMap_FlightPointPinMixin
+        if t:Check(type(mixin) == "table" and mixin.OnMouseEnter, "FlightMap_FlightPointPinMixin fehlt") then
+            local state = t.env.Enum.FlightPathState
+            tooltip:ClearLines()
+            mixin.OnMouseEnter({ taxiNodeData = { slotIndex = 2, state = state.Reachable } })
+            t:Check(TimeLines(t) == 1, "Flugzeit fehlt im Tooltip der Retail-Flugkarte")
+            tooltip:ClearLines()
+            mixin.OnMouseEnter({ taxiNodeData = { slotIndex = 1, state = state.Current } })
+            t:Check(TimeLines(t) == 0, "Flugzeit am eigenen Flugpunkt angezeigt")
+        end
+        tooltip:ClearLines()
         t:Fire("TAXIMAP_CLOSED")
         w.taxi.nodes = {}
     end,
