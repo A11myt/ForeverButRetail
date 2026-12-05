@@ -74,6 +74,25 @@ Every option has a help text in the settings. Every module page ends with **Rese
 **Reset all settings** (both need a second click). Gathering spots, flight times and journal finds are never deleted
 by a reset, and the Retail layout and comfort settings stay as chosen in the setup wizard.
 
+## Works with other UI add-ons
+
+If another add-on already takes over a part of the interface, ForeverButRetail leaves that part alone and says so
+once in chat after login. Turn this off with *Respect other UI add-ons* (General settings, applies after `/reload`).
+
+| Part we step back from | When one of these is loaded |
+|---|---|
+| Action buttons | ElvUI, Bartender4, Dominos, Masque |
+| Bar art (gryphons, XP bar) | ElvUI, Bartender4, Dominos |
+| Unit frames | ElvUI, Shadowed Unit Frames, PitBull 4, X-Perl, Unhalted Unit Frames |
+| Cast bar | ElvUI, Quartz, Gnosis |
+| Bags | ElvUI, Bagnon, AdiBags, ArkInventory, BetterBags, Baganator |
+| Minimap | ElvUI, SexyMap, BasicMinimap |
+| Blizzard windows | ElvUI, Aurora, AddOnSkins |
+| Tooltips | ElvUI, TipTac, TinyTooltip |
+| Retail layout (setup) | ElvUI |
+
+Everything else (extensions like the journal, level-up window or flight timer) keeps working next to them.
+
 ## Beta – known limitations
 
 This is a **beta**. Built for WoW Forever (Interface 16001), which differs from Classic in many places.
@@ -110,6 +129,10 @@ abschaltbar.
 (zweimal eingeben) setzt Einstellungen auf Standard; in den Einstellungen hat jede Modulseite unten „Einstellungen
 zurücksetzen“, die Hauptseite „Alle Einstellungen zurücksetzen“. Gesammelte Daten (Sammelorte, Flugzeiten,
 Journal-Funde) bleiben dabei immer erhalten.
+
+**Andere UI-Addons:** Übernimmt ein anderes Addon einen Bereich (Tabelle oben, z. B. ElvUI alles, Bartender die
+Aktionsleisten, Bagnon die Taschen, TipTac die Tooltips), lässt ForeverButRetail ihn unangetastet und meldet das
+einmal im Chat. Abschaltbar über „Rücksicht auf andere UI-Addons“ (Allgemein, gilt nach `/reload`).
 
 **Beta:** Talent-Pfade bisher für Paladin, Magier und Hexenmeister; Lehrer-Bewertungen und Endgame-Beute noch
 nicht vollständig geprüft; bei den neuen Forever-Dungeons fehlen teils Bosslisten und Quest-IDs (werden beim
