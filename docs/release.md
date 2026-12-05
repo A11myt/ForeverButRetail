@@ -24,8 +24,10 @@ Ziel: ForeverButRetail öffentlich anbieten (CurseForge/Wago/GitHub). Stand 2026
 - [ ] CI-Workflow: Entwurf in `docs/ci/ci.yml` (Lint, Simulator, Paket-Prüfung; Release-Entwurf bei Tag `v*`) – aktivieren muss der Maintainer.
 
 - [~] **7. Paket** – `.pkgmeta` (Basis + alle Erweiterungen, ohne docs/tools/blizzard-ui), TOC-Felder
-      (Author, IconTexture, X-Curse-Project-ID, X-Wago-ID, X-License), Changelog.
-- [~] **8. README** für Nutzer (deDE + enUS), Screenshots, Funktionen, Befehle.
+      (Author, IconTexture, X-Curse-Project-ID, X-Wago-ID, X-License), Changelog. IconTexture = eigenes Icon
+      `Media/Icon.tga` (2026-12-05, ingame ungetestet).
+- [~] **8. README** für Nutzer (deDE + enUS), Screenshots, Funktionen, Befehle. Banner und Screenshot-Plätze vorbereitet
+      (`docs/screenshots/README.md`), Bilder fehlen noch (Maintainer, ingame).
 - [~] **9. Versionen** (0.5.0 = erste Beta, CHANGELOG) – 0.x bis zur ersten öffentlichen 1.0, danach Release-Notizen je Version.
 
 ## Feinschliff
