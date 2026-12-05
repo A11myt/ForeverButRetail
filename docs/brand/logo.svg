@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- ForeverButRetail logo: an infinity loop ("Forever") that turns from Classic gold into Retail blue.
+       Own work, CC0 (see Media/LICENSES.md). No Blizzard art. -->
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3d77a"/>
+      <stop offset="0.5" stop-color="#c99a2e"/>
+      <stop offset="1" stop-color="#6e4f12"/>
+    </linearGradient>
+    <radialGradient id="disc" cx="0.5" cy="0.38" r="0.7">
+      <stop offset="0" stop-color="#1d4568"/>
+      <stop offset="1" stop-color="#08121f"/>
+    </radialGradient>
+    <linearGradient id="loop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0.18" stop-color="#f5cf5a"/>
+      <stop offset="0.5" stop-color="#e8e2c8"/>
+      <stop offset="0.82" stop-color="#66ccff"/>
+    </linearGradient>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="128" cy="128" r="122" fill="url(#ring)"/>
+  <circle cx="128" cy="128" r="108" fill="#3a2a08"/>
+  <circle cx="128" cy="128" r="104" fill="url(#disc)"/>
+  <path d="M128 128 C 102 82, 42 82, 42 128 C 42 174, 102 174, 128 128 C 154 82, 214 82, 214 128 C 214 174, 154 174, 128 128 Z"
+        fill="none" stroke="url(#loop)" stroke-width="22" stroke-linejoin="round" filter="url(#glow)"/>
+</svg>
