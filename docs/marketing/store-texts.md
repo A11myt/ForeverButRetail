@@ -70,7 +70,17 @@ nicht aus Classic portiert.
 
 Action Bars · Unit Frames · Map & Minimap · Dungeons · Quests & Leveling · Tooltips · Bags & Inventory
 
+## Logo und Banner (Entwurf)
+
+- Projekt-Icon: `docs/brand/logo.png` (512×512, transparent) – Unendlich-Schleife von Classic-Gold zu Retail-Blau.
+- Banner/Header: `docs/brand/banner.png` (1280×320). Quellen als SVG daneben, neu erzeugen mit `tools/make-brand.sh`.
+- Beide CC0, eigene Arbeit, keine Blizzard-Grafik oder -Logos (Hinweis „Unofficial fan add-on“ steht im Banner).
+- Freigabe durch den Maintainer offen (`TODO-Jason.md`).
+
 ## Screenshot-Liste (aufnehmen: Maintainer, ingame)
+
+Dateinamen und Ablage: `docs/screenshots/README.md` (gleiche Bilder für README und Store).
+
 
 1. Hauptleiste vorher/nachher (Greif, Knöpfe, Mikromenü)
 2. Journal-Raster mit den neuen Forever-Dungeons

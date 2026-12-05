@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/brand/banner.png" alt="ForeverButRetail – Retail comfort and look for WoW Forever" width="100%"></p>
+
 # ForeverButRetail
 
 Retail comfort and Retail look for **World of Warcraft: Forever** – modern action bars, unit frames and
@@ -42,6 +44,20 @@ Extensions – separate add-ons, listed under ForeverButRetail in the add-on lis
 | Merchant | Auto repair (guild bank first), sell grey items, fast auto loot, loot icon over corpses – each switchable |
 | Reputation | Reputation bar follows the faction you are gaining reputation with, like Retail |
 
+## Screenshots
+
+*Screenshots follow with the first public release.*
+
+<!-- Screenshot slots (files in docs/screenshots/, names and shot list in docs/screenshots/README.md).
+     Replace this comment with the table once the images exist:
+| | |
+|---|---|
+| ![Action bars before/after](docs/screenshots/01-bars.png) | ![Adventure Guide with the Forever dungeons](docs/screenshots/02-journal-grid.png) |
+| ![Boss page with loot and tips](docs/screenshots/03-journal-boss.png) | ![Talent path overlay](docs/screenshots/04-talents.png) |
+| ![Trainer recommendations](docs/screenshots/05-trainer.png) | ![World map with gathering spots and entrances](docs/screenshots/06-worldmap.png) |
+| ![Level-up window](docs/screenshots/07-levelup.png) | ![Setup wizard](docs/screenshots/08-setup.png) |
+-->
+
 ## Commands
 
 `/fbr help` lists every command of the loaded modules with a short description. The most important ones:
@@ -72,7 +88,9 @@ This is a **beta**. Built for WoW Forever (Interface 16001), which differs from 
 
 ## Notes
 
-- Licence: MIT (see `LICENSE`). Own textures are CC0; Blizzard art is only referenced by its game path.
+- Licence: MIT (see `LICENSE`). Own textures, logo and banner are CC0 (`Media/LICENSES.md`); Blizzard art is only
+  referenced by its game path.
+- Unofficial fan project, not affiliated with or endorsed by Blizzard Entertainment.
 
 ---
 

@@ -9,7 +9,7 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 
 | Bereich | Fortschritt | ✓ | ~ | Punkte |
 |---|---|---|---|---|
-| 0. Grundlagen | `█████████████████▓▓▓` | 13 | 2 | 13/15 |
+| 0. Grundlagen | `████████████████▓▓▓▓` | 13 | 3 | 13/16 |
 | 1. Core | `████████▓▓▓▓▓▓▓▓▓▓░░` | 7 | 8 | 7/16 |
 | 2. LevelUp | `██████████▓▓▓▓▓▓▓▓░░` | 4 | 3 | 4/8 |
 | 3. Bars | `█████████▓▓▓▓▓▓▓▓▓░░` | 10 | 10 | 10/22 |
@@ -26,7 +26,7 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 | 12. Merchant | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 1 | 2 | 1/4 |
 | 13. Reputation | `███████▓▓▓▓▓▓▓░░░░░░` | 1 | 1 | 1/3 |
 | 14. Simulator (Linux) | `████████████████████` | 12 | 0 | 12/12 |
-| **Gesamt** | `█████████▓▓▓▓▓▓▓▓▓░░` | **69** | **71** | **69/153 (45 %)** – mit ungetestetem Code 140/153 (92 %) |
+| **Gesamt** | `█████████▓▓▓▓▓▓▓▓▓░░` | **69** | **72** | **69/154 (45 %)** – mit ungetestetem Code 141/154 (92 %) |
 
 Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Export). Bars mit Original-Retail-Grafik ingame bestätigt (Buttons, Mikromenü, XP-Leiste)
 
@@ -42,6 +42,7 @@ Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Exp
 - [x] Addon taucht in der Addon-Liste auf (nach Spiel-Neustart)
 - [x] Umbenannt in **ForeverButRetail**: `ForeverButRetail.toc`, SavedVariables `ForeverButRetailDB` / `ForeverButRetailCharDB`, Addon-Ordner `AddOns\ForeverButRetail`, alter Ordner `AddOns\ComfyUI` entfernt
 - [~] **Architektur Basis + Erweiterungen**: Basis `ForeverButRetail` (Core, Retail-Look, Setup) + eigene Addons `ForeverButRetail_LevelUp`, `_Trainer`, `_Gather` in `Extensions/` (eingeklappt unter der Basis in der Addon-Liste, öffentliche API `ForeverButRetail`); `deploy.ps1` kopiert alle
+- [~] Eigenes Addon-Icon in der Addon-Liste (`Media/Icon.tga`, TOC `IconTexture`; Logo/Banner in `docs/brand/`, `tools/make-brand.sh`), 2026-12-05
 
 ### Offene Ingame-Prüfungen (aus dem API-Check)
 

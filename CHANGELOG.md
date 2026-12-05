@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Own add-on icon in the add-on list (gold-to-blue infinity loop) and a project banner in the README.
 - **Reset settings**: a button at the end of every module page, **Reset all settings** on the main page and
   `/fbr reset <module|all>` (second click / second command to confirm). Only settings are reset – gathering spots,
   flight times, journal finds and the setup wizard's choices are kept.

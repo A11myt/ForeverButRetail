@@ -30,8 +30,10 @@ oder die nur ingame gehen. Ingame-Fragen im Detail: [docs/questions.md](docs/que
 ## Accounts / Veröffentlichung (nur du)
 
 - [ ] CurseForge- und Wago-Projekt anlegen, IDs in die TOCs (`X-Curse-Project-ID`, `X-Wago-ID`) – erst nach Testsession 1.
-- [ ] Screenshots für README und Store aufnehmen (Liste in `docs/marketing/store-texts.md`).
-- [ ] Logo/Icon für die Listings.
+- [ ] Screenshots für README und Store aufnehmen (Dateinamen in `docs/screenshots/README.md`, Plätze im README vorbereitet).
+- [ ] **Logo/Icon freigeben:** Entwurf liegt vor (`docs/brand/logo.png`, `banner.png`; ingame als Addon-Icon
+      `Media/Icon.tga`). Gefällt es? Sonst Wunsch nennen – Farben/Form stehen im SVG, `tools/make-brand.sh` rendert neu.
+      Ingame kurz prüfen: Addon-Liste zeigt das neue Icon statt des Schraubenschlüssels (Spiel neu starten, TOC geändert).
 - [ ] Posts in Reddit/Discord (Entwürfe in `docs/marketing/social-posts.md`) – Eigenwerbungsregeln der Kanäle prüfen.
 
 ## Recht

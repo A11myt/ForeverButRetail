@@ -63,8 +63,8 @@ comfyUi/            # Basis, wird als AddOns\ForeverButRetail ausgeliefert (tool
 │   └── ForeverButRetail_Merchant/  # Reparieren, Grauzeug verkaufen (MERCHANT_SHOW), schnelles Plündern (LOOT_READY)
 ├── Data/            # Basis-Daten (RetailAtlas.lua, generiert aus dem Retail-Client)
 ├── Locales/         # deDE, enUS
-├── Media/           # Eigene Texturen/Fonts (nur freie Lizenzen), Buttons/ aus tools/make-textures.ps1
-├── docs/            # progress.md (Checkliste), questions.md (offene Fragen/Tests), release.md (Weg zur öffentlichen Version), api-check.md, glossary.md (Begriffe deDE/enUS)
+├── Media/           # Eigene Texturen/Fonts (nur freie Lizenzen), Buttons/ aus tools/make-textures.ps1, Icon.tga (Addon-Icon) aus tools/make-brand.sh
+├── docs/            # brand/ (Logo, Banner als SVG+PNG), screenshots/ (Platzhalter), progress.md (Checkliste), questions.md (offene Fragen/Tests), release.md (Weg zur öffentlichen Version), api-check.md, glossary.md (Begriffe deDE/enUS)
 ├── tools/           # deploy, package (Release-Zip; package.sh für Linux/CI), lint, read-selftest, screenshot, Generatoren; Config.ps1 + local.config (WoW-Pfad, nicht im Repo) – nicht ausgeliefert
 │   └── sim/         # Headless-WoW-Simulator für Linux (lua5.1): run.sh, lint.sh, Szenarien, generierte API-Daten (README.md)
 ├── README.md, CHANGELOG.md, LICENSE (MIT), .pkgmeta (CurseForge/Wago)

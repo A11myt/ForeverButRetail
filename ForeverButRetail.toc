@@ -5,7 +5,7 @@
 ## Version: 0.6.0
 ## Author: A11myt
 ## X-License: MIT
-## IconTexture: Interface\Icons\INV_Misc_Wrench_01
+## IconTexture: Interface\AddOns\ForeverButRetail\Media\Icon
 ## Category: |cff66ccffForever|rButRetail
 ## SavedVariables: ForeverButRetailDB
 ## SavedVariablesPerCharacter: ForeverButRetailCharDB
