@@ -25,6 +25,7 @@ Voraussetzungen: `lua5.1`, `luacheck`, `python3`, `git`. Fehlt `blizzard-ui/`, k
 | Nach /reload, deDE | dieselben Szenarien mit den gespeicherten SavedVariables (bestehende Installation) |
 | Jede Klasse | Klassen-Daten (Trainer, Talente) |
 | Nur Basis + Erweiterung X / alle ohne X | jede Erweiterung läuft allein und fehlt ohne Folgefehler (AGENTS.md) |
+| Mit Fremd-Addons | leere Attrappen aus `fixtures/compat` (ElvUI; Bartender4 + Bagnon + TipTac): `ns:GetConflict`, Chat-Hinweis, Styling tritt zurück (`01b_compat`, `02_setup`) |
 | Selbsttest | `fixtures/ForeverButRetail_SimBroken` enthält absichtliche Fehler – alle müssen erkannt werden |
 
 Gemeldet wird als **Fehler**: Lua-Laufzeit- und Syntaxfehler (mit Datei:Zeile), Aufruf undokumentierter

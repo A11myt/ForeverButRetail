@@ -4,7 +4,8 @@
 # Exit code != 0 if any run fails.
 #
 #   tools/sim/run.sh              full matrix (all add-ons, /reload with saved data in deDE, every class,
-#                                 every extension alone and every extension disabled, simulator self-test)
+#                                 every extension alone and every extension disabled, other UI add-ons as
+#                                 dummies, simulator self-test)
 #   tools/sim/run.sh --quick      only the full run
 #   tools/sim/run.sh <sim args>   one run with these arguments, e.g. --scenario merchant --verbose --chat
 set -uo pipefail
@@ -40,6 +41,10 @@ for dir in Extensions/*/; do
     sim --label "Nur Basis + $name" --only "$name"
     sim --label "Alle ohne $name" --disable "$name"
 done
+# Other UI add-ons (Core/Compat.lua): empty dummies, only "is loaded" matters (scenario 01b_compat).
+COMPAT=$SIM/fixtures/compat
+sim --label "Mit ElvUI (Attrappe)" --extra $COMPAT/ElvUI
+sim --label "Mit Bartender4 + Bagnon + TipTac (Attrappen)" --extra $COMPAT/Bartender4 --extra $COMPAT/Bagnon --extra $COMPAT/TipTac
 
 # Self-test of the simulator: the broken fixture add-on must produce each of these reports.
 OUT="$(lua5.1 $SIM/sim.lua --extra $SIM/fixtures/ForeverButRetail_SimBroken --label "Selbsttest (absichtlich fehlerhaft)" 2>&1)"
