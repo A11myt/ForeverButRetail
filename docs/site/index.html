@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForeverButRetail – Retail comfort for WoW Forever</title>
+<meta name="description" content="Free, open-source UI suite for World of Warcraft: Forever – Retail-style bars and frames, an Adventure Guide for every dungeon, talent paths, trainer tips and more.">
+<meta property="og:title" content="ForeverButRetail – Retail comfort for WoW Forever">
+<meta property="og:description" content="Retail look and Retail comfort for WoW Forever. Modular, open source, beta.">
+<meta property="og:image" content="../brand/banner.png">
+<link rel="icon" href="../brand/logo.png">
+<!-- DRAFT – not published. Publishing (GitHub Pages) is the maintainer's decision, see TODO-Jason.md. -->
+<style>
+:root {
+    --bg: #0a1626; --bg2: #102238; --card: #14324d; --line: #24496b;
+    --text: #e8e2c8; --muted: #a9b6c4; --gold: #e0b44a; --gold-hi: #f7dd8a; --blue: #66ccff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0; background: var(--bg); color: var(--text); line-height: 1.55;
+    font-family: system-ui, "Segoe UI", "DejaVu Sans", Helvetica, Arial, sans-serif;
+}
+a { color: var(--blue); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+header.hero { background: linear-gradient(180deg, var(--bg2), var(--bg)); padding: 28px 0 40px; text-align: center; }
+.hero img.banner { width: 100%; max-width: 960px; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.hero h1 { font-family: "DejaVu Serif", Georgia, serif; font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 28px 0 8px; }
+.hero h1 .g { color: var(--gold-hi); } .hero h1 .b { color: var(--blue); }
+.hero p.lead { color: var(--muted); font-size: 1.15rem; max-width: 720px; margin: 0 auto 22px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 24px; }
+.badge { border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: .85rem; color: var(--muted); }
+.badge.beta { border-color: var(--gold); color: var(--gold-hi); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn { display: inline-block; padding: 12px 22px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.btn.primary { background: linear-gradient(180deg, var(--gold-hi), var(--gold)); color: #1b1305; }
+.btn.ghost { border: 1px solid var(--blue); color: var(--blue); }
+section { padding: 48px 0; border-top: 1px solid var(--line); }
+h2 { font-family: "DejaVu Serif", Georgia, serif; color: var(--gold-hi); font-size: 1.6rem; margin: 0 0 20px; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.card h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--blue); }
+.card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.card.base { border-color: var(--gold); }
+.card.base h3 { color: var(--gold-hi); }
+.shots { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; }
+figure .ph { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; text-align: center;
+    color: var(--muted); font-size: .9rem; padding: 12px;
+    background: repeating-linear-gradient(135deg, var(--card) 0 14px, var(--bg2) 14px 28px); }
+figcaption { padding: 10px 14px; font-size: .9rem; }
+ol.steps { padding-left: 1.2em; } ol.steps li { margin-bottom: 8px; }
+code { background: var(--bg2); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; font-size: .9em; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
+summary { cursor: pointer; font-weight: 600; }
+details p { color: var(--muted); margin: 10px 0 0; }
+.two { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: .85rem; text-align: center; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="wrap">
+        <img class="banner" src="../brand/banner.png" width="1280" height="320"
+             alt="ForeverButRetail – Retail comfort and look for WoW Forever">
+        <h1><span class="g">Forever</span>, but <span class="b">Retail</span>.</h1>
+        <p class="lead">Retail look and Retail comfort for <strong>World of Warcraft: Forever</strong> –
+            built for Forever, not ported from Classic. It restyles Blizzard's own UI instead of replacing it.</p>
+        <div class="badges">
+            <span class="badge beta">Beta</span>
+            <span class="badge">Free &amp; open source (MIT)</span>
+            <span class="badge">Modular</span>
+            <span class="badge">Sends no data</span>
+            <span class="badge">English · Deutsch</span>
+        </div>
+        <div class="cta">
+            <a class="btn primary" href="#install">Install</a>
+            <a class="btn ghost" href="https://github.com/A11myt/ForeverButRetail">Source on GitHub</a>
+        </div>
+    </div>
+</header>
+
+<main>
+<section id="features">
+    <div class="wrap">
+        <h2>What's inside</h2>
+        <div class="grid">
+            <div class="card base"><h3>Retail look</h3><p>Action bars, buttons, bags, micro menu, XP bar, unit frames, cast bar and minimap – with the Retail art the client already ships.</p></div>
+            <div class="card base"><h3>Setup that asks first</h3><p>Optional Retail Edit Mode layout and comfort settings – only after you say yes, with undo.</p></div>
+            <div class="card"><h3>Journal</h3><p>Adventure Guide for every dungeon, including the 9 new Forever dungeons: bosses, loot, tips, quests, entrances on the world map.</p></div>
+            <div class="card"><h3>Talents</h3><p>Talent paths with highlights and “spend by path”, plus your own plan for every class.</p></div>
+            <div class="card"><h3>Trainer</h3><p>What to learn at your class trainer, per specialization.</p></div>
+            <div class="card"><h3>LevelUp</h3><p>A level-up window with your stat gains and new spells.</p></div>
+            <div class="card"><h3>Gather</h3><p>Remembers herb and ore spots on the world map and minimap.</p></div>
+            <div class="card"><h3>…and small things</h3><p>Quest chains, class-coloured tooltips, item level on gear, flight countdown, auto repair and grey selling, a reputation bar that follows your gains.</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="screenshots">
+    <div class="wrap">
+        <h2>Screenshots</h2>
+        <!-- Images load from docs/screenshots/ (names: docs/screenshots/README.md). Missing files show a placeholder. -->
+        <div class="shots">
+            <figure data-shot="01-bars.png"><figcaption>Action bars – before / after</figcaption></figure>
+            <figure data-shot="02-journal-grid.png"><figcaption>Adventure Guide with the new Forever dungeons</figcaption></figure>
+            <figure data-shot="03-journal-boss.png"><figcaption>Boss page with loot and tips</figcaption></figure>
+            <figure data-shot="04-talents.png"><figcaption>Talent path overlay</figcaption></figure>
+            <figure data-shot="05-trainer.png"><figcaption>Trainer recommendations</figcaption></figure>
+            <figure data-shot="06-worldmap.png"><figcaption>Gathering spots and dungeon entrances</figcaption></figure>
+            <figure data-shot="07-levelup.png"><figcaption>Level-up window</figcaption></figure>
+            <figure data-shot="08-setup.png"><figcaption>Setup wizard on first login</figcaption></figure>
+        </div>
+    </div>
+</section>
+
+<section id="install">
+    <div class="wrap two">
+        <div>
+            <h2>Install</h2>
+            <p><strong>WowUp:</strong> <em>Get Addons → Install from URL</em> → paste
+                <code>https://github.com/A11myt/ForeverButRetail</code>. WowUp keeps it updated.</p>
+            <p><strong>By hand:</strong></p>
+            <ol class="steps">
+                <li>Download <code>ForeverButRetail-&lt;version&gt;.zip</code> from the
+                    <a href="https://github.com/A11myt/ForeverButRetail/releases">releases</a>.</li>
+                <li>Unzip into <code>World of Warcraft\_forever_\Interface\AddOns</code>.</li>
+                <li>Start the game – a short setup asks before anything changes.</li>
+            </ol>
+            <p>Settings: <em>Esc → Options → AddOns → ForeverButRetail</em>, or type <code>/fbr</code>.</p>
+        </div>
+        <div>
+            <h2>Plays nice</h2>
+            <p>Parts that another UI add-on takes over (action bars, bags, minimap, tooltips…) are left alone.
+                Every extension is its own add-on – switch off what you don't need in the add-on list.</p>
+            <h2 style="margin-top:28px">Beta – honestly</h2>
+            <p>Talent paths exist for Paladin, Mage and Warlock so far. Some data for the new dungeons comes from
+                public guides and is still being verified – the journal learns bosses and entrances while you play.
+                Bug reports and corrections are very welcome.</p>
+        </div>
+    </div>
+</section>
+
+<section id="faq">
+    <div class="wrap">
+        <h2>FAQ</h2>
+        <details><summary>Does it replace my UI?</summary>
+            <p>No. It restyles Blizzard's own frames and adds helpers. Positions stay in Blizzard's Edit Mode.</p></details>
+        <details><summary>Will it change my layout without asking?</summary>
+            <p>No. On the first login a setup wizard asks. “Restore previous layout” undoes it at any time.</p></details>
+        <details><summary>Does it work with other UI add-ons?</summary>
+            <p>Yes – areas that another add-on takes over are skipped automatically.</p></details>
+        <details><summary>Does it send any data?</summary>
+            <p>No. Everything it learns (flight times, gathering spots, dungeon finds) stays in your SavedVariables.</p></details>
+        <details><summary>Is it for Classic Era or Retail?</summary>
+            <p>Only for WoW Forever (Interface 16001). Forever runs on the Retail client but differs in many places.</p></details>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="wrap">
+        Unofficial fan project, not affiliated with or endorsed by Blizzard Entertainment.
+        World of Warcraft is a trademark of Blizzard Entertainment. Blizzard art is only referenced by its in-game path and never shipped.<br>
+        Code: MIT · Own logo, banner and textures: CC0 ·
+        <a href="https://github.com/A11myt/ForeverButRetail">GitHub</a>
+    </div>
+</footer>
+
+<script>
+// Show each screenshot if the file exists, otherwise a placeholder (no build step needed).
+document.querySelectorAll('figure[data-shot]').forEach(function (fig) {
+    var cap = fig.querySelector('figcaption');
+    var img = new Image();
+    img.alt = cap.textContent;
+    img.onload = function () { fig.insertBefore(img, cap); };
+    img.onerror = function () {
+        var ph = document.createElement('div');
+        ph.className = 'ph';
+        ph.textContent = 'Screenshot coming with the first release';
+        fig.insertBefore(ph, cap);
+    };
+    img.src = '../screenshots/' + fig.getAttribute('data-shot');
+});
+</script>
+</body>
+</html>
