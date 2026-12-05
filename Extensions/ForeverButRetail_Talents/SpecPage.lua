@@ -624,4 +624,4 @@ hooksecurefunc(Talents, "SetPreset", ScheduleRefresh)
 -- "/fbr talents" has no hook for sub-commands, so the page gets its own command.
 ns:RegisterSlashCommand("spec", function()
     Talents:ToggleSpecPage()
-end)
+end, "Talents_SpecSlashHelp")

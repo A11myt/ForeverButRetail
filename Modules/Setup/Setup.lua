@@ -15,7 +15,8 @@ local Setup = ns:RegisterModule("Setup", {
         { type = "button", label = "Setup_BtnWizard", tooltip = "Setup_BtnWizardTip",
             func = function(m) m:ShowWizard() end },
         { type = "header", label = "Setup_HeaderLayout" },
-        { key = "autoLayout", label = "Setup_OptAutoLayout", tooltip = "Setup_OptAutoLayoutTip" },
+        -- noReset: the wizard's choices change the game; "reset settings" leaves them (Core/Reset.lua).
+        { key = "autoLayout", label = "Setup_OptAutoLayout", tooltip = "Setup_OptAutoLayoutTip", noReset = true },
         { type = "button", label = "Setup_BtnApplyLayout", tooltip = "Setup_BtnApplyLayoutTip",
             func = function(m) m:ApplyRetailLayout(true) end },
         { key = "avoidBars", label = "Setup_OptAvoidBars", tooltip = "Setup_OptAvoidBarsTip" },
@@ -25,7 +26,7 @@ local Setup = ns:RegisterModule("Setup", {
         { type = "button", label = "Setup_BtnLayoutString", tooltip = "Setup_BtnLayoutStringTip",
             func = function(m) m:ShowLayoutWindow() end },
         { type = "header", label = "Setup_HeaderComfort" },
-        { key = "comfortCVars", label = "Setup_OptCVars", tooltip = "Setup_OptCVarsTip" },
+        { key = "comfortCVars", label = "Setup_OptCVars", tooltip = "Setup_OptCVarsTip", noReset = true },
         { type = "button", label = "Setup_BtnApplyCVars", tooltip = "Setup_BtnApplyCVarsTip",
             func = function(m) m:ApplyComfortCVars(true) end,
             parent = "comfortCVars", disabled = function(m) return not m.db.comfortCVars end },
@@ -51,7 +52,7 @@ function Setup:OnInitialize()
         self.db.setupDone = true
     end
     self.db.welcomeShown = nil
-    ns:RegisterSlashCommand("setup", function() Setup:ShowWizard() end)
+    ns:RegisterSlashCommand("setup", function() Setup:ShowWizard() end, "Help_Setup")
     -- /fbr layout = apply now, /fbr layout string = show the import string (sharing).
     ns:RegisterSlashCommand("layout", function(args)
         if args == "string" then
@@ -59,7 +60,7 @@ function Setup:OnInitialize()
         else
             Setup:ApplyRetailLayout(true)
         end
-    end)
+    end, "Help_Layout")
 end
 
 function Setup:OnEnable()

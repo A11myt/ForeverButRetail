@@ -17,9 +17,9 @@ local ItemLevel = ns:RegisterModule("ItemLevel", {
     },
     options = {
         { type = "header", label = "ItemLevel_HeaderShow" },
-        { key = "character", label = "ItemLevel_OptCharacter" },
+        { key = "character", label = "ItemLevel_OptCharacter", tooltip = "ItemLevel_OptCharacterTip" },
         { key = "average", label = "ItemLevel_OptAverage", tooltip = "ItemLevel_OptAverageTip" },
-        { key = "bags", label = "ItemLevel_OptBags" },
+        { key = "bags", label = "ItemLevel_OptBags", tooltip = "ItemLevel_OptBagsTip" },
         { key = "qualityColor", label = "ItemLevel_OptQualityColor", tooltip = "ItemLevel_OptQualityColorTip" },
     },
 })

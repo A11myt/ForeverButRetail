@@ -14,6 +14,7 @@ L["Reputation_OptAutoWatchTip"] = "Whenever you gain reputation, the bar above t
 L["Reputation_OptSkipMax"] = "Skip exalted factions"
 L["Reputation_OptSkipMaxTip"] = "Factions that are already exalted do not take over the bar."
 L["Reputation_OptChat"] = "Message when the bar switches"
+L["Reputation_OptChatTip"] = "Writes a short chat message when the reputation bar switches to another faction."
 
 L["Reputation_Switched"] = "Reputation bar: %s (%s)."
 
@@ -27,6 +28,7 @@ if GetLocale() == "deDE" then
     L["Reputation_OptSkipMax"] = "Ehrfürchtige Fraktionen überspringen"
     L["Reputation_OptSkipMaxTip"] = "Fraktionen, die schon ehrfürchtig sind, übernehmen die Leiste nicht."
     L["Reputation_OptChat"] = "Meldung beim Wechsel"
+    L["Reputation_OptChatTip"] = "Schreibt eine kurze Chat-Meldung, wenn die Rufleiste zu einer anderen Fraktion wechselt."
 
     L["Reputation_Switched"] = "Rufleiste: %s (%s)."
 end

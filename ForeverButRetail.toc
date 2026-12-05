@@ -24,6 +24,7 @@ Core\MinimapButton.lua
 Core\Options.lua
 Core\Compat.lua
 Core\Slash.lua
+Core\Reset.lua
 Core\SelfTest.lua
 Core\Startup.lua
 

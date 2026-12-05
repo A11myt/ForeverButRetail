@@ -24,7 +24,7 @@ local Frames = ns:RegisterModule("Frames", {
         { key = "unitFrames", label = "Frames_OptUnitFrames", tooltip = "Frames_OptUnitFramesTip", disabled = NoRetailArt },
         { key = "healthColor", label = "Frames_OptHealthColor", tooltip = "Frames_OptHealthColorTip" },
         { key = "threatNumbers", label = "Frames_OptThreat", tooltip = "Frames_OptThreatTip" },
-        { key = "castBar", label = "Frames_OptCastBar", disabled = NoRetailArt },
+        { key = "castBar", label = "Frames_OptCastBar", tooltip = "Frames_OptCastBarTip", disabled = NoRetailArt },
         { type = "description", label = "Frames_Note" },
         { type = "header", label = "Frames_HeaderMinimap" },
         { key = "minimap", label = "Frames_OptMinimap", tooltip = "Frames_OptMinimapTip", disabled = NoRetailArt },

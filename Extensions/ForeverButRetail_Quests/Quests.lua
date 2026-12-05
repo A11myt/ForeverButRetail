@@ -542,4 +542,4 @@ ns:RegisterSlashCommand("quests", function(args)
     else
         ns:Print(L["Quests_SlashHelp"])
     end
-end)
+end, "Quests_SlashHelp")

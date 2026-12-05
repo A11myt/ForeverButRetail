@@ -14,7 +14,7 @@ Kein Ersatz des Blizzard-UIs, sondern **Reskin + Zusatzmodule**. Alles, was Bliz
   (`## Dependencies: ForeverButRetail`, `## Group: ForeverButRetail`, `## Category: |cff66ccffForever|rButRetail`), eigenen
   Texten (`Locales.lua`) und eigenen Daten. In der Addon-Liste erscheint sie eingeklappt unter der Basis und ist dort einzeln abschaltbar.
 - Erweiterungen nutzen nur die öffentliche Basis-API `ForeverButRetail` (= `ns` der Basis): `RegisterModule`, `RegisterEvent`, `RegisterUnitEvent` (nur für bestimmte Einheiten, z.B. "player" – spart CPU),
-  `RegisterSlashCommand`, `RunOutOfCombat`, `L`, `SetRetailAtlas`/`RetailizeFrame`, `SetMinimapButtonShown`, `IsSecret`, `GetAtlasName`
+  `RegisterSlashCommand` (3. Argument: Locale-Key des Hilfetexts für `/fbr help`, 4.: nur im Entwicklermodus), `RunOutOfCombat`, `L`, `SetRetailAtlas`/`RetailizeFrame`, `SetMinimapButtonShown`, `IsSecret`, `GetAtlasName`
   usw. Ihre Daten liegen in `ForeverButRetailDB.modules[<Name>]`. Gemeinsame Helfer gehören in die Basis, nicht kopiert in Erweiterungen.
 - Neue Features **standardmäßig als Erweiterung** bauen; in die Basis nur, was zum Standard-Styling oder Core gehört.
 - Andere UI-Addons (ElvUI, Bartender, Bagnon, SexyMap, TipTac …): Bereiche, die sie übernehmen, fragen `ns:GetConflict(part)`
@@ -64,7 +64,7 @@ comfyUi/            # Basis, wird als AddOns\ForeverButRetail ausgeliefert (tool
 ├── Data/            # Basis-Daten (RetailAtlas.lua, generiert aus dem Retail-Client)
 ├── Locales/         # deDE, enUS
 ├── Media/           # Eigene Texturen/Fonts (nur freie Lizenzen), Buttons/ aus tools/make-textures.ps1
-├── docs/            # progress.md (Checkliste), questions.md (offene Fragen/Tests), release.md (Weg zur öffentlichen Version), api-check.md
+├── docs/            # progress.md (Checkliste), questions.md (offene Fragen/Tests), release.md (Weg zur öffentlichen Version), api-check.md, glossary.md (Begriffe deDE/enUS)
 ├── tools/           # deploy, package (Release-Zip; package.sh für Linux/CI), lint, read-selftest, screenshot, Generatoren; Config.ps1 + local.config (WoW-Pfad, nicht im Repo) – nicht ausgeliefert
 │   └── sim/         # Headless-WoW-Simulator für Linux (lua5.1): run.sh, lint.sh, Szenarien, generierte API-Daten (README.md)
 ├── README.md, CHANGELOG.md, LICENSE (MIT), .pkgmeta (CurseForge/Wago)
@@ -113,7 +113,7 @@ comfyUi/            # Basis, wird als AddOns\ForeverButRetail ausgeliefert (tool
 - Module registrieren sich über `ns:RegisterModule(name, module)` mit `OnInitialize`, `OnEnable`, `OnDisable`.
 - Events über den zentralen Dispatcher in `Core/`, nicht ein Frame pro Modul.
 - Defaults pro Modul in einer `defaults`-Tabelle; Merge mit SavedVariables beim Laden, nie Nutzerdaten überschreiben.
-- Alle sichtbaren Texte über `ns.L["Key"]` (Locales deDE + enUS).
+- Alle sichtbaren Texte über `ns.L["Key"]` (Locales deDE + enUS), Begriffe nach `docs/glossary.md`, jede Option mit Hilfetext (`tooltip`).
 - Funktionen kurz halten, sprechende Namen, Kommentare nur wo das Warum nicht offensichtlich ist.
 - Keine externen Libraries ohne Rücksprache. Falls nötig (z.B. LibStub, CallbackHandler): eingebettet via `.pkgmeta` `externals`, nicht kopiert.
 
@@ -169,7 +169,7 @@ Die Version steht **nur** in den TOCs (`## Version`), für Basis und alle Erweit
 - Frame-Inspektion: `/fstack`, Events: `/etrace`.
 - Code-Änderungen: `/reload` reicht. **Neue Dateien oder geänderte `.toc`: Spiel komplett neu starten.**
 - **Ohne Spiel (Linux):** `tools/sim/run.sh` lädt alle Addons wie der Client in einem Simulator und spielt Szenarien
-  (Login, Selbsttest, Level-Up, Händler, Kampf, Flug, Lehrer, Tooltips, Optionen, Ruf, Sammeln, Journal, Quests,
+  (Login, Selbsttest, Einrichtungs-Assistent, Level-Up, Händler, Kampf, Flug, Lehrer, Tooltips, Optionen, Ruf, Sammeln, Journal, Quests,
   Talente, Logout) durch; `tools/sim/lint.sh`
   = luacheck mit den WoW-Globals der Forever-API. Fängt Lua-/API-/Taint-Fehler früh ab, ersetzt aber keinen Ingame-Test
   (kein Rendering). Neue Features bekommen ein Szenario in `tools/sim/scenarios/` (siehe `tools/sim/README.md`).

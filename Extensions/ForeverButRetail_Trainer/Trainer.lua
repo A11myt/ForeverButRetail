@@ -325,7 +325,7 @@ function Trainer:OnInitialize()
         else
             Trainer:PrintStatus()
         end
-    end)
+    end, "Trainer_SlashHelp")
 end
 
 -- Talents caches the detected spec and clears it on the same event; the dispatcher's order is not

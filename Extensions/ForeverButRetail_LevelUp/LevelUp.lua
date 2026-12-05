@@ -17,7 +17,7 @@ local LevelUp = ns:RegisterModule("LevelUp", {
         { key = "retailArt", label = "LevelUp_OptRetailArt", tooltip = "LevelUp_OptRetailArtTip" },
         { type = "slider", key = "duration", label = "LevelUp_OptDuration", tooltip = "LevelUp_OptDurationTip",
             min = 3, max = 30, step = 1, format = "Options_Seconds" },
-        { key = "sound", label = "LevelUp_OptSound" },
+        { key = "sound", label = "LevelUp_OptSound", tooltip = "LevelUp_OptSoundTip" },
         { type = "header", label = "LevelUp_HeaderContent" },
         { key = "showSpells", label = "LevelUp_OptSpells", tooltip = "LevelUp_OptSpellsTip" },
         { key = "showTalents", label = "LevelUp_OptTalents", tooltip = "LevelUp_OptTalentsTip" },
@@ -225,7 +225,7 @@ end
 function LevelUp:OnInitialize()
     ns:RegisterSlashCommand("levelup", function()
         LevelUp:ShowTest()
-    end)
+    end, "LevelUp_SlashHelp")
 end
 
 function LevelUp:OnEnable()

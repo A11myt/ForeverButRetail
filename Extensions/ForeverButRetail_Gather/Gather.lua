@@ -20,13 +20,13 @@ local Gather = ns:RegisterModule("Gather", {
         { type = "header", label = "Gather_HeaderRecord" },
         { key = "record", label = "Gather_OptRecord", tooltip = "Gather_OptRecordTip" },
         { type = "header", label = "Gather_HeaderShow" },
-        { key = "worldMap", label = "Gather_OptWorldMap" },
+        { key = "worldMap", label = "Gather_OptWorldMap", tooltip = "Gather_OptWorldMapTip" },
         { key = "zoneInfo", label = "Gather_OptZoneInfo", tooltip = "Gather_OptZoneInfoTip" },
-        { key = "minimap", label = "Gather_OptMinimap" },
+        { key = "minimap", label = "Gather_OptMinimap", tooltip = "Gather_OptMinimapTip" },
         { type = "select", key = "minimapStyle", label = "Gather_OptMinimapStyle", tooltip = "Gather_OptMinimapStyleTip",
             values = { { "ring", "Gather_StyleRing" }, { "tint", "Gather_StyleTint" }, { "icon", "Gather_StyleIcon" } } },
-        { key = "herbs", label = "Gather_OptHerbs" },
-        { key = "ores", label = "Gather_OptOres" },
+        { key = "herbs", label = "Gather_OptHerbs", tooltip = "Gather_OptHerbsTip" },
+        { key = "ores", label = "Gather_OptOres", tooltip = "Gather_OptOresTip" },
         { key = "ownProfessions", label = "Gather_OptOwnProfessions", tooltip = "Gather_OptOwnProfessionsTip" },
         { type = "header", label = "Gather_HeaderData" },
         { type = "button", label = "Gather_BtnSummary", tooltip = "Gather_BtnSummaryTip",
@@ -395,7 +395,7 @@ end
 -- Lifecycle
 
 function Gather:OnInitialize()
-    ns:RegisterSlashCommand("gather", HandleSlash)
+    ns:RegisterSlashCommand("gather", HandleSlash, "Gather_Help")
 end
 
 function Gather:OnEnable()

@@ -9,7 +9,8 @@ tools/sim/run.sh                         # komplette Matrix, Exit ≠ 0 bei Fehl
 tools/sim/run.sh --quick                 # nur der Volllauf
 tools/sim/run.sh --scenario merchant --verbose --chat   # ein Lauf, Tracebacks + Chat-Ausgabe
 tools/sim/run.sh --only ForeverButRetail_Trainer --class MAGE --locale deDE --warnings
-tools/sim/lint.sh                        # luacheck (.luacheckrc), Exit ≠ 0 bei Warnungen
+tools/sim/lint.sh                        # luacheck (.luacheckrc) + Locale-Prüfung (locales.py), Exit ≠ 0 bei Warnungen
+python3 tools/sim/locales.py             # nur Locale-Prüfung: Keys in enUS/deDE, Hilfetext je Option
 tools/sim/gen/generate.sh --pull         # blizzard-ui aktualisieren, Daten neu erzeugen
 ```
 

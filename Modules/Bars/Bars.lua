@@ -23,7 +23,7 @@ local Bars = ns:RegisterModule("Bars", {
             parent = "modernButtons", disabled = function(m) return not m.db.modernButtons or not ns:HasRetailArt() end },
         { key = "squareIcons", label = "Bars_OptSquare", tooltip = "Bars_OptSquareTip",
             parent = "modernButtons", disabled = function(m) return not m.db.modernButtons end },
-        { key = "styleBags", label = "Bars_OptBags",
+        { key = "styleBags", label = "Bars_OptBags", tooltip = "Bars_OptBagsTip",
             parent = "modernButtons", disabled = function(m) return not m.db.modernButtons end },
         { type = "header", label = "Bars_HeaderHud" },
         { key = "hideBarArt", label = "Bars_OptBarArt", tooltip = "Bars_OptBarArtTip" },

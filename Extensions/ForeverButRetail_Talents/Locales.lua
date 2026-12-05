@@ -29,7 +29,7 @@ L["Talents_StatusDump"] = "Tree dump: %d nodes (tree %s). Unresolved path talent
 L["Talents_PresetSet"] = "Talent path: %s"
 L["Talents_PresetUnknown"] = "Unknown path: %s"
 L["Talents_None"] = "none"
-L["Talents_SlashHelp"] = "/fbr talents [path <name|1-3> | apply | dump | plan clear]"
+L["Talents_SlashHelp"] = "/fbr talents - status · /fbr talents path <name or 1-3> - choose a talent path · /fbr talents apply - spend points along the path · /fbr talents plan clear - clear the talent plan"
 L["ModuleShort_Talents"] = "Talents"
 L["ModuleDesc_Talents"] = "Retail-style talent paths: choose a tree, see the next recommended talent and spend points along a beginner path."
 L["Talents_HeaderWindow"] = "Talent window"
@@ -56,6 +56,8 @@ L["Talents_PlanNeedsParent"] = "Plan the talent its arrow comes from to full ran
 L["Talents_PlanDropped"] = "%d later planned points were removed – they are no longer possible without it."
 L["Talents_PlanTierLocked"] = "This row needs %d planned points in this tree first."
 L["Talents_PointReminder"] = "Talent point free – next planned: %s (%d free, N opens the talents)."
+
+L["Talents_SpecSlashHelp"] = "/fbr spec - show or hide the specialisation page"
 
 if GetLocale() ~= "deDE" then
     return
@@ -85,9 +87,9 @@ L["Talents_StatusDump"] = "Baum-Dump: %d Knoten (Baum %s). Nicht gefundene Pfad-
 L["Talents_PresetSet"] = "Talent-Pfad: %s"
 L["Talents_PresetUnknown"] = "Unbekannter Pfad: %s"
 L["Talents_None"] = "keine"
-L["Talents_SlashHelp"] = "/fbr talents [path <Name|1-3> | apply | dump | plan clear]"
+L["Talents_SlashHelp"] = "/fbr talents - Status · /fbr talents path <Name oder 1-3> - Talent-Pfad wählen · /fbr talents apply - Punkte nach Pfad verteilen · /fbr talents plan clear - Talent-Plan löschen"
 L["ModuleShort_Talents"] = "Talente"
-L["ModuleDesc_Talents"] = "Talent-Pfade im Retail-Stil: Baum wählen, nächstes empfohlenes Talent sehen und Punkte nach Anfänger-Pfad verteilen."
+L["ModuleDesc_Talents"] = "Talent-Pfade im Retail-Look: Baum wählen, nächstes empfohlenes Talent sehen und Punkte nach Anfänger-Pfad verteilen."
 L["Talents_HeaderWindow"] = "Talentfenster"
 L["Talents_HeaderData"] = "Daten"
 L["Talents_OptPath"] = "Talent-Pfad"
@@ -111,3 +113,4 @@ L["Talents_PlanNeedsParent"] = "Plane zuerst das Talent voll ein, von dem der Pf
 L["Talents_PlanDropped"] = "%d spätere geplante Punkte wurden entfernt – ohne diesen Punkt sind sie nicht mehr möglich."
 L["Talents_PlanTierLocked"] = "Für diese Reihe brauchst du zuerst %d geplante Punkte in diesem Baum."
 L["Talents_PointReminder"] = "Talentpunkt frei – nächster geplanter: %s (%d frei, N öffnet die Talente)."
+L["Talents_SpecSlashHelp"] = "/fbr spec - Spezialisierungs-Seite ein/aus"

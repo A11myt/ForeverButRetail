@@ -33,6 +33,16 @@ Am Ende `/reload`, dann „Kurzfassung fertig“ (oder „Fehler bei Punkt N“)
 | 14 | Händler | mit Grauzeug und beschädigter Rüstung hin | repariert + verkauft, Chat-Meldung (12. Merchant) |
 | 15 | Stichprobe | `/fbr levelup`, Talentfenster (N), Klassenlehrer öffnen | Fenster erscheinen, keine BugSack-Meldung (2./5./5b.) |
 
+### Neu seit 2026-12-04 (Urlaubs-Branch) – 5 Punkte, ≈ 5 min
+
+| # | Wo | Prüfen | Erwartung |
+|---|---|---|---|
+| N1 | `/fbr` Hauptseite | Buttons „Einrichtungs-Assistent“, „Befehle anzeigen“, „Alle Einstellungen zurücksetzen“ sichtbar, Hilfetexte beim Überfahren | Buttons sauber untereinander, Texte lesbar (1. Core) |
+| N2 | `/fbr help` | Chat-Liste | Grundbefehle + ein Befehl je geladener Erweiterung, keine kaputten Zeichen (`·`) (1. Core) |
+| N3 | Unterseite „Aktionsleisten“ | zwei Schalter umlegen, unten „Einstellungen zurücksetzen“ zweimal klicken | Schalter springen **sofort** zurück (sonst: Seite neu öffnen – dann `NotifyUpdate` prüfen) (1. Core) |
+| N4 | `/fbr reset all` | einmal → Rückfrage im Chat; binnen 5 s nochmal | „Alle Einstellungen … zurückgesetzt“; Sammelorte (`/fbr gather`) und Layout unverändert (1. Core) |
+| N5 | Esc → Optionen → AddOns | Gibt es unten einen Blizzard-Button „Standard“ für AddOn-Seiten? | Wenn ja: **nicht** klicken, nur melden – er würde „Retail-Layout automatisch“ wieder einschalten (URLAUB.md M3) |
+
 ### Ausführlich (Blöcke 0–E)
 
 - **Block 0 – Vorbereitung:** ✔ erledigt (Retail-Dump 2026-11-08, Forever neu gestartet).

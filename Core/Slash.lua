@@ -38,10 +38,38 @@ local function ToggleModule(input, enabled)
 end
 
 local moduleCommands = {}
+local commandHelp = {} -- command -> { key = locale key, dev = only listed in developer mode }
 
--- Lets a module add "/fbr <command> <args>"; handler(args).
-function ns:RegisterSlashCommand(command, handler)
-    moduleCommands[command:lower()] = handler
+-- Lets a module add "/fbr <command> <args>"; handler(args). help: locale key of a one-line description
+-- for /fbr help (several forms separated by " · "); devOnly: listed only in developer mode.
+function ns:RegisterSlashCommand(command, handler, help, devOnly)
+    command = command:lower()
+    moduleCommands[command] = handler
+    commandHelp[command] = help and { key = help, dev = devOnly } or nil
+end
+
+-- /fbr help: the base commands, then every loaded module's command with its description.
+local function PrintHelp()
+    ns:Print(L["Help_Header"])
+    for _, key in ipairs({ "Help_Settings", "Help_List", "Help_Toggle", "Help_Help" }) do
+        print("  " .. L[key])
+    end
+    local commands = {}
+    for command in pairs(moduleCommands) do
+        local help = commandHelp[command]
+        if not (help and help.dev and not ns:IsDevMode()) then
+            commands[#commands + 1] = command
+        end
+    end
+    table.sort(commands)
+    for _, command in ipairs(commands) do
+        local help = commandHelp[command]
+        print("  " .. (help and L[help.key] or ("/fbr " .. command)))
+    end
+end
+
+function ns:PrintSlashHelp()
+    PrintHelp()
 end
 
 -- Runs a module's "/fbr <command>" handler, e.g. from an options button. Returns false if unknown.
@@ -68,7 +96,7 @@ local function HandleSlash(message)
     elseif command == "disable" then
         ToggleModule(rest, false)
     else
-        ns:Print(L["SlashHelp"])
+        PrintHelp()
     end
 end
 

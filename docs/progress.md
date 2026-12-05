@@ -10,7 +10,7 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 | Bereich | Fortschritt | ✓ | ~ | Punkte |
 |---|---|---|---|---|
 | 0. Grundlagen | `█████████████████▓▓▓` | 13 | 2 | 13/15 |
-| 1. Core | `█████████▓▓▓▓▓▓▓▓▓░░` | 7 | 7 | 7/15 |
+| 1. Core | `████████▓▓▓▓▓▓▓▓▓▓░░` | 7 | 8 | 7/16 |
 | 2. LevelUp | `██████████▓▓▓▓▓▓▓▓░░` | 4 | 3 | 4/8 |
 | 3. Bars | `█████████▓▓▓▓▓▓▓▓▓░░` | 10 | 10 | 10/22 |
 | 4. Setup | `███████▓▓▓▓▓▓▓▓▓▓▓░░` | 3 | 6 | 3/10 |
@@ -25,8 +25,8 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 | 11. FlightTimer | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 1 | 2 | 1/4 |
 | 12. Merchant | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 1 | 2 | 1/4 |
 | 13. Reputation | `███████▓▓▓▓▓▓▓░░░░░░` | 1 | 1 | 1/3 |
-| 14. Simulator (Linux) | `████████████████████` | 9 | 0 | 9/9 |
-| **Gesamt** | `█████████▓▓▓▓▓▓▓▓▓░░` | **66** | **70** | **66/149 (44 %)** – mit ungetestetem Code 136/149 (91 %) |
+| 14. Simulator (Linux) | `████████████████████` | 12 | 0 | 12/12 |
+| **Gesamt** | `█████████▓▓▓▓▓▓▓▓▓░░` | **69** | **71** | **69/153 (45 %)** – mit ungetestetem Code 140/153 (92 %) |
 
 Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Export). Bars mit Original-Retail-Grafik ingame bestätigt (Buttons, Mikromenü, XP-Leiste)
 
@@ -62,7 +62,8 @@ Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Exp
 - [x] `Core/Modules.lua` – `ns:RegisterModule`, `EnableModule`, `DisableModule`, `SetModuleEnabled` (Flag `db.enabled`)
 - [x] Eigenes Optionsfenster im Retail-Stil – getestet („durch klicken war erst mal ok“), dann auf Nutzerwunsch durch Blizzards Einstellungen ersetzt (2026-11-08)
 - [~] Optionen in Blizzards Einstellungen (Esc → Optionen → AddOns → ForeverButRetail): Hauptseite mit Allgemein + Modul-Schaltern, je Modul eine Unterseite, automatisch aus `module.options` (Proxy-Settings, Häkchen/Auswahl/Regler/Knöpfe, Hinweise im Überschrift-Tooltip); `/fbr` und Minimap-Button öffnen sie; eigenes Fenster entfernt
-- [~] `Core/Slash.lua` – `/fbr` (auch `/foreverbutretail`, alt `/comfy`), `list`, `enable|disable <Modul>`, Modul-Befehle via `ns:RegisterSlashCommand`
+- [~] `Core/Slash.lua` – `/fbr` (auch `/foreverbutretail`, alt `/comfy`), `list`, `enable|disable <Modul>`, Modul-Befehle via `ns:RegisterSlashCommand`; `/fbr help` listet alle Befehle der geladenen Module mit Hilfetext (auch bei unbekanntem Befehl), Hauptseite der Einstellungen mit „Einrichtungs-Assistent“ und „Befehle anzeigen“ (2026-12-04)
+- [~] `Core/Reset.lua` – Einstellungen zurücksetzen: Button je Modulseite und „Alle Einstellungen zurücksetzen“ auf der Hauptseite (zweiter Klick), `/fbr reset <Modul|all>` (zweimal eingeben); nur Schlüssel aus `module.options` + An/Aus, gesammelte Daten und Assistenten-Wahl (`noReset`) bleiben; Simulator-Szenario `14_reset.lua` (2026-12-04)
 - [x] `Core/Probe.lua` – `/fbr probe` hat seinen Zweck erfüllt (Retail-Dateien im Client nachgewiesen) und ist entfernt (2026-11-08)
 - [x] `Core/Startup.lua` – `ADDON_LOADED` → DB + `OnInitialize`; `PLAYER_LOGIN` → `OnEnable` + Optionen
 - [x] `Locales/enUS.lua`, `Locales/deDE.lua` (fehlende Keys zeigen den Key selbst)
@@ -80,8 +81,8 @@ Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Exp
 - Modul-Dateien kommen in der TOC **nach** `Core\Startup.lua`.
 - Ein Modul registriert Events mit sich selbst als Owner: `ns:RegisterEvent("EVENT", module, handler)`. Beim Deaktivieren entfernt Core die Events automatisch.
 - Modulnamen im Optionsfenster: Locale-Keys `Module_<Name>` (lang), `ModuleShort_<Name>` (Navigation), `ModuleDesc_<Name>` (Seitenbeschreibung).
-- Unter-Optionen: `options = { { type, key, label, tooltip, ... } }` (Schema siehe Kopf von `Core/Options.lua`: toggle/slider/select/button/header/description, `disabled`, `get`/`set`, `confirm`), Default aus `defaults[key]`, Änderung → `module:OnOptionChanged(key, value)`.
-- Slash-Befehle: `ns:RegisterSlashCommand("name", handler)` in `OnInitialize`.
+- Unter-Optionen: `options = { { type, key, label, tooltip, ... } }` (Schema siehe Kopf von `Core/Options.lua`: toggle/slider/select/button/header/description, `disabled`, `get`/`set`, `confirm`, `noReset`; jede Option braucht `tooltip`), Default aus `defaults[key]`, Änderung → `module:OnOptionChanged(key, value)`.
+- Slash-Befehle: `ns:RegisterSlashCommand("name", handler, "Help_Key")` in `OnInitialize` (Hilfetext für `/fbr help`, Formen mit „ · “ trennen).
 
 ## 2. LevelUp
 
@@ -265,4 +266,7 @@ Headless-Test ohne Spiel auf der claude-box (`lua5.1`); Details in [tools/sim/RE
 - [x] Erste Funde behoben (2026-12-03): `Core/SelfTest.lua` kompilierte nicht (Kopf von `DescribeBarFill` fehlte → Selbsttest und `/fbr selftest` ingame tot); `local x, y = mapPos and mapPos:GetXY()` in Gather-/Journal-Kartenpins lieferte immer `y = nil` (Vergleichsfehler bei Pins aus anderen Karten); unbenutzte Locals
 - [x] Szenarien für Gather (Fund speichern/zusammenlegen, falsche Casts ignorieren, „nur eigene Berufe“, `/fbr gather [clear]`), Journal (Dungeon-Hinweis, Bosskill, Wipe, unbekannte Instanz → `discovered`, Slash-Befehle), Quests (Fenster, gebündelte Refreshs, Debug) und Talents (alle Slash-Befehle ohne Talentbaum, im Kampf); Mocks für Spielerposition, Kartengröße und Berufe (2026-12-04)
 - [x] `tools/package.sh` (Release-Zip auf Linux) mit Paket-Prüfung: TOC-Dateien vorhanden, Suite-Version, `.pkgmeta` move-folders/ignore; Fund: `.pkgmeta` hätte `TODO-Jason.md` und die Journal-`AGENTS.md` ausgeliefert (2026-12-04). CI-Entwurf in `docs/ci/ci.yml`
+- [x] Szenario Einrichtungs-Assistent (`02_setup.lua`): erster Login ändert nichts vor der Antwort, Schließen/Überspringen/Übernehmen, Komfort-CVars und vorheriges Layout zurück, Layout im Kampf erst danach; nach /reload kein Assistent (2026-12-04)
+- [x] Szenarien `14_reset.lua` (Zurücksetzen) und `15_help.lua` (`/fbr help`, Hilfetext je Modul-Befehl) (2026-12-04)
+- [x] Locale-Prüfung für Linux (`tools/sim/locales.py`, läuft in `lint.sh`): jeder benutzte Key in enUS + deDE, keine doppelten Keys, jede Option mit Hilfetext. Fund: 11 Optionen ohne Hilfetext – ergänzt (2026-12-04)
 
