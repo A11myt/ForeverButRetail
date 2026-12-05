@@ -25,8 +25,8 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 | 11. FlightTimer | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 1 | 2 | 1/4 |
 | 12. Merchant | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 1 | 2 | 1/4 |
 | 13. Reputation | `███████▓▓▓▓▓▓▓░░░░░░` | 1 | 1 | 1/3 |
-| 14. Simulator (Linux) | `████████████████████` | 12 | 0 | 12/12 |
-| **Gesamt** | `█████████▓▓▓▓▓▓▓▓▓░░` | **69** | **72** | **69/154 (45 %)** – mit ungetestetem Code 141/154 (92 %) |
+| 14. Simulator (Linux) | `████████████████████` | 13 | 0 | 13/13 |
+| **Gesamt** | `█████████▓▓▓▓▓▓▓▓▓░░` | **70** | **72** | **70/155 (45 %)** – mit ungetestetem Code 142/155 (92 %) |
 
 Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Export). Bars mit Original-Retail-Grafik ingame bestätigt (Buttons, Mikromenü, XP-Leiste)
 
@@ -269,5 +269,6 @@ Headless-Test ohne Spiel auf der claude-box (`lua5.1`); Details in [tools/sim/RE
 - [x] `tools/package.sh` (Release-Zip auf Linux) mit Paket-Prüfung: TOC-Dateien vorhanden, Suite-Version, `.pkgmeta` move-folders/ignore; Fund: `.pkgmeta` hätte `TODO-Jason.md` und die Journal-`AGENTS.md` ausgeliefert (2026-12-04). CI-Entwurf in `docs/ci/ci.yml`
 - [x] Szenario Einrichtungs-Assistent (`02_setup.lua`): erster Login ändert nichts vor der Antwort, Schließen/Überspringen/Übernehmen, Komfort-CVars und vorheriges Layout zurück, Layout im Kampf erst danach; nach /reload kein Assistent (2026-12-04)
 - [x] Szenarien `14_reset.lua` (Zurücksetzen) und `15_help.lua` (`/fbr help`, Hilfetext je Modul-Befehl) (2026-12-04)
+- [x] Szenario `01b_compat.lua` + zwei Läufe mit leeren Fremd-Addon-Attrappen (`fixtures/compat`: ElvUI; Bartender4 + Bagnon + TipTac): `ns:GetConflict` je Bereich, Chat-Hinweis, Bars/Frames treten zurück, Option aus/an; `02_setup.lua` prüft mit ElvUI, dass der Assistent das Layout nicht anfasst (2026-12-05)
 - [x] Locale-Prüfung für Linux (`tools/sim/locales.py`, läuft in `lint.sh`): jeder benutzte Key in enUS + deDE, keine doppelten Keys, jede Option mit Hilfetext. Fund: 11 Optionen ohne Hilfetext – ergänzt (2026-12-04)
 
