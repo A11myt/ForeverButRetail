@@ -45,6 +45,12 @@ return {
         for _, addon in ipairs(owners) do
             t:Check(t:ChatContains(addon), "kein Hinweis im Chat für " .. addon)
         end
+        -- Add-ons without a conflicting part (dummies Questie, Details, WeakAuras): never named in the notice.
+        for _, addon in ipairs({ "Questie", "Details", "WeakAuras" }) do
+            if t:Loaded(addon) then
+                t:Check(not t:ChatContains(addon), "Kompatibilitätshinweis für " .. addon .. ", das nichts übernimmt")
+            end
+        end
         if #owners == 0 then
             t:Check(not t:ChatContains("ElvUI") and not t:ChatContains("Bartender4"),
                 "Kompatibilitätshinweis ohne Fremd-Addon")

@@ -14,6 +14,7 @@ Ziel: ForeverButRetail öffentlich anbieten (CurseForge/Wago/GitHub). Stand 2026
       teils ungeprüft: kennzeichnen oder je Klasse ausblenden.
 - [ ] **5. Testschuld** – Testsession (`docs/questions.md`), dazu Horde, mehrere Klassen, andere UI-Skalierung, enUS-Client.
 - [~] **6. Verträglichkeit** – bei ElvUI/Bartender/… Leisten- und Einheitenfenster-Styling automatisch zurücknehmen.
+      Questie, Details!, WeakAuras geprüft: kein Konflikt (Simulator-Attrappen, Questie-Tracker weicht aus; 2026-12-06).
 
 ## Verpackung
 
@@ -21,7 +22,7 @@ Ziel: ForeverButRetail öffentlich anbieten (CurseForge/Wago/GitHub). Stand 2026
 - [x] `tools/package.ps1` baut `dist/ForeverButRetail-<Version>.zip`; `.pkgmeta` für CurseForge/Wago (move-folders je Erweiterung).
 - [x] `tools/package.sh` baut dasselbe Zip auf Linux/CI und prüft TOC-Dateien, Suite-Version und `.pkgmeta`
       (2026-12-04: `TODO-Jason.md` und `Extensions/ForeverButRetail_Journal/AGENTS.md` wären über `.pkgmeta` mit ausgeliefert worden – behoben).
-- [ ] CI-Workflow: Entwurf in `docs/ci/ci.yml` (Lint, Simulator, Paket-Prüfung; Release-Entwurf bei Tag `v*`) – aktivieren muss der Maintainer.
+- [ ] CI-Workflow: Entwurf in `docs/ci/ci.yml` (Lint, Simulator, Paket-Prüfung, gitleaks über die Historie; Release-Entwurf bei Tag `v*`) – aktivieren muss der Maintainer.
 
 - [~] **7. Paket** – `.pkgmeta` (Basis + alle Erweiterungen, ohne docs/tools/blizzard-ui), TOC-Felder
       (Author, IconTexture, X-Curse-Project-ID, X-Wago-ID, X-License), Changelog. IconTexture = eigenes Icon

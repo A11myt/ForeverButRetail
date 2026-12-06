@@ -1,0 +1,4 @@
+## Interface: 16001
+## Title: WeakAuras (simulator dummy, never shipped)
+## Version: 0
+# Empty on purpose: takes over nothing we style, so no part may step back (scenario 01b_compat).

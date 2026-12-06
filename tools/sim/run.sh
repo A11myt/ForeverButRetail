@@ -45,6 +45,10 @@ done
 COMPAT=$SIM/fixtures/compat
 sim --label "Mit ElvUI (Attrappe)" --extra $COMPAT/ElvUI
 sim --label "Mit Bartender4 + Bagnon + TipTac (Attrappen)" --extra $COMPAT/Bartender4 --extra $COMPAT/Bagnon --extra $COMPAT/TipTac
+# Popular add-ons that take over nothing we style (no part steps back); the Questie dummy also has its
+# tracker frame, which TrackerAvoid must move clear of the right bars (scenario 01c_tracker).
+sim --label "Mit Questie + Details! + WeakAuras (Attrappen)" --extra $COMPAT/Questie --extra $COMPAT/Details \
+    --extra $COMPAT/WeakAuras
 
 # Self-test of the simulator: the broken fixture add-on must produce each of these reports.
 OUT="$(lua5.1 $SIM/sim.lua --extra $SIM/fixtures/ForeverButRetail_SimBroken --label "Selbsttest (absichtlich fehlerhaft)" 2>&1)"
