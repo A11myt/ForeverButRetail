@@ -64,7 +64,7 @@ comfyUi/            # Basis, wird als AddOns\ForeverButRetail ausgeliefert (tool
 ├── Data/            # Basis-Daten (RetailAtlas.lua, generiert aus dem Retail-Client)
 ├── Locales/         # deDE, enUS
 ├── Media/           # Eigene Texturen/Fonts (nur freie Lizenzen), Buttons/ aus tools/make-textures.ps1, Icon.tga (Addon-Icon) aus tools/make-brand.sh
-├── docs/            # brand/ (Logo, Banner als SVG+PNG), screenshots/ (Platzhalter), site/ (Landingpage-Entwurf, Vorschau tools/site-preview.sh), marketing/ (Entwürfe), progress.md (Checkliste), questions.md (offene Fragen/Tests), release.md (Weg zur öffentlichen Version), api-check.md, glossary.md (Begriffe deDE/enUS)
+├── docs/            # brand/ (Logo, Banner, Social-Card als SVG+PNG aus tools/make-brand.sh; story.html = 1080×1920-Vorlage für tools/make-story.sh), screenshots/ (Platzhalter), site/ (Landingpage-Entwurf, Vorschau tools/site-preview.sh; index.html + .nojekyll für GitHub Pages), marketing/ (Entwürfe), progress.md (Checkliste), questions.md (offene Fragen/Tests), release.md (Weg zur öffentlichen Version), api-check.md, glossary.md (Begriffe deDE/enUS)
 ├── tools/           # deploy, package (Release-Zip; package.sh für Linux/CI), lint, read-selftest, screenshot, Generatoren; Config.ps1 + local.config (WoW-Pfad, nicht im Repo) – nicht ausgeliefert
 │   └── sim/         # Headless-WoW-Simulator für Linux (lua5.1): run.sh, lint.sh, Szenarien, generierte API-Daten (README.md)
 ├── README.md, CHANGELOG.md, LICENSE (MIT), .pkgmeta (CurseForge/Wago)

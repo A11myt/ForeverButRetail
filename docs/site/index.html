@@ -5,9 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ForeverButRetail – Retail comfort for WoW Forever</title>
 <meta name="description" content="Free, open-source UI suite for World of Warcraft: Forever – Retail-style bars and frames, an Adventure Guide for every dungeon, talent paths, trainer tips and more.">
+<!-- Social cards need absolute URLs. They assume GitHub Pages from main:/docs (not active yet, see TODO-Jason.md). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ForeverButRetail">
+<meta property="og:url" content="https://a11myt.github.io/ForeverButRetail/site/">
 <meta property="og:title" content="ForeverButRetail – Retail comfort for WoW Forever">
 <meta property="og:description" content="Retail look and Retail comfort for WoW Forever. Modular, open source, beta.">
-<meta property="og:image" content="../brand/banner.png">
+<meta property="og:image" content="https://a11myt.github.io/ForeverButRetail/brand/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ForeverButRetail logo – Retail comfort and look for WoW Forever">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ForeverButRetail – Retail comfort for WoW Forever">
+<meta name="twitter:description" content="Retail look and Retail comfort for WoW Forever. Modular, open source, beta.">
+<meta name="twitter:image" content="https://a11myt.github.io/ForeverButRetail/brand/social-card.png">
+<meta name="theme-color" content="#0a1626">
+<link rel="canonical" href="https://a11myt.github.io/ForeverButRetail/site/">
 <link rel="icon" href="../brand/logo.png">
 <!-- DRAFT – not published. Publishing (GitHub Pages) is the maintainer's decision, see TODO-Jason.md. -->
 <style>
@@ -76,7 +89,8 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--m
             <span class="badge">English · Deutsch</span>
         </div>
         <div class="cta">
-            <a class="btn primary" href="#install">Install</a>
+            <a class="btn primary" href="https://github.com/A11myt/ForeverButRetail/releases/latest">Download latest release</a>
+            <a class="btn ghost" href="#install">How to install</a>
             <a class="btn ghost" href="https://github.com/A11myt/ForeverButRetail">Source on GitHub</a>
         </div>
     </div>
@@ -143,6 +157,21 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--m
     </div>
 </section>
 
+<section id="feedback">
+    <div class="wrap two">
+        <div>
+            <h2>Found a bug?</h2>
+            <p>Open an <a href="https://github.com/A11myt/ForeverButRetail/issues">issue on GitHub</a> with the error text
+                from BugSack and what you were doing. Wrong dungeon or trainer data? Corrections are just as welcome.</p>
+        </div>
+        <div>
+            <h2>Stay updated</h2>
+            <p>WowUp updates the add-on for you. What changed in each version:
+                <a href="https://github.com/A11myt/ForeverButRetail/blob/main/CHANGELOG.md">changelog</a>.</p>
+        </div>
+    </div>
+</section>
+
 <section id="faq">
     <div class="wrap">
         <h2>FAQ</h2>
@@ -164,8 +193,10 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--m
     <div class="wrap">
         Unofficial fan project, not affiliated with or endorsed by Blizzard Entertainment.
         World of Warcraft is a trademark of Blizzard Entertainment. Blizzard art is only referenced by its in-game path and never shipped.<br>
-        Code: MIT · Own logo, banner and textures: CC0 ·
-        <a href="https://github.com/A11myt/ForeverButRetail">GitHub</a>
+        Code: MIT · Own logo, banner and textures: CC0 · No cookies, no tracking ·
+        <a href="https://github.com/A11myt/ForeverButRetail">GitHub</a> ·
+        <a href="https://github.com/A11myt/ForeverButRetail/releases">Releases</a> ·
+        <a href="https://github.com/A11myt/ForeverButRetail/issues">Issues</a>
     </div>
 </footer>
 

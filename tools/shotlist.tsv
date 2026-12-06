@@ -1,0 +1,12 @@
+# Shotlist for docs/screenshots (file, motif, setup in game). Read by tools/shot-session.ps1 and tools/shots-check.sh.
+# Details and crops: docs/marketing/media-kit.md section 1. Columns are separated by a TAB.
+01-bars.png	Action bars before/after	City, daylight. Two shots: first with /fbr disable bars (save as 01-bars-before), then /fbr enable bars.
+02-journal-grid.png	Journal grid with the new Forever dungeons	/fbr journal, tab Dungeons, scroll so Hall of Thanes and co. are visible.
+03-journal-boss.png	Boss page with loot and tips	In the journal open a known boss with model and loot (e.g. Deadmines).
+04-talents.png	Talent window with path overlay	Paladin/Mage/Warlock, press N, pick a path, a few points spent.
+05-trainer.png	Trainer with buy/optional/skip	Talk to the class trainer, list with several ratings.
+06-worldmap.png	World map with gathering spots and dungeon entrances	Zone with saved spots and a dungeon entrance (e.g. Westfall), map open.
+07-levelup.png	Level-up window	/fbr levelup (preview) or a real level-up.
+08-setup.png	Setup wizard	/fbr setup
+09-options.png	Settings page with module switches	Esc - Options - AddOns - ForeverButRetail
+10-tooltip.png	Class-coloured tooltip	Mouse over another player (hide the name!) or an own item.

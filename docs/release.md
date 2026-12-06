@@ -39,6 +39,41 @@ Ziel: ForeverButRetail öffentlich anbieten (CurseForge/Wago/GitHub). Stand 2026
       `/fbr reset`, 2026-12-04, ingame ungetestet); Profile/Import-Export offen (nur nach OK, siehe ROADMAP).
 - [ ] **12.** Weitere Sprachen (Fallback Englisch).
 
+## Release-Checkliste je Version (CurseForge / Wago / GitHub)
+
+Entwurf 2026-12-06. Alles mit 🔒 macht nur der Maintainer (Accounts, Veröffentlichung, Recht – `TODO-Jason.md`).
+
+**Vorbereiten (Agent oder Maintainer)**
+- [ ] `CHANGELOG.md`: Abschnitt „Unreleased“ in `## <Version> (beta)` umbenennen, neuen leeren „Unreleased“ darüber.
+      Format: eine Zeile je Änderung aus Spielersicht (Englisch), neue Erweiterungen/Funktionen **fett**, Fixes mit
+      „– fixed“ am Ende, keine Interna (Simulator, Doku, Tools). Der Store zeigt den ganzen Abschnitt (`.pkgmeta`
+      `manual-changelog`), das GitHub-Release ihn als Notizen.
+- [ ] `## Version` in **allen** TOCs gleich hochzählen (Suite-Version); `tools/package.sh --check` prüft das.
+- [ ] Verify grün: `tools/sim/lint.sh`, `tools/sim/run.sh`, `tools/package.sh --check` (Linux) bzw. `tools\lint.ps1` (Windows).
+- [ ] Erweiterungen ohne Ingame-Test kennzeichnen (Vorschlag „(experimental)“ in `## Notes`, siehe TODO-Jason.md –
+      erst nach Freigabe).
+- [ ] Store-Texte (`docs/marketing/store-texts.md`) mit dem Changelog abgleichen: neue Funktionen in Lang-/Kurzbeschreibung,
+      Liste „Beta – known limitations“ im README aktuell.
+- [ ] Screenshots: neue/geänderte Fenster nach `docs/screenshots/README.md` neu aufnehmen.
+
+**Bauen und prüfen**
+- [ ] Zip bauen: `tools/package.sh` (Linux) oder `pwsh -File tools\package.ps1` → `dist/ForeverButRetail-<Version>.zip`.
+- [ ] Zip in eine leere Forever-Installation entpacken (Ordner `ForeverButRetail` + je Erweiterung einer, keine
+      `docs/`, `tools/`, `*.md` außer README/CHANGELOG/LICENSE), Spiel starten: keine BugSack-Meldung, Einrichtungs-Assistent kommt.
+- [ ] `gitleaks detect` über den zu veröffentlichenden Stand; keine Charakternamen, Pfade, Account-Daten in Dateien und Screenshots.
+
+**Veröffentlichen 🔒**
+- [ ] GitHub: Commit auf `public`, Tag `v<Version>` (Ablauf unten); mit aktivem CI baut der Tag das Zip als Entwurfs-Release
+      (`docs/ci/ci.yml`), sonst Zip von Hand anhängen. Entwurf prüfen, dann veröffentlichen.
+- [ ] CurseForge: erst nach Projekt-Anlage und `X-Curse-Project-ID` in den TOCs. Release-Typ **Beta** bis 1.0,
+      Spielversion Forever (Interface 16001), Changelog-Abschnitt einfügen.
+- [ ] Wago: wie CurseForge mit `X-Wago-ID`; Kanal **Beta**.
+- [ ] Rechtstext/Disclaimer auf allen Seiten gleich (Entwurf in TODO-Jason.md, „Recht“).
+
+**Danach**
+- [ ] WowUp „Install from URL“ einmal mit der Repo-Adresse testen (findet die neue Version?).
+- [ ] Ankündigung nur nach `docs/marketing/` und Kanal-Regeln; Rückmeldungen als Issues sammeln.
+
 ## Veröffentlichen (seit 2026-11-10: github.com/A11myt/ForeverButRetail, öffentlich)
 
 - Öffentlich ist nur der Zweig `public` (ohne die alte Historie, Autor = GitHub-noreply). Neue Version:

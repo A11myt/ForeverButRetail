@@ -15,6 +15,8 @@ Grundregeln für alle Bilder und Clips:
 
 ## 1. Shotlist (Screenshots)
 
+Geführte Aufnahme aller Motive: `pwsh -File tools\shot-session.ps1`, Prüfung: `tools/shots-check.sh` (siehe `docs/screenshots/README.md`).
+
 Dateinamen wie in [`docs/screenshots/README.md`](../screenshots/README.md); README, Store und Landingpage nutzen dieselben.
 
 | # | Datei | Motiv | So einrichten | Ausschnitt |
@@ -61,6 +63,17 @@ Musik: nur lizenzfrei (keine Blizzard-Musik) – Auswahl Maintainer.
 
 9:16-Fassung: dieselben Szenen, Ausschnitt auf das jeweilige Fenster zentriert, Einblendung oben.
 
+**Story-/Reel-Standbilder (1080×1920):** Vorlage [`docs/brand/story.html`](../brand/story.html), Muster
+`docs/brand/story-template.png`. Aus einem Screenshot der Shotlist ein fertiges Hochformat-Bild bauen:
+
+```bash
+tools/make-story.sh docs/screenshots/02-journal-grid.png "An Adventure Guide for every dungeon" \
+    "Including the 9 new Forever dungeons" /tmp/story-journal.png "Journal"
+```
+
+Der Screenshot wird mittig auf 960×760 zugeschnitten (`object-fit: cover`) – Motiv vorher grob auf ~5:4 croppen.
+Unten liegt bei Instagram die Antwortleiste über dem Bild; wichtige Inhalte stehen deshalb oberhalb der Unterzeile.
+
 ## 3. Social-Kalender (4 Wochen, Entwurf)
 
 Start erst **nach Phase 0** aus [plan.md](plan.md) (Testsession 1, Screenshots, Release-Zip). „Woche 1“ = Woche des ersten
@@ -94,3 +107,8 @@ Screenshot-Plätze (füllen sich automatisch, sobald die PNGs in `docs/screensho
 - Vorschau-Screenshots (Desktop + Handy): `tools/site-preview.sh <ausgabeordner>` (Playwright-Chromium, lokaler Server).
 - Veröffentlichen über GitHub Pages ist eine Entscheidung des Maintainers (TODO-Jason.md); `docs/` wird nicht ins
   Addon-Paket übernommen (`.pkgmeta` ignore).
+- Für Pages vorbereitet: `docs/index.html` leitet auf `site/` weiter, `docs/.nojekyll` schaltet Jekyll ab. Open-Graph-/
+  Twitter-Karten zeigen `docs/brand/social-card.png` (1200×630, aus `social-card.svg` per `tools/make-brand.sh`) und
+  setzen die Adresse `https://a11myt.github.io/ForeverButRetail/` voraus – bei anderer Adresse die `og:`/`twitter:`-Zeilen
+  in `docs/site/index.html` anpassen. Vorschau testen: Discord-Nachricht mit dem Link an sich selbst.
+- Der Knopf „Download latest release“ zeigt auf `releases/latest` – funktioniert erst, wenn es ein Release gibt.

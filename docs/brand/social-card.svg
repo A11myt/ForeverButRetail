@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- ForeverButRetail social card (Open Graph / Twitter / Discord preview, 1200x630). Own work, CC0. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1626"/>
+      <stop offset="1" stop-color="#14324d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7dd8a"/>
+      <stop offset="1" stop-color="#c38f22"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c99a2e"/>
+      <stop offset="1" stop-color="#66ccff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="12" y="12" width="1176" height="606" rx="18" fill="none" stroke="url(#line)" stroke-width="4" opacity="0.8"/>
+  <image href="logo.svg" x="460" y="48" width="280" height="280"/>
+  <text x="600" y="404" text-anchor="middle" font-family="DejaVu Serif, Georgia, serif" font-size="88" font-weight="bold">
+    <tspan fill="url(#gold)">Forever</tspan><tspan fill="#e8e2c8" font-size="58" dx="6">But</tspan><tspan fill="#66ccff" dx="6">Retail</tspan>
+  </text>
+  <rect x="200" y="432" width="800" height="3" fill="url(#line)"/>
+  <text x="600" y="488" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="32" fill="#cfd8e3">
+    Retail comfort and look for WoW Forever
+  </text>
+  <text x="600" y="536" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="24" fill="#a9b6c4">
+    Free · open source · modular · beta
+  </text>
+  <text x="600" y="590" text-anchor="middle" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" font-size="18" fill="#7f93a8">
+    Unofficial fan add-on · not affiliated with Blizzard Entertainment
+  </text>
+</svg>
