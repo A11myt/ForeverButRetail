@@ -6,7 +6,8 @@ local addonName, ns = ...
 
 local L = ns.L
 
--- part = add-ons (folder names) that take it over.
+-- part = add-ons (folder names) that take it over. Checked and deliberately not listed (2026-12-06):
+-- Details!, WeakAuras (replace nothing we style), Questie (only its tracker, moved by Setup/TrackerAvoid.lua).
 local CONFLICTS = {
     actionBars = { "ElvUI", "Bartender4", "Dominos", "Masque" },
     hud = { "ElvUI", "Bartender4", "Dominos" },

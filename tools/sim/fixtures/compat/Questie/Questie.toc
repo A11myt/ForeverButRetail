@@ -1,0 +1,6 @@
+## Interface: 16001
+## Title: Questie (simulator dummy, never shipped)
+## Version: 0
+# Only the quest tracker frame that Modules/Setup/TrackerAvoid.lua hooks (scenario 01c_tracker).
+
+Tracker.lua
