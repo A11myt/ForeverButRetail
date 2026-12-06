@@ -273,6 +273,10 @@ class Collector:
         if not header_ok(lines):
             self.addons[name] = {"wrong": True}  # LoadAddOn -> WRONG_GAME_TYPE
             return
+        # Login/character screen only (AllowLoad: Glue): never loaded in the game. Its stubs would
+        # otherwise replace real templates, e.g. the empty ActionButtonTemplate in Blizzard_GlueStubs.
+        if any(re.match(r"^##\s*AllowLoad\s*:\s*glue\b", line, re.I) for line in lines):
+            return
         lod = any(re.match(r"^##\s*LoadOnDemand\s*:\s*1", line) for line in lines)
         self.addons[name] = {"lod": lod}
         for line in lines:

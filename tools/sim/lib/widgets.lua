@@ -857,6 +857,16 @@ return function(Sim)
         end
     end
 
+    -- Blizzard's Lua does not run, but a few OnLoad scripts only wire up keys our add-ons read.
+    -- Emulated here, by mixin name (source in the comment).
+    local BLIZZARD_ONLOAD = {
+        -- Blizzard_ActionBar/Shared/ActionButton.lua: hotkey/count live in an overlay frame since 11.x.
+        ActionButtonTextOverlayContainerMixin = function(frame, parent)
+            rawset(parent, "HotKey", rawget(frame, "HotKey"))
+            rawset(parent, "Count", rawget(frame, "Count"))
+        end,
+    }
+
     function Sim:ApplyDefinition(obj, def, blizzard)
         for _, inherited in ipairs(def.inh or {}) do
             local parentDef = fx.templates[inherited]
@@ -961,6 +971,11 @@ return function(Sim)
             local list = rawget(parent, def.pa) or {}
             rawset(parent, def.pa, list)
             list[#list + 1] = child
+        end
+        for _, mixin in ipairs(def.mx or {}) do
+            if BLIZZARD_ONLOAD[mixin] then
+                BLIZZARD_ONLOAD[mixin](child, parent)
+            end
         end
         return child
     end
