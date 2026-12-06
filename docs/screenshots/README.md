@@ -19,5 +19,11 @@ im Bild (UI-Namen ausblenden oder einen Test-Charakter nutzen).
 | `09-options.png` | Einstellungsseite mit Modul-Schaltern |
 | `10-tooltip.png` | Tooltip in Klassenfarbe (Spielername unkenntlich) |
 
+**In einer Sitzung aufnehmen (Windows):** `pwsh -File tools\shot-session.ps1` geht die Shotlist (`tools/shotlist.tsv`)
+der Reihe nach durch: zeigt, wie die Szene herzustellen ist, wartet auf Enter, zählt 5 s herunter (zurück ins Spiel
+wechseln) und speichert den WoW-Monitor unter dem richtigen Namen hier. Nur einzelne Motive: `-Only 02,04`.
+Danach zuschneiden und prüfen: `tools/shots-check.sh` (fehlende Dateien, kein PNG, breiter als 1600 px);
+`tools/shots-check.sh --stories <ordner>` baut zusätzlich je Motiv ein 1080×1920-Story-Bild (`tools/make-story.sh`).
+
 Logo und Banner liegen in `docs/brand/` (Quelle SVG, PNG erzeugt mit `tools/make-brand.sh`).
 Ablauf je Motiv, GIFs und Video: `docs/marketing/media-kit.md`. Die Landingpage `docs/site/` zeigt die Bilder automatisch, sobald sie hier liegen.

@@ -15,6 +15,8 @@ Grundregeln für alle Bilder und Clips:
 
 ## 1. Shotlist (Screenshots)
 
+Geführte Aufnahme aller Motive: `pwsh -File tools\shot-session.ps1`, Prüfung: `tools/shots-check.sh` (siehe `docs/screenshots/README.md`).
+
 Dateinamen wie in [`docs/screenshots/README.md`](../screenshots/README.md); README, Store und Landingpage nutzen dieselben.
 
 | # | Datei | Motiv | So einrichten | Ausschnitt |
