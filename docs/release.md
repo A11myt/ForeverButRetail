@@ -74,6 +74,21 @@ Entwurf 2026-12-06. Alles mit 🔒 macht nur der Maintainer (Accounts, Veröffen
 - [ ] WowUp „Install from URL“ einmal mit der Repo-Adresse testen (findet die neue Version?).
 - [ ] Ankündigung nur nach `docs/marketing/` und Kanal-Regeln; Rückmeldungen als Issues sammeln.
 
+## Store-IDs und Release-Job (Platzhalter)
+
+- **TOC-Felder** (in der Basis-TOC und in jeder Erweiterungs-TOC dieselben Werte, direkt unter `## X-License`):
+  ```
+  ## X-Curse-Project-ID: <Zahl von CurseForge, Projektseite → „About Project“>
+  ## X-Wago-ID: <Kennung von Wago, Projekt-Einstellungen>
+  ```
+  Erst eintragen, wenn die Projekte angelegt sind (🔒 Maintainer, `TODO-Jason.md`). Leere Platzhalter nicht committen –
+  WowUp/der Packager werten die Felder aus. `tools/package.sh --check` prüft nur, dass alle TOCs dieselbe Version haben.
+- **Release-Job** (`docs/ci/ci.yml`, Job `release`): ein Tag `v<Version>` baut nach Lint/Simulator/gitleaks das Zip mit
+  `tools/package.sh`, prüft, dass Tag und `## Version` übereinstimmen, und legt ein **Entwurfs**-Release auf GitHub an
+  (Notizen = `CHANGELOG.md`). Veröffentlicht wird nichts automatisch.
+- **Uploads zu CurseForge/Wago** macht der Job bewusst nicht. Später möglich mit dem BigWigs-Packager und den
+  Repository-Secrets `CF_API_KEY`/`WAGO_API_TOKEN` (🔒 Maintainer: Tokens anlegen; erst nach Testsession 1).
+
 ## Veröffentlichen (seit 2026-11-10: github.com/A11myt/ForeverButRetail, öffentlich)
 
 - Öffentlich ist nur der Zweig `public` (ohne die alte Historie, Autor = GitHub-noreply). Neue Version:
