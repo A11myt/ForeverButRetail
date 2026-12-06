@@ -25,8 +25,8 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 | 11. FlightTimer | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 1 | 2 | 1/4 |
 | 12. Merchant | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 1 | 2 | 1/4 |
 | 13. Reputation | `███████▓▓▓▓▓▓▓░░░░░░` | 1 | 1 | 1/3 |
-| 14. Simulator (Linux) | `████████████████████` | 15 | 0 | 15/15 |
-| **Gesamt** | `█████████▓▓▓▓▓▓▓▓▓░░` | **72** | **72** | **72/157 (46 %)** – mit ungetestetem Code 144/157 (92 %) |
+| 14. Simulator (Linux) | `████████████████████` | 16 | 0 | 16/16 |
+| **Gesamt** | `█████████▓▓▓▓▓▓▓▓▓░░` | **73** | **72** | **73/158 (46 %)** – mit ungetestetem Code 145/158 (92 %) |
 
 Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Export). Bars mit Original-Retail-Grafik ingame bestätigt (Buttons, Mikromenü, XP-Leiste)
 
@@ -272,5 +272,6 @@ Headless-Test ohne Spiel auf der claude-box (`lua5.1`); Details in [tools/sim/RE
 - [x] Szenario `01b_compat.lua` + zwei Läufe mit leeren Fremd-Addon-Attrappen (`fixtures/compat`: ElvUI; Bartender4 + Bagnon + TipTac): `ns:GetConflict` je Bereich, Chat-Hinweis, Bars/Frames treten zurück, Option aus/an; `02_setup.lua` prüft mit ElvUI, dass der Assistent das Layout nicht anfasst (2026-12-05)
 - [x] Weitere Fremd-Addons geprüft (2026-12-06): Questie, Details!, WeakAuras übernehmen keinen gestylten Bereich → kein Eintrag in `Core/Compat.lua`; dritter Attrappen-Lauf prüft, dass nichts zurücktritt. Questie-Attrappe erzeugt `Questie_BaseFrame`, Szenario `01c_tracker.lua` prüft `TrackerAvoid` (Ausweichen, eigener Anker bleibt, nie beim Ziehen, Option aus/an, Leiste aus/an)
 - [x] Talentbaum-Mock (`C_Traits`/`C_ClassTalents` in `lib/mocks.lua`, Spielzustand `world.talentTree`) und Szenario `13_talents.lua` mit Beispielbaum aus den eigenen Pfaden je Klasse: Baum lesen, Dump, jeder Pfad-Schritt im Baum auffindbar, „Nach Pfad verteilen“ kauft genau die nächsten Punkte (nicht im Kampf, nicht bei gesperrtem Bearbeiten, nicht ohne freie Punkte), Erinnerung nach Level-Up, Spezialisierung nach verteilten Punkten, Planer mit Reihen-Sperre und Voraussetzung; Gegenprobe mit absichtlich falscher Pfad-Logik schlägt an (2026-12-06)
+- [x] Szenario `16_bars_frames.lua` (2026-12-06): Retail-Grafik auf `ActionButton1` (Retail-Datei-ID statt Forever-Atlas), Blizzards `SetAtlas`/`UpdateButtonArt` stellt zurück, Rückfall „textured“/„square“ und ohne Atlas-Daten, Bars aus → Forever-Grafik und Schrift zurück, Einschalten im Kampf erst danach, Aus/An ohne doppelte Hooks; Frames: PlayerFrame-Retail-Grafik, Gruppe aus ohne Wirkung auf Bars, Lebensleisten-Füllung samt Hook. Gegenprobe (Hook-Sperren entfernt) schlägt an. **Fund im Simulator:** `ActionButtonTemplate` kam aus `Blizzard_GlueStubs` (leere Attrappe des Login-Bildschirms) – Aktionsknöpfe hatten kein `icon`, das Bars-Styling lief im Simulator nie; Generator überspringt jetzt `AllowLoad: Glue`, `HotKey`/`Count` aus Blizzards OnLoad werden nachgebildet
 - [x] Locale-Prüfung für Linux (`tools/sim/locales.py`, läuft in `lint.sh`): jeder benutzte Key in enUS + deDE, keine doppelten Keys, jede Option mit Hilfetext. Fund: 11 Optionen ohne Hilfetext – ergänzt (2026-12-04)
 

@@ -76,6 +76,9 @@ Blizzard-Funktion aufrufen), `t:Calls(name)` / `t:CallArgs(name)` (Protokoll ges
 
 - Kein Rendering, kein Layout: `GetCenter` & Co. liefern Platzhalterwerte. Aussehen bleibt Ingame-Test.
 - Blizzards Lua-Code läuft nicht; Mixin-Methoden sind leere Stubs, nur die gemockten APIs haben Verhalten.
+  Ausnahme: einzelne OnLoad-Skripte, die nur Schlüssel verdrahten, sind in `lib/widgets.lua` (`BLIZZARD_ONLOAD`)
+  nachgebildet (z. B. `HotKey`/`Count` der Aktionsknöpfe). Addons nur für den Login-Bildschirm (`AllowLoad: Glue`)
+  werden nicht gelesen – ihre Attrappen-Vorlagen überschrieben sonst die echten.
   Wo Blizzard-Code Frames erst zur Laufzeit erzeugt (z. B. XP-Leisten), fehlen sie im Simulator.
 - Der Talentbaum im Szenario `13_talents` ist ein Beispielbaum aus den eigenen Pfaden (`Data/<Klasse>.lua`), nicht der
   echte Forever-Baum: geprüft wird die Logik (Verteilen, Planen, Dump), nicht ob die Spell-IDs ingame stimmen.
