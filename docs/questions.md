@@ -9,6 +9,9 @@ Reihenfolge so gewählt, dass möglichst viel auf einem Weg geprüft wird. Nach 
 schreiben – Selbsttest, Dumps und Screenshot lese ich dann selbst (`tools/read-selftest.ps1`, `tools/screenshot.ps1`).
 Fehler zeigt BugSack; einfach „Fehler in Block X“ sagen, den Text lese ich aus der Datei.
 
+**Am schnellsten:** [testsession-checkliste.md](testsession-checkliste.md) – alles unten als eine Ja/Nein-Liste
+(Basis + je ein Punkt pro Erweiterung, ≈ 20 min).
+
 ### Kurzfassung – 15 Punkte, ≈ 30 min (zuerst die Basis)
 
 Wenn die Zeit knapp ist: nur diese Liste. Sie deckt die Basis-Module (Setup, Bars, Frames, Core) ab, die jeder Nutzer

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- README: new table "Works with other UI add-ons" – which parts step back for ElvUI, Bartender, Bagnon, TipTac & co.
 - Flight timer: the flight time now also shows in the tooltip of Retail's flight map (not only the classic one).
 - Item level: the average in the character frame kept its old value after switching the extension off and on – fixed.
 - Own add-on icon in the add-on list (gold-to-blue infinity loop) and a project banner in the README.

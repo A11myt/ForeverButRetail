@@ -78,6 +78,25 @@ local function FirstLogin(t, Setup)
     t:Check(t.world.cvars.autoLootDefault == "1", "Komfort-CVars nach dem Kampf nicht nachgeholt")
 end
 
+-- ElvUI & co. own the layout (Core/Compat.lua): layout box disabled and unchecked, "apply" never touches
+-- C_EditMode, the comfort CVars still work.
+local function FirstLoginWithLayoutOwner(t, Setup, owner)
+    local wizard = Setup.wizard
+    if not t:Check(wizard and wizard:IsShown(), "Assistent beim ersten Login nicht gezeigt") then
+        return
+    end
+    t:Check(not wizard.layout:GetChecked(), "Layout-Haken vorausgewählt, obwohl " .. owner .. " das Layout stellt")
+    t:Check(not wizard.layout:IsEnabled(), "Layout-Haken anklickbar, obwohl " .. owner .. " das Layout stellt")
+    wizard.cvars:SetChecked(true)
+    wizard.applyButton:Click()
+    t:Advance(1)
+    t:Check(Setup.db.setupDone, "Übernehmen speichert die Entscheidung nicht")
+    t:Check(t:Calls("C_EditMode.SaveLayouts") == 0, "Layout geändert, obwohl " .. owner .. " das Layout stellt")
+    t:Check(t.world.cvars.autoLootDefault == "1", "Komfort-CVars nicht gesetzt (Layout-Konflikt)")
+    Setup:ApplyRetailLayout(true)
+    t:Check(t:Calls("C_EditMode.SaveLayouts") == 0, "ApplyRetailLayout(force) übergeht den Layout-Konflikt")
+end
+
 return {
     name = "setup",
     run = function(t)
@@ -93,7 +112,12 @@ return {
             t:Check(Setup.db.cvarVersion ~= nil or not Setup.db.comfortCVars, "Komfort-CVars-Stand nach /reload verloren")
             return
         end
-        FirstLogin(t, Setup)
+        local layoutOwner = t.ns:GetConflict("layout")
+        if layoutOwner then
+            FirstLoginWithLayoutOwner(t, Setup, layoutOwner)
+        else
+            FirstLogin(t, Setup)
+        end
         t:Check(not Setup.wizard:IsShown(), "Assistent bleibt nach Übernehmen offen")
     end,
 }
