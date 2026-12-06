@@ -643,6 +643,143 @@ return function(Sim)
         world.watchedFaction = factionID
     end
 
+    -- Talents (C_Traits / C_ClassTalents) -----------------------------------------------------------------
+    -- world.talentTree = nil: client without talent tree (every call returns nil). Scenarios set
+    -- { configID, treeID, unspent, canEdit, groups = { { groupID, displayName, orderIndex } },
+    --   nodes = { [nodeID] = { spellID, groupID, posX, posY, maxRanks, edges = { { targetNode, type } } } },
+    --   ranks = { [nodeID] = ranksPurchased } }.
+    -- PurchaseRank stages a point like the client: needs a free point, a free rank and met prerequisites.
+    world.talentTree = nil
+    local C_Traits, C_ClassTalents = env.C_Traits, env.C_ClassTalents
+    local function Tree(configID)
+        local tree = world.talentTree
+        if tree and (configID == nil or configID == tree.configID) then
+            return tree
+        end
+    end
+    local function NodeRank(tree, nodeID) return tree.ranks[nodeID] or 0 end
+    local function ParentsMet(tree, nodeID)
+        local required = G.Enum.TraitEdgeType.RequiredForAvailability
+        for parentID, parent in pairs(tree.nodes) do
+            for _, edge in ipairs(parent.edges or {}) do
+                if edge.targetNode == nodeID and edge.type == required
+                    and NodeRank(tree, parentID) < parent.maxRanks then
+                    return false
+                end
+            end
+        end
+        return true
+    end
+    local function CanPurchase(tree, nodeID)
+        local node = tree.nodes[nodeID]
+        return node ~= nil and tree.unspent > 0 and NodeRank(tree, nodeID) < node.maxRanks
+            and ParentsMet(tree, nodeID)
+    end
+    function C_ClassTalents.GetActiveConfigID() local tree = Tree() return tree and tree.configID end
+    function C_ClassTalents.CanEditTalents()
+        local tree = Tree()
+        if tree and tree.canEdit ~= false then
+            return true, ""
+        end
+        return false, "Sim: cannot edit"
+    end
+    function C_ClassTalents.GetHasStarterBuild() return false end
+    function C_Traits.GetConfigInfo(configID)
+        local tree = Tree(configID)
+        return tree and { ID = tree.configID, type = 1, name = "Sim", treeIDs = { tree.treeID },
+            usesSharedActionBars = true }
+    end
+    function C_Traits.GetTreeNodes(treeID)
+        local tree = Tree()
+        if not (tree and tree.treeID == treeID) then
+            return {}
+        end
+        local ids = {}
+        for nodeID in pairs(tree.nodes) do
+            ids[#ids + 1] = nodeID
+        end
+        table.sort(ids)
+        return ids
+    end
+    function C_Traits.GetNodeInfo(configID, nodeID)
+        local tree = Tree(configID)
+        local node = tree and tree.nodes[nodeID]
+        if not node then
+            -- The client returns an empty node (ID 0) for unknown IDs.
+            return { ID = 0, entryIDs = {}, isVisible = false, ranksPurchased = 0, maxRanks = 0, groupIDs = {},
+                visibleEdges = {} }
+        end
+        local edges = {}
+        for _, edge in ipairs(node.edges or {}) do
+            edges[#edges + 1] = { targetNode = edge.targetNode, type = edge.type, visualStyle = 1, isActive = true }
+        end
+        return { ID = nodeID, posX = node.posX or 0, posY = node.posY or 0, flags = 0, entryIDs = { nodeID },
+            canPurchaseRank = CanPurchase(tree, nodeID), canRefundRank = NodeRank(tree, nodeID) > 0,
+            isAvailable = ParentsMet(tree, nodeID), isVisible = true, ranksPurchased = NodeRank(tree, nodeID),
+            activeRank = NodeRank(tree, nodeID), currentRank = NodeRank(tree, nodeID), maxRanks = node.maxRanks,
+            totalMaxRanks = node.maxRanks, type = 0, visibleEdges = edges, meetsEdgeRequirements = true,
+            groupIDs = { node.groupID }, conditionIDs = {} }
+    end
+    -- One entry per node: entryID = nodeID, definitionID = nodeID.
+    function C_Traits.GetEntryInfo(configID, entryID)
+        local tree = Tree(configID)
+        local node = tree and tree.nodes[entryID]
+        return node and { definitionID = entryID, type = 1, maxRanks = node.maxRanks, isAvailable = true,
+            isDisplayError = false, conditionIDs = {} }
+    end
+    function C_Traits.GetDefinitionInfo(definitionID)
+        local tree = Tree()
+        local node = tree and tree.nodes[definitionID]
+        return node and { spellID = node.spellID }
+    end
+    function C_Traits.GetGroupDisplayInfoByTreeID(treeID)
+        local tree = Tree()
+        local groups = {}
+        for i, group in ipairs(tree and tree.treeID == treeID and tree.groups or {}) do
+            groups[i] = { groupID = group.groupID, treeID = treeID, skillLineID = 0,
+                orderIndex = group.orderIndex or i, displayName = group.displayName, icon = 134400 }
+        end
+        return groups
+    end
+    local function SpentInGroup(tree, groupID)
+        local spent = 0
+        for nodeID, node in pairs(tree.nodes) do
+            if groupID == nil or node.groupID == groupID then
+                spent = spent + NodeRank(tree, nodeID)
+            end
+        end
+        return spent
+    end
+    function C_Traits.GetTreeCurrencyInfo(configID, treeID)
+        local tree = Tree(configID)
+        if not (tree and tree.treeID == treeID) then
+            return {}
+        end
+        return { { traitCurrencyID = 1, quantity = tree.unspent, spent = SpentInGroup(tree) } }
+    end
+    function C_Traits.GetGroupCurrencyInfo(configID, groupIDs)
+        local tree = Tree(configID)
+        local infos = {}
+        for _, groupID in ipairs(tree and groupIDs or {}) do
+            infos[#infos + 1] = { traitNodeGroupID = groupID, currencyInfos = { { traitCurrencyID = 1,
+                quantity = tree.unspent, spent = SpentInGroup(tree, groupID) } } }
+        end
+        return infos
+    end
+    function C_Traits.PurchaseRank(configID, nodeID)
+        Sim:RecordCall("C_Traits.PurchaseRank", configID, nodeID)
+        if world.inCombat then
+            error("C_Traits.PurchaseRank in combat", 2)
+        end
+        local tree = Tree(configID)
+        if not (tree and CanPurchase(tree, nodeID)) then
+            return false
+        end
+        tree.ranks[nodeID] = NodeRank(tree, nodeID) + 1
+        tree.unspent = tree.unspent - 1
+        return true
+    end
+
     -- Add-ons -------------------------------------------------------------------------------------------
     local C_AddOns = env.C_AddOns
     local function AddonByKey(key)

@@ -21,8 +21,7 @@ Weg zur öffentlichen Version: [release.md](release.md). Regel aus AGENTS.md: **
 - **Weitere Sprachen** mit Englisch als Rückfall (frFR, esES, ruRU – nur mit Muttersprachler-Prüfung).
 - **Journal:** Beute der Endgame-Dungeons prüfen (Loot-Check im Entwicklermodus, `lootCheck`).
 - **Gather:** Export/Import der Fundorte zwischen Accounts (nur eigene Daten, keine fremden Datenbanken).
-- **Simulator:** Szenarien für Bars/Frames/Setup-Assistent vertiefen (Wizard-Durchlauf, Layout wiederherstellen) und
-  Mocks für C_Traits, damit „Nach Pfad verteilen“ mit einem Beispielbaum geprüft werden kann.
+- **Simulator:** Szenarien für Bars/Frames vertiefen (Assistent und C_Traits-Beispielbaum sind erledigt, 2026-12-06).
 - **CI:** `tools/sim/lint.sh` + `tools/sim/run.sh` als GitHub-Action auf dem öffentlichen Zweig (braucht OK des Maintainers,
   siehe TODO-Jason.md).
 
