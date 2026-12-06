@@ -43,7 +43,7 @@ abgesicherte Proben (`if X then`) stehen mit Begründung in `allow.lua`.
 | `lib/loader.lua` | TOC-Parser, Ladereihenfolge (Abhängigkeiten, sonst alphabetisch), `(addonName, ns)`-Varargs, `.wip` wird übersprungen, SavedVariables vor `ADDON_LOADED` |
 | `lib/engine.lua` | Globale Umgebung (Proxy: erkennt neue Globals/Taint), Auflösung unbekannter Namen gegen API-Doku und Blizzard-UI, Stubs mit plausiblen Rückgabewerten aus den Doku-Typen, simulierte Uhr (`C_Timer`, `OnUpdate`), Event-Bus |
 | `lib/widgets.lua` | `CreateFrame` und Widget-Objekte: alle dokumentierten Methoden je Typ, die wichtigen mit Zustand (Show/Hide/OnShow, Anker, Skripte/Hooks, Events, Texturen, Text, Tooltips, Statusleisten); Blizzard-Templates/-Frames aus der XML samt `parentKey`-Kindern und Mixins |
-| `lib/mocks.lua` | Lua-Erweiterungen des Clients (`strsplit`, `wipe` …), `hooksecurefunc`, Einheiten, Taschen, Händler, Beute, Flugmeister, Lehrer, CVars, `C_AddOns`, Settings, EditMode – alles über `Sim.world` steuerbar |
+| `lib/mocks.lua` | Lua-Erweiterungen des Clients (`strsplit`, `wipe` …), `hooksecurefunc`, Einheiten, Taschen, Händler, Beute, Flugmeister, Lehrer, Talentbaum (`world.talentTree`: `C_Traits`/`C_ClassTalents`, `PurchaseRank` mit freien Punkten und Voraussetzungen), CVars, `C_AddOns`, Settings, EditMode – alles über `Sim.world` steuerbar |
 | `lib/report.lua` | Fehler/Warnungen/Prüfungen, Zusammenfassung |
 | `scenarios/NN_name.lua` | ein Szenario je Datei, in Dateinamen-Reihenfolge (01_login immer zuerst) |
 | `data/api.lua` | **generiert, eingecheckt**: dokumentierte Funktionen mit Rückgabetypen, Events, Enums, Konstanten, Strukturen, Widget-Methoden (aus `Blizzard_APIDocumentationGenerated`) |
@@ -77,6 +77,8 @@ Blizzard-Funktion aufrufen), `t:Calls(name)` / `t:CallArgs(name)` (Protokoll ges
 - Kein Rendering, kein Layout: `GetCenter` & Co. liefern Platzhalterwerte. Aussehen bleibt Ingame-Test.
 - Blizzards Lua-Code läuft nicht; Mixin-Methoden sind leere Stubs, nur die gemockten APIs haben Verhalten.
   Wo Blizzard-Code Frames erst zur Laufzeit erzeugt (z. B. XP-Leisten), fehlen sie im Simulator.
+- Der Talentbaum im Szenario `13_talents` ist ein Beispielbaum aus den eigenen Pfaden (`Data/<Klasse>.lua`), nicht der
+  echte Forever-Baum: geprüft wird die Logik (Verteilen, Planen, Dump), nicht ob die Spell-IDs ingame stimmen.
 - Rückgabewerte undokumentierter Mixins/C-Funktionen sind `nil`; nil-Prüfungen werden so geprüft, echte Daten nicht.
 - Taint wird nur grob erkannt (Überschreiben von Globals/Methoden, geschützte Frames im Kampf), nicht über
   Blizzards Taint-Weitergabe.
