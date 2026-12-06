@@ -41,7 +41,8 @@ oder die nur ingame gehen. Ingame-Fragen im Detail: [docs/questions.md](docs/que
 ## Accounts / Veröffentlichung (nur du)
 
 - [ ] CurseForge- und Wago-Projekt anlegen, IDs in die TOCs (`X-Curse-Project-ID`, `X-Wago-ID`) – erst nach Testsession 1.
-- [ ] Screenshots für README und Store aufnehmen (Dateinamen in `docs/screenshots/README.md`, Plätze im README vorbereitet).
+- [ ] Screenshots für README und Store aufnehmen – geführt mit `pwsh -File tools\shot-session.ps1` (≈ 15 min, alle 10 Motive,
+      richtige Dateinamen; neu, noch nie gelaufen), danach zuschneiden. Ich prüfe sie mit `tools/shots-check.sh` und baue Story-Bilder.
 - [ ] **Logo/Icon freigeben:** Entwurf liegt vor (`docs/brand/logo.png`, `banner.png`; ingame als Addon-Icon
       `Media/Icon.tga`). Gefällt es? Sonst Wunsch nennen – Farben/Form stehen im SVG, `tools/make-brand.sh` rendert neu.
       Ingame kurz prüfen: Addon-Liste zeigt das neue Icon statt des Schraubenschlüssels (Spiel neu starten, TOC geändert).
