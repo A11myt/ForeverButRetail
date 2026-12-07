@@ -80,12 +80,17 @@ function ns:RegisterUnitEvent(event, unit, owner, handler)
 end
 
 function ns:UnregisterEvent(event, owner)
+    -- An event name is registered either as a filtered unit event or a normal event, never both, so once
+    -- we find it among the unit frames there is no need to also scan handlersByEvent.
     local entry = unitFrames[event]
-    if entry and entry.handlers[owner] then
-        entry.handlers[owner] = nil
-        if next(entry.handlers) == nil then
-            entry.frame:UnregisterEvent(event)
+    if entry then
+        if entry.handlers[owner] then
+            entry.handlers[owner] = nil
+            if next(entry.handlers) == nil then
+                entry.frame:UnregisterEvent(event)
+            end
         end
+        return
     end
     local handlers = handlersByEvent[event]
     if not handlers then

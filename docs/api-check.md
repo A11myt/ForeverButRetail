@@ -5,7 +5,7 @@ Stand: 2026-11-07
 ## Quelle
 
 - `blizzard-ui/` = flacher Klon von `github.com/Gethe/wow-ui-source`, Branch **`forever`**
-  (Commit vom 2026-11-07, `version.txt` = **1.60.1.70862**).
+  (zuletzt aktualisiert 2026-11-22, `version.txt` = **1.60.1.71037**; frühere Checks gegen 1.60.1.70862).
 - Das entspricht exakt der installierten Version (`World of Warcraft\.build.info`, Produkt `wowf`).
 - Aktualisieren: `git -C blizzard-ui pull`. Alternativ der eigene Export per `-console` → `exportInterfaceFiles code`.
 - Pfade unten sind relativ zu `blizzard-ui/Interface/AddOns/`. `APIDoc/` steht für `Blizzard_APIDocumentationGenerated/`.
@@ -42,6 +42,12 @@ Forever lädt Blizzard-Dateien als Spieltyp **`camelot`**. Gefunden wurde das ü
 | **Standard-Optik der Buttons** | **schon Retail** | `Blizzard_ActionBar.toc`: `[Family]\ActionButtonTemplate.xml` → Mainline | Forever nutzt bereits das Retail-Button-Template. Camelot-Overrides sind winzig (`Camelot/*.lua`, 120 Zeilen insgesamt). |
 | Button-Namen | ja | `Blizzard_ActionBar/Shared/ActionBar.lua:20-31` | `ActionButton1-12`, `MultiBarBottomLeftButton1-12`, `MultiBarBottomRightButton1-12`, `MultiBarRightButton1-12`, `MultiBarLeftButton1-12`, **`MultiBar5Button1-12`, `MultiBar6Button1-12`, `MultiBar7Button1-12`**, `StanceButton1-10`, `PetActionButton1-10`, `PossessButton1-2`. Name = `<BarName>.."Button"..i`. |
 | Totem-Leiste | ja | `Shared/MultiCastActionBarFrame.*` (`camelot, wrath, cata`) | Klassisches Schamanen-Feature ist aktiv. |
+| `C_TradeSkillUI` (moderne Berufe-API) | ja | `APIDoc/TradeSkillUIDocumentation.lua` | `GetFilteredRecipeIDs`, `GetRecipeInfo(:639)`, `GetRecipeSchematic(:753)`, `GetCraftableCount(:172)`, `CraftRecipe(:76)`. Reagenzien über `schematic.reagentSlotSchematics[].{reagentType, quantityRequired, reagents[].itemID}` (`Blizzard_FrameXMLUtil/ProfessionsUtil.lua:50,111,121`). (MasterCraft) |
+| Berufe-Events | ja | `APIDoc/TradeSkillUIDocumentation.lua` | `TRADE_SKILL_SHOW/CLOSE/LIST_UPDATE`, `TRADE_SKILL_ITEM_CRAFTED_RESULT(:1353)`, `UPDATE_TRADESKILL_CAST_STOPPED(isScrapping, :1391)`, `NEW_RECIPE_LEARNED`. |
+| Enum `CraftingReagentType.Basic` = 1 | ja | `APIDoc/ProfessionConstantsDocumentation.lua:203` | Pflicht-Reagenzien-Slot (Modifying = 0). |
+| Blizzard-Berufe-UI (`ProfessionsFrame`) | **ja (camelot)** | `Blizzard_Professions/Blizzard_Professions.toc`: Dateien mit `[AllowLoadGameType camelot]`; `Blizzard_Professions/Camelot/Blizzard_ProfessionsFrame.xml:10` | Anders als das Encounter Journal **lädt** die moderne Berufe-UI. Altes Classic-`TradeSkillFrame`/`GetTradeSkillInfo`/`DoTradeSkill` existiert **nicht**. (MasterCraft) |
+| `C_Item.GetItemCount(itemInfo, includeBank, …)` | ja | `APIDoc/ItemDocumentation.lua:451` | Item-/Reagenzien-Bestand; Bank nur, wenn diese Sitzung schon geöffnet. |
+| `C_Item.GetItemStats(itemLink)` | ja | `APIDoc/ItemDocumentation.lua:1004` | Stat-Tabelle eines Items → Basis für Stat-Gewicht-Scoring (BiS/Upgrade-Advisor, geplant). |
 
 ## Für Core verifiziert
 

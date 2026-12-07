@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffAltStock|r
+## Notes: Shows on item tooltips how many your other characters have in bags, bank and mail.
+## Notes-deDE: Zeigt auf Gegenstands-Tooltips, wie viele deine anderen Charaktere in Taschen, Bank und Post haben.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+AltStock.lua

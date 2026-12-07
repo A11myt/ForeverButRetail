@@ -142,6 +142,9 @@ function Trainer:RefreshTrainerUI()
     if not (trainerHooked and ClassTrainerFrame:IsShown()) then
         return
     end
-    ClassTrainerFrame.ScrollBox:ForEachFrame(UpdateButton)
+    -- Forever may use an older trainer template without a ScrollBox: guard before iterating.
+    if ClassTrainerFrame.ScrollBox and ClassTrainerFrame.ScrollBox.ForEachFrame then
+        ClassTrainerFrame.ScrollBox:ForEachFrame(UpdateButton)
+    end
     UpdateSummary()
 end

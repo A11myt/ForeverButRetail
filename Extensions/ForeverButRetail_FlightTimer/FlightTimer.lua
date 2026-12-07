@@ -13,6 +13,7 @@ local FlightTimer = ns:RegisterModule("FlightTimer", {
     defaults = {
         showBar = true,
         tooltip = true,
+        moveLeaveButton = true, -- relocate the native "leave flight" button out of the action bars
         flights = {}, -- ["Origin>Destination"] = seconds
         routes = {}, -- ["Origin>Destination"] = { length, map } for estimates
     },
@@ -23,6 +24,7 @@ local FlightTimer = ns:RegisterModule("FlightTimer", {
         { type = "header", label = "FlightTimer_HeaderShow" },
         { key = "showBar", label = "FlightTimer_OptBar", tooltip = "FlightTimer_OptBarTip" },
         { key = "tooltip", label = "FlightTimer_OptTooltip", tooltip = "FlightTimer_OptTooltipTip" },
+        { key = "moveLeaveButton", label = "FlightTimer_OptMoveLeave", tooltip = "FlightTimer_OptMoveLeaveTip" },
         { type = "header", label = "FlightTimer_HeaderData" },
         { type = "button", label = "FlightTimer_BtnClear", tooltip = "FlightTimer_BtnClearTip", confirm = true,
             func = function(m)
@@ -326,6 +328,83 @@ local function AddTooltipLine(slot)
     end
 end
 
+-- Independent "get off early" button: shown whenever the player is on a taxi, regardless of whether a
+-- flight is being timed (so it also shows after a mid-flight reload). Polled by a light 1s ticker.
+local exitButton
+local function EnsureExitButton()
+    if exitButton then
+        return exitButton
+    end
+    local b = CreateFrame("Button", nil, UIParent, "UIPanelButtonTemplate")
+    b:SetSize(150, 24)
+    b:SetFrameStrata("HIGH")
+    b:SetPoint("TOP", UIParent, "TOP", 0, -132)
+    b:SetText(L["FlightTimer_EarlyLanding"])
+    b:SetScript("OnClick", function()
+        if TaxiRequestEarlyLanding then
+            TaxiRequestEarlyLanding()
+        end
+    end)
+    b:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:SetText(L["FlightTimer_EarlyLandingTip"], 1, 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", GameTooltip_Hide)
+    b:Hide()
+    exitButton = b
+    return b
+end
+
+-- Move Blizzard's native "leave flight" button (MainMenuBarVehicleLeaveButton) out of the action bars
+-- into our flight UI zone (top centre, next to the "get off early" button) – but ONLY while on a taxi.
+-- It is an Edit Mode system frame and also shows on real vehicles, so outside a taxi (and while Edit Mode
+-- is open) its original anchors are put back (review 2026-11-28: it snapped back during Edit Mode and
+-- Edit Mode could save our unnamed anchor). Only outside combat, position only – no override/reparent.
+local savedLeavePoints
+
+local function RestoreLeaveButton()
+    local b = MainMenuBarVehicleLeaveButton
+    if not (b and savedLeavePoints) or (InCombatLockdown and InCombatLockdown()) then
+        return
+    end
+    b:ClearAllPoints()
+    for _, p in ipairs(savedLeavePoints) do
+        b:SetPoint(unpack(p))
+    end
+    savedLeavePoints = nil
+end
+
+local function RepositionLeaveButton()
+    local b = MainMenuBarVehicleLeaveButton
+    if not b or (InCombatLockdown and InCombatLockdown()) then
+        return
+    end
+    local editMode = EditModeManagerFrame and EditModeManagerFrame.IsEditModeActive
+        and EditModeManagerFrame:IsEditModeActive()
+    local onTaxi = UnitOnTaxi and UnitOnTaxi("player")
+    if not (FlightTimer.enabled and FlightTimer.db.moveLeaveButton and onTaxi) or editMode then
+        RestoreLeaveButton()
+        return
+    end
+    if not savedLeavePoints then
+        savedLeavePoints = {}
+        for i = 1, b:GetNumPoints() do
+            savedLeavePoints[i] = { b:GetPoint(i) }
+        end
+    end
+    local anchor = EnsureExitButton()
+    b:ClearAllPoints()
+    b:SetPoint("LEFT", anchor, "RIGHT", 8, 0)
+end
+FlightTimer.RepositionLeaveButton = RepositionLeaveButton
+
+function FlightTimer:RefreshExit()
+    local b = EnsureExitButton()
+    b:SetShown(self.enabled and TaxiRequestEarlyLanding ~= nil and UnitOnTaxi and UnitOnTaxi("player"))
+    RepositionLeaveButton()
+end
+
 local function OnTaxiButtonEnter(button)
     if button and button.GetID then
         AddTooltipLine(button:GetID())
@@ -376,6 +455,12 @@ function FlightTimer:OnEnable()
                 ns:SafeCall(OnTaxiButtonEnter, button)
             end)
         end
+        -- Keep the native leave button in our flight UI zone whenever Blizzard shows it.
+        if MainMenuBarVehicleLeaveButton and MainMenuBarVehicleLeaveButton.HookScript then
+            MainMenuBarVehicleLeaveButton:HookScript("OnShow", function()
+                ns:SafeCall(RepositionLeaveButton)
+            end)
+        end
     end
     HookFlightMap()
     ns:RegisterEvent("ADDON_LOADED", self, function(_, _, loaded)
@@ -390,14 +475,24 @@ function FlightTimer:OnEnable()
         ns:SafeCall(RecordLengths, module)
     end)
     self:RefreshBar()
+    self:RefreshExit()
+    if C_Timer and C_Timer.NewTicker and not self.exitTicker then
+        self.exitTicker = C_Timer.NewTicker(1, function() ns:SafeCall(self.RefreshExit, self) end)
+    end
 end
 
 function FlightTimer:OnDisable()
     pending = nil
     StopLandingWatch()
+    if self.exitTicker then
+        self.exitTicker:Cancel()
+        self.exitTicker = nil
+    end
     self:RefreshBar()
+    self:RefreshExit()
 end
 
 function FlightTimer:OnOptionChanged()
     self:RefreshBar()
+    self:RefreshExit()
 end

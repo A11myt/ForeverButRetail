@@ -132,6 +132,26 @@ local function ListRetailAtlases(frame)
     return #list > 0 and table.concat(list, ", ") or "none"
 end
 
+-- Quest log with IDs ("id title" under their headers), to fill in IDs for hand-made quest data.
+local function DescribeQuestLog()
+    local log = C_QuestLog
+    if not (log and log.GetNumQuestLogEntries and log.GetInfo) then
+        return "no API"
+    end
+    local parts = {}
+    for index = 1, log.GetNumQuestLogEntries() do
+        local info = log.GetInfo(index)
+        if info and info.title and not ns:IsSecret(info.title) then
+            if info.isHeader then
+                parts[#parts + 1] = "## " .. info.title
+            else
+                parts[#parts + 1] = ("%d %s"):format(info.questID or 0, info.title)
+            end
+        end
+    end
+    return table.concat(parts, " | ")
+end
+
 -- Status bar fill: atlas, the file behind it in this client vs. the Retail file, and colors.
 local function DescribeBarFill(bar)
     local fill = bar and bar.GetStatusBarTexture and bar:GetStatusBarTexture()
@@ -187,6 +207,44 @@ local function DescribeEncounterJournal()
     end
     return ("load=%s tiers=%s dungeons=%d raids=%d | %s | %s"):format(loadResult, tostring(tiers), #dungeons, #raids,
         table.concat(dungeons, ", "), table.concat(raids, ", "))
+end
+
+-- Does Forever track the Retail statistics (gold from quests, quests done, deaths, …)? Like the
+-- Encounter Journal the achievement UI may not load for camelot, then GetStatistic returns nothing.
+local function DescribeStatistics()
+    local loadResult = "already"
+    if C_AddOns and C_AddOns.IsAddOnLoaded and not C_AddOns.IsAddOnLoaded("Blizzard_AchievementUI")
+        and C_AddOns.LoadAddOn then
+        local ok, loaded, reason = pcall(C_AddOns.LoadAddOn, "Blizzard_AchievementUI")
+        loadResult = ("%s/%s"):format(tostring(ok and loaded), tostring(reason))
+    end
+    local hasList = type(GetStatisticsCategoryList) == "function"
+    local hasStat = type(GetStatistic) == "function"
+    local cats = hasList and GetStatisticsCategoryList() or nil
+    -- 98 = "Quest rewards obtained" money in Retail; just a probe to see if any value comes back.
+    local sample = hasStat and pcall(GetStatistic, 98) and tostring(GetStatistic(98)) or "n/a"
+    return ("load=%s catList=%s getStat=%s numCats=%s sample98=%s"):format(loadResult, tostring(hasList),
+        tostring(hasStat), cats and tostring(#cats) or "nil", sample)
+end
+
+-- Does Forever's premade Group Finder (the "eye", Blizzard_GroupFinder_VanillaStyle) load for camelot?
+-- Like the Encounter Journal, a camelot-allowing TOC does not guarantee it works. Also reports whether
+-- our retail window art reached LFGParentFrame. Open the group finder once, then /reload to capture it.
+local function DescribeGroupFinder()
+    local addon = "Blizzard_GroupFinder_VanillaStyle"
+    local loadResult = "already"
+    if C_AddOns and C_AddOns.IsAddOnLoaded and not C_AddOns.IsAddOnLoaded(addon) and C_AddOns.LoadAddOn then
+        local ok, loaded, reason = pcall(C_AddOns.LoadAddOn, addon)
+        loadResult = ("%s/%s"):format(tostring(ok and loaded), tostring(reason))
+    end
+    local parent, browse = _G.LFGParentFrame, _G.LFGBrowseFrame
+    local lfgList = type(C_LFGList) == "table"
+    local categories = lfgList and C_LFGList.GetAvailableCategories and C_LFGList.GetAvailableCategories()
+    local enabled = C_LFGInfo and C_LFGInfo.IsGroupFinderEnabled and C_LFGInfo.IsGroupFinderEnabled()
+    local retailArt = parent and CountRetailTextures(parent) or "no frame"
+    return ("load=%s parent=%s browse=%s C_LFGList=%s numCats=%s enabled=%s retailArt=%s"):format(
+        loadResult, tostring(parent ~= nil), tostring(browse ~= nil), tostring(lfgList),
+        categories and tostring(#categories) or "nil", tostring(enabled), tostring(retailArt))
 end
 
 -- Hidden client settings that could show loot on corpses/objects (Retail has a loot sparkle).
@@ -299,12 +357,54 @@ function ns:RunSelfTest(trigger)
     checks.artCharacter = CountRetailTextures(CharacterFrame)
     checks.artFriends = CountRetailTextures(FriendsFrame)
     checks.artProfessionsAtlases = ListRetailAtlases(ProfessionsFrame)
+    checks.questLog = DescribeQuestLog()
     -- Leave-vehicle / early-landing button: does Forever offer it (taxi, vehicles)?
     local leave = MainMenuBarVehicleLeaveButton
     checks.vehicleLeave = ("exists=%s shown=%s visible=%s onTaxi=%s canExit=%s inVehicle=%s earlyLanding=%s"):format(
         tostring(leave ~= nil), tostring(leave and leave:IsShown()), tostring(leave and leave:IsVisible()),
         tostring(UnitOnTaxi("player")), tostring(CanExitVehicle and CanExitVehicle()),
         tostring(UnitInVehicle and UnitInVehicle("player")), tostring(TaxiRequestEarlyLanding ~= nil))
+    -- Dungeon-map probe: what does Forever actually expose inside an instance? Decides whether a clean-room
+    -- dungeon-map feature (C_Map.GetMapArtLayerTextures + player blip) is possible. Run /reload in a dungeon.
+    local function DescribeDungeonMap()
+        local p = {}
+        local inInst, instType
+        if IsInInstance then
+            inInst, instType = IsInInstance()
+        end
+        p[#p + 1] = "inInstance=" .. tostring(inInst) .. " type=" .. tostring(instType)
+        if GetInstanceInfo then
+            local name, itype, diffID = GetInstanceInfo()
+            p[#p + 1] = ("instance=%s/%s diff=%s"):format(tostring(name), tostring(itype), tostring(diffID))
+        end
+        local mapID = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+        p[#p + 1] = "bestMap=" .. tostring(mapID)
+        p[#p + 1] = "minimapUiMap=" .. tostring(C_Minimap and C_Minimap.GetUiMapID and C_Minimap.GetUiMapID())
+        if mapID and C_Map then
+            local info = C_Map.GetMapInfo and C_Map.GetMapInfo(mapID)
+            p[#p + 1] = ("map=%s mapType=%s"):format(tostring(info and info.name), tostring(info and info.mapType))
+            p[#p + 1] = "artID=" .. tostring(C_Map.GetMapArtID and C_Map.GetMapArtID(mapID))
+            local layers = C_Map.GetMapArtLayers and C_Map.GetMapArtLayers(mapID)
+            p[#p + 1] = "artLayers=" .. tostring(layers and #layers or 0)
+            if layers and layers[1] then
+                local l = layers[1]
+                local tex = C_Map.GetMapArtLayerTextures and C_Map.GetMapArtLayerTextures(mapID, 1)
+                p[#p + 1] = ("layer1=%sx%s tile=%sx%s tex=%s first=%s"):format(tostring(l.layerWidth),
+                    tostring(l.layerHeight), tostring(l.tileWidth), tostring(l.tileHeight),
+                    tostring(tex and #tex or 0), tostring(tex and tex[1]))
+            end
+            local pos = C_Map.GetPlayerMapPosition and C_Map.GetPlayerMapPosition(mapID, "player")
+            if pos and pos.GetXY then
+                local x, y = pos:GetXY()
+                p[#p + 1] = ("playerPos=%.3f,%.3f"):format(x or 0, y or 0)
+            else
+                p[#p + 1] = "playerPos=" .. tostring(pos)
+            end
+        end
+        return table.concat(p, " | ")
+    end
+    local okMap, mapDesc = pcall(DescribeDungeonMap)
+    checks.dungeonMap = okMap and mapDesc or ("error: " .. tostring(mapDesc))
     local frames = self.modules.Frames
     checks.artMinimapDetail = frames and frames.MinimapArt and frames.MinimapArt.Describe() or "Frames missing"
     checks.artBags = CountRetailTextures(ContainerFrameCombinedBags)
@@ -321,6 +421,8 @@ function ns:RunSelfTest(trigger)
 
     result.cpu = DescribeCPU()
     checks.encounterJournal = DescribeEncounterJournal()
+    checks.statistics = DescribeStatistics()
+    checks.groupFinder = DescribeGroupFinder()
     checks.lootCVars = DescribeLootCVars()
 
     for _, name in ipairs(FRAMES_TO_LOCATE) do

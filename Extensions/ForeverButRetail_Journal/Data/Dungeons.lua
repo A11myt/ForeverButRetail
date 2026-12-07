@@ -810,8 +810,9 @@ Dungeon({
 -- New Forever dungeons ---------------------------------------------------------------------------
 -- ungeprüft: facts (level, zone, boss names) collected 2026-11-09 from public guides (Method,
 -- Warcraft Tavern, RankedBoost, Icy Veins), only where at least two sources or our own client dump
--- agree; tips in our own words. Instance IDs and NPC IDs are unknown (except Ruins of Lordaeron from
--- the discovered dump): the first visit records them, then fill them in here. German names only where
+-- agree; tips in our own words. Instance IDs and NPC IDs are unknown (except Ruins of Lordaeron 2999
+-- and Excavation Site: Wetlands 2998 from the discovered dump): the first visit records them, then
+-- fill them in here. German names only where
 -- the client dump gave them, otherwise the English name. Bosses empty = no reliable roster yet; the
 -- journal lists them from ENCOUNTER_END after the first run.
 
@@ -863,20 +864,21 @@ Dungeon({
 })
 
 Dungeon({
-    key = "EXC", minLevel = 26, maxLevel = 31,
-    name = { "Excavation Site: Wetlands", "Excavation Site: Wetlands" },
+    key = "EXC", instanceID = 2998, minLevel = 26, maxLevel = 31,
+    name = { "Excavation Site: Wetlands", "Ausgrabungsstätte: Sumpfland" },
     zone = { "Wetlands", "Sumpfland" },
+    -- Instance ID 2998 and German boss names from the client dump (encounters 3480/3481/3482, 2026-11-22).
     bosses = {
-        { "saltspine", false, "Saltspine", "Saltspine",
+        { "saltspine", false, "Saltspine", "Salzrücken",
             tips = { "Dust Storm lowers the tank's threat a lot – let the tank build threat before damage.",
                 "Staubsturm senkt die Bedrohung des Tanks stark – erst Bedrohung aufbauen lassen." } },
-        { "shadetooth", false, "Shadetooth", "Shadetooth",
+        { "shadetooth", false, "Shadetooth", "Schemenzahn",
             tips = { "Fear can run you into hidden packs in the grass: clear the grass first, Fear Ward or Tremor Totem help. Enrages at 20 %.",
                 "Furcht kann in versteckte Gruppen im Gras laufen lassen: Gras vorher räumen, Furchtschutz oder Totem des Erdstoßes helfen. Wütet bei 20 %." } },
         { "horror", false, "Highland Horror", "Highland Horror",
             tips = { "Alliance quest boss without loot. Roots and heals itself; mind the slimes around it.",
                 "Quest-Boss der Allianz ohne Beute. Wurzelt und heilt sich; auf die Schleime drumherum achten." } },
-        { "guardian", false, "Relic Guardian", "Relic Guardian",
+        { "guardian", false, "Relic Guardian", "Reliktwächter",
             tips = { "Activate him at the titan console. Frontal cleave and knockback with threat loss – face him away, slows help.",
                 "Wird an der Titanenkonsole aktiviert. Frontaler Hieb und Rückstoß mit Bedrohungsverlust – wegdrehen, Verlangsamung hilft." } },
     },
@@ -1039,6 +1041,22 @@ end
 
 function Data:GetDungeon(key)
     return self.byKey[key]
+end
+
+-- Dungeon whose hand loot tables (boss.loot) list this item, or nil. Index built on first use.
+local lootIndex
+function Data:GetItemDungeon(itemID)
+    if not lootIndex then
+        lootIndex = {}
+        for _, dungeon in ipairs(dungeons) do
+            for _, boss in ipairs(dungeon.bosses) do
+                for _, id in ipairs(boss.loot or {}) do
+                    lootIndex[id] = lootIndex[id] or dungeon
+                end
+            end
+        end
+    end
+    return itemID and lootIndex[itemID] or nil
 end
 
 -- All dungeons of one instance (several for wings). Falls back to the instance name if the ID

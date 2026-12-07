@@ -16,6 +16,11 @@ local Merchant = ns:RegisterModule("Merchant", {
         summary = true,
         fastLoot = true,
         lootIcons = true,
+        restock = false,
+        bulkBuy = true,
+    },
+    charDefaults = {
+        restockList = {}, -- [itemID] = amount to keep in the bags (per character: reagents differ by class)
     },
     options = {
         { type = "header", label = "Merchant_HeaderMerchant" },
@@ -23,6 +28,10 @@ local Merchant = ns:RegisterModule("Merchant", {
         { key = "guildRepair", label = "Merchant_OptGuildRepair", tooltip = "Merchant_OptGuildRepairTip", parent = "autoRepair" },
         { key = "sellJunk", label = "Merchant_OptSellJunk", tooltip = "Merchant_OptSellJunkTip" },
         { key = "summary", label = "Merchant_OptSummary", tooltip = "Merchant_OptSummaryTip" },
+        { key = "bulkBuy", label = "Merchant_OptBulkBuy", tooltip = "Merchant_OptBulkBuyTip" },
+        { key = "restock", label = "Merchant_OptRestock", tooltip = "Merchant_OptRestockTip" },
+        { type = "button", label = "Merchant_OptRestockList", tooltip = "Merchant_OptRestockListTip",
+            func = function() ns:RunSlashCommand("restock", "") end },
         { type = "header", label = "Merchant_HeaderLoot" },
         { key = "fastLoot", label = "Merchant_OptFastLoot", tooltip = "Merchant_OptFastLootTip" },
         { key = "lootIcons", label = "Merchant_OptLootIcons", tooltip = "Merchant_OptLootIconsTip" },
@@ -147,6 +156,129 @@ local function SellBatch(junk, index, sold, earned)
     end
 end
 
+-- Restock (opt-in) -------------------------------------------------------------------------------
+-- Tops the bags up to the amounts in charDB.restockList with BuyMerchantItem(index, quantity), the call
+-- Blizzard's own split-stack purchase makes (Blizzard_UIPanels_Game/Mainline/MerchantFrame.lua). Only
+-- plain gold prices (no token/currency costs); never more than one max stack per call.
+
+local BUY_STEP = 0.2
+-- Running purchase (a plan reads the bag count before earlier purchases arrive: never two at once).
+local restockRun = nil
+
+local function MerchantIndexOf(itemID)
+    for index = 1, (GetMerchantNumItems and GetMerchantNumItems() or 0) do
+        if GetMerchantItemID(index) == itemID then
+            return index
+        end
+    end
+    return nil
+end
+
+local function RestockPlan()
+    local plan = {}
+    if not (C_MerchantFrame and C_MerchantFrame.GetItemInfo and GetMerchantItemID and BuyMerchantItem) then
+        return plan
+    end
+    local money = GetMoney()
+    for itemID, target in pairs(Merchant.charDB.restockList) do
+        local need = target - (C_Item.GetItemCount(itemID) or 0)
+        local index = need > 0 and MerchantIndexOf(itemID)
+        local info = index and C_MerchantFrame.GetItemInfo(index)
+        if info and info.isPurchasable and not info.hasExtendedCost and info.price and info.price > 0 then
+            local perItem = info.price / math.max(info.stackCount or 1, 1)
+            if info.numAvailable and info.numAvailable >= 0 then
+                need = math.min(need, info.numAvailable * math.max(info.stackCount or 1, 1))
+            end
+            need = math.min(need, math.floor(money / perItem))
+            if need > 0 then
+                money = money - need * perItem
+                plan[#plan + 1] = { index = index, itemID = itemID, count = need, perItem = perItem }
+            end
+        end
+    end
+    return plan
+end
+
+local function BuyStep(plan, step, bought, spent)
+    if not merchantOpen or restockRun ~= plan then
+        return
+    end
+    local entry = plan[step]
+    if not entry then
+        restockRun = nil
+        if bought > 0 then
+            Report(L["Merchant_Restocked"], bought, Money(math.floor(spent + 0.5)))
+        end
+        return
+    end
+    -- Merchant list may have changed (pages, buyback): check the slot still sells this item.
+    if GetMerchantItemID(entry.index) == entry.itemID then
+        local maxStack = math.max(GetMerchantItemMaxStack(entry.index) or 1, 1)
+        local count = math.min(entry.count, maxStack)
+        BuyMerchantItem(entry.index, count)
+        entry.count = entry.count - count
+        bought = bought + count
+        spent = spent + entry.perItem * count
+        if entry.count <= 0 then
+            step = step + 1
+        end
+    else
+        step = step + 1
+    end
+    C_Timer.After(BUY_STEP, function()
+        BuyStep(plan, step, bought, spent)
+    end)
+end
+
+local function Restock()
+    if restockRun then
+        return
+    end
+    local plan = RestockPlan()
+    if #plan > 0 then
+        restockRun = plan
+        BuyStep(plan, 1, 0, 0)
+    end
+end
+
+local function ParseItemID(text)
+    local id = text and (text:match("|Hitem:(%d+)") or text:match("item:(%d+)") or text:match("^(%d+)$"))
+    return id and tonumber(id)
+end
+
+local function ItemLabel(itemID)
+    local name = C_Item.GetItemInfo(itemID)
+    return name or ("#" .. itemID)
+end
+
+-- /fbr restock                 list
+-- /fbr restock <item> <amount> set (0 removes); <item> = shift-clicked link or item ID
+local function OnRestockSlash(args)
+    args = args or ""
+    local list = Merchant.charDB.restockList
+    local amount = tonumber(args:match("(%d+)%s*$") or "")
+    local itemPart = args:match("^%s*(.-)%s+%d+%s*$")
+    local itemID = itemPart and ParseItemID(itemPart)
+    if itemID and amount then
+        list[itemID] = amount > 0 and amount or nil
+        ns:Print(L["Merchant_RestockSet"], ItemLabel(itemID), amount)
+        if merchantOpen and Merchant.db.restock then
+            Restock()
+        end
+        return
+    end
+    local parts = {}
+    for id, target in pairs(list) do
+        parts[#parts + 1] = ("%s ×%d"):format(ItemLabel(id), target)
+    end
+    table.sort(parts)
+    ns:Print(L["Merchant_RestockList"], #parts > 0 and table.concat(parts, ", ") or "-")
+    ns:Print(L["Merchant_RestockHelp"])
+    if not Merchant.db.restock then
+        ns:Print(L["Merchant_RestockOff"])
+    end
+end
+
 -- Events ------------------------------------------------------------------------------------------
 
 local function OnMerchantShow()
@@ -160,10 +292,19 @@ local function OnMerchantShow()
     if Merchant.db.autoRepair then
         Repair()
     end
+    if Merchant.db.restock then
+        -- After repair so the repair bill is paid first and the money check below sees the rest.
+        C_Timer.After(GUILD_REPAIR_WAIT + 0.2, function()
+            if merchantOpen then
+                Restock()
+            end
+        end)
+    end
 end
 
 local function OnMerchantClosed()
     merchantOpen = false
+    restockRun = nil
 end
 
 -- Fast loot: with auto loot the default UI takes slot after slot; this takes all at once. Slots that
@@ -182,6 +323,9 @@ end
 
 -- Loot icons: on = remember the player's values once, then set ours; off = put theirs back.
 local function ApplyLootIcons(on)
+    if not (C_CVar and C_CVar.GetCVar and C_CVar.SetCVar) then
+        return
+    end
     local db = Merchant.db
     if on then
         if not db.lootIconBackup then
@@ -211,11 +355,13 @@ function Merchant:OnEnable()
     ns:RegisterEvent("MERCHANT_SHOW", self, OnMerchantShow)
     ns:RegisterEvent("MERCHANT_CLOSED", self, OnMerchantClosed)
     ns:RegisterEvent("LOOT_READY", self, OnLootReady)
+    ns:RegisterSlashCommand("restock", OnRestockSlash)
     UpdateLootIcons()
 end
 
 function Merchant:OnDisable()
     merchantOpen = false
+    restockRun = nil
     UpdateLootIcons()
 end
 

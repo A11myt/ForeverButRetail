@@ -33,12 +33,14 @@ local L = ns.L
 
 -- Modules that come with the base addon; every other registered module is an extension.
 ns.BASE_MODULES = { "Bars", "Frames", "Setup" }
-local EXTENSION_ORDER = { "LevelUp", "Talents", "Trainer", "Gather", "Quests", "Journal", "Tooltips", "ItemLevel", "FlightTimer", "Merchant", "Reputation" }
+local EXTENSION_ORDER = { "LevelUp", "Talents", "Trainer", "Gather", "Quests", "Journal", "Tooltips", "PriceTip", "ItemLevel", "FlightTimer", "Merchant", "Durability", "Reputation", "Statistics", "XPView", "MasterCraft", "GearAdvisor", "MapUtilities", "Waypoint", "AutoQuest", "RareScan", "LFG", "Chat", "Library", "MapMarkers" }
 -- Extension addons the overview knows about (shown as "not loaded" when installed but off).
 ns.KNOWN_EXTENSIONS = EXTENSION_ORDER
 
 local UI_DEFAULTS = {
     minimapButton = true,
+    -- Gather every suite minimap button into one hub button (popup menu) to keep the minimap edge tidy.
+    collectMinimap = false,
     -- Self-test on login/logout, data dumps and checks for maintaining the addon (tools/read-selftest.ps1).
     devMode = false,
     -- Journal's button sits at 200 degrees; keep ours apart.
@@ -366,6 +368,14 @@ local function FillMainCategory(category, layout)
             ns:UpdateMinimapButton()
         end)
     Settings.CreateCheckbox(category, minimap, L["Options_MinimapButtonTip"])
+    local collect = RegisterProxy(category, VAR_PREFIX .. "COLLECT_MINIMAP", Settings.VarType.Boolean,
+        L["Options_CollectMinimap"], UI_DEFAULTS.collectMinimap,
+        function() return ns:GetUISettings().collectMinimap and true or false end,
+        function(value)
+            ns:GetUISettings().collectMinimap = value
+            if ns.SetMinimapCollect then ns:SetMinimapCollect() end
+        end)
+    Settings.CreateCheckbox(category, collect, L["Options_CollectMinimapTip"])
     local devMode = RegisterProxy(category, VAR_PREFIX .. "DEV_MODE", Settings.VarType.Boolean,
         L["Options_DevMode"], UI_DEFAULTS.devMode,
         function() return ns:IsDevMode() end,

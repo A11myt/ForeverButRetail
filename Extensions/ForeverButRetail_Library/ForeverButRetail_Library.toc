@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffLibrary|r
+## Notes: Library books: where all 40 rare books are, which ones you have, waypoints and world map pins.
+## Notes-deDE: Bibliotheksbücher: wo alle 40 seltenen Bücher liegen, welche du hast, Wegpunkte und Weltkarten-Marker.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+Library.lua
+Data\Books.lua
+LibraryUI.lua
+WorldMapPins.lua

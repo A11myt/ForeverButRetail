@@ -218,6 +218,9 @@ end
 local THREAT_CVARS = { threatShowNumeric = "1", threatWarning = "3" }
 
 local function ApplyThreatNumbers(on)
+    if not (C_CVar and C_CVar.GetCVar and C_CVar.SetCVar) then
+        return
+    end
     local db = Frames.db
     if on then
         if not db.threatBackup then

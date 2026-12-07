@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffMapMarkers|r
+## Notes: Several map markers on top of Blizzard's map pin: Ctrl+click adds one, auto-advance on arrival, arrival time, world map and minimap pins.
+## Notes-deDE: Mehrere Kartenmarker zusätzlich zu Blizzards Stecknadel: Strg+Klick fügt einen hinzu, beim Erreichen geht es zum nächsten, Ankunftszeit, Marker auf Weltkarte und Minimap.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+MapMarkers.lua
+WorldMapPins.lua
+MinimapPins.lua
+MarkersUI.lua

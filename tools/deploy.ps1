@@ -27,7 +27,7 @@ function Copy-Addon([string]$from, [string]$name, [string[]]$extraExcludeDirs) {
         throw "$target ist ein Link ($($item.LinkType)). Erst mit 'cmd /c rmdir `"$target`"' entfernen."
     }
     # /MIR spiegelt und entfernt im Ziel gelöschte Dateien; Referenz- und Doku-Ordner bleiben draußen.
-    $excludeDirs = @("blizzard-ui", "docs", "tools", "dist", ".git", ".claude", ".vscode") + $extraExcludeDirs
+    $excludeDirs = @("blizzard-ui", "docs", "tools", "dist", ".git", ".github", ".claude", ".vscode") + $extraExcludeDirs
     robocopy $from $target /MIR /NJH /NJS /NDL /NP /XD $excludeDirs /XF *.md .gitignore .gitattributes .pkgmeta .luacheckrc | Out-Host
     if ($LASTEXITCODE -ge 8) {
         throw "robocopy fehlgeschlagen für $name (Exit-Code $LASTEXITCODE)"

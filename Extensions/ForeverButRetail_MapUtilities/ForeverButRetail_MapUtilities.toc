@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffMapUtilities|r
+## Notes: World map comfort: coordinates, zone level ranges and an adjustable map (scale, opacity, movable).
+## Notes-deDE: Weltkarten-Komfort: Koordinaten, Zonen-Stufenbereiche und eine anpassbare Karte (Größe, Deckkraft, verschiebbar).
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+MapUtilities.lua
+MapAdjust.lua

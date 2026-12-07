@@ -14,6 +14,7 @@ Data\Dungeons.lua
 Data\Quests.lua
 Journal.lua
 JournalQuests.lua
+JournalGroupQuests.lua
 JournalEntries.lua
 JournalEntrances.lua
 JournalUI.lua

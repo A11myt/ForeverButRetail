@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffXPView|r
+## Notes: Slim XP HUD: XP per hour, estimated time to level, XP remaining. Leveling comfort.
+## Notes-deDE: Schlankes XP-HUD: EP pro Stunde, geschätzte Zeit bis zum Levelaufstieg, verbleibende EP. Leveling-Komfort.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+XPView.lua

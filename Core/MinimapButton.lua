@@ -76,14 +76,108 @@ local function CreateButton(spec)
     return button
 end
 
+-- Optional collector: one hub button that gathers every suite minimap button into a popup menu, so the
+-- minimap edge stays tidy. Toggled from the general options (ns:GetUISettings().collectMinimap).
+local shownSpecs = {}
+local collector
+local COLLECTOR_ICON = "GM-icon-settings"
+
+local function CollectOn()
+    local ui = ns.GetUISettings and ns:GetUISettings()
+    return ui and ui.collectMinimap and true or false
+end
+
+local function OpenCollectorMenu()
+    if not (MenuUtil and MenuUtil.CreateContextMenu) then
+        return
+    end
+    MenuUtil.CreateContextMenu(collector, function(_, root)
+        root:CreateTitle(ns.L["MinimapCollect_Title"])
+        local any = false
+        for spec in pairs(shownSpecs) do
+            any = true
+            local onClick = spec.onClick
+            root:CreateButton(spec.title or "?", function()
+                if onClick then onClick() end
+            end)
+        end
+        if not any then
+            root:CreateButton(ns.L["MinimapCollect_Empty"], function() end)
+        end
+    end)
+end
+
+local COLLECTOR_SPEC = {
+    lines = { ns.L["MinimapCollect_Click"] },
+    iconBackground = true,
+    onClick = OpenCollectorMenu,
+    setIcon = function(icon)
+        if C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(COLLECTOR_ICON) then
+            icon:SetAtlas(COLLECTOR_ICON)
+        else
+            icon:SetTexture("Interface\\Icons\\INV_Misc_Wrench_01")
+        end
+    end,
+    getAngle = function()
+        local ui = ns.GetUISettings and ns:GetUISettings()
+        return (ui and ui.collectAngle) or 210
+    end,
+    setAngle = function(angle)
+        local ui = ns.GetUISettings and ns:GetUISettings()
+        if ui then ui.collectAngle = angle end
+    end,
+}
+COLLECTOR_SPEC.title = ns.L["MinimapCollect_Title"]
+
+local function UpdateCollector()
+    if CollectOn() then
+        if not collector and Minimap then
+            collector = CreateButton(COLLECTOR_SPEC)
+            COLLECTOR_SPEC.button = collector
+        end
+        if collector then
+            Place(collector)
+            collector:Show()
+        end
+        for spec in pairs(shownSpecs) do
+            if spec.button then spec.button:Hide() end
+        end
+    else
+        if collector then collector:Hide() end
+        for spec in pairs(shownSpecs) do
+            if not spec.button and Minimap then
+                spec.button = CreateButton(spec)
+            end
+            if spec.button then
+                Place(spec.button)
+                spec.button:Show()
+            end
+        end
+    end
+end
+
 function ns:SetMinimapButtonShown(spec, shown)
-    if shown and not spec.button and Minimap then
+    if shown then
+        shownSpecs[spec] = true
+    else
+        shownSpecs[spec] = nil
+    end
+    local collect = CollectOn()
+    if shown and not spec.button and Minimap and not collect then
         spec.button = CreateButton(spec)
     end
     if spec.button then
-        if shown then
+        if shown and not collect then
             Place(spec.button)
         end
-        spec.button:SetShown(shown and true or false)
+        spec.button:SetShown(shown and not collect and true or false)
     end
+    if collect then
+        UpdateCollector()
+    end
+end
+
+-- Toggle the collector on/off (called from the options setter after writing the saved flag).
+function ns:SetMinimapCollect()
+    UpdateCollector()
 end

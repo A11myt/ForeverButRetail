@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffMasterCraft|r
+## Notes: Crafting helper: reagent have/need counts, recipe search and a craft queue in the profession window.
+## Notes-deDE: Berufe-Helfer: Reagenzien (hast/brauchst), Rezept-Suche und eine Craft-Warteschlange im Berufe-Fenster.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+MasterCraft.lua
+MasterCraftUI.lua

@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffPriceTip|r
+## Notes: Vendor price, stack value and bag count on item tooltips like Retail.
+## Notes-deDE: Verkaufswert, Stapelwert und Taschen-Anzahl auf Gegenstands-Tooltips wie in Retail.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+PriceTip.lua

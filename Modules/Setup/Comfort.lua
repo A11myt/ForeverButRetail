@@ -5,8 +5,9 @@ local addonName, ns = ...
 local L = ns.L
 local Setup = ns:GetModule("Setup")
 
--- Bump when the list changes so every account gets the new values once.
-local CVAR_VERSION = 1
+-- Bump when the list changes and give new entries "since = <new version>": an account that already has
+-- the older list only gets the new entries once (its own changes to the older ones are kept).
+local CVAR_VERSION = 3
 
 -- Names verified in blizzard-ui (forever branch).
 local COMFORT_CVARS = {
@@ -17,6 +18,11 @@ local COMFORT_CVARS = {
     { name = "showTutorials", value = "0", label = "Setup_CVarTutorials" },
     { name = "nameplateShowEnemies", value = "1", label = "Setup_CVarNameplates" },
     { name = "instantQuestText", value = "1", label = "Setup_CVarQuestText" },
+    -- Remaining time on each buff (Blizzard_BuffFrame reads buffDurations), so long/world buffs are
+    -- easy to spot and read instead of a plain icon in the crowd.
+    { name = "buffDurations", value = "1", label = "Setup_CVarBuffDurations", since = 2 },
+    -- Countdown numbers on action-button cooldowns like Retail (Shared/ActionButton.lua, loads for camelot).
+    { name = "countdownForCooldowns", value = "1", label = "Setup_CVarCooldownNumbers", since = 3 },
 }
 
 local function GetCVarValue(name)
@@ -39,9 +45,11 @@ function Setup:ApplyComfortCVars(force)
     end
     self.db.cvarBackup = self.db.cvarBackup or {}
     local changed = {}
+    -- Forced (wizard, option turned on): everything. Version bump: only entries newer than the account.
+    local appliedVersion = (not force and self.db.cvarVersion) or 0
     for _, cvar in ipairs(COMFORT_CVARS) do
         local current = GetCVarValue(cvar.name)
-        if current ~= nil and current ~= cvar.value then
+        if (cvar.since or 1) > appliedVersion and current ~= nil and current ~= cvar.value then
             if self.db.cvarBackup[cvar.name] == nil then
                 self.db.cvarBackup[cvar.name] = current
             end

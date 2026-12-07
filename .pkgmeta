@@ -11,6 +11,7 @@ move-folders:
   ForeverButRetail/Extensions/ForeverButRetail_Merchant: ForeverButRetail_Merchant
   ForeverButRetail/Extensions/ForeverButRetail_Quests: ForeverButRetail_Quests
   ForeverButRetail/Extensions/ForeverButRetail_Reputation: ForeverButRetail_Reputation
+  ForeverButRetail/Extensions/ForeverButRetail_Statistics: ForeverButRetail_Statistics
   ForeverButRetail/Extensions/ForeverButRetail_Talents: ForeverButRetail_Talents
   ForeverButRetail/Extensions/ForeverButRetail_Tooltips: ForeverButRetail_Tooltips
   ForeverButRetail/Extensions/ForeverButRetail_Trainer: ForeverButRetail_Trainer
@@ -26,4 +27,5 @@ ignore:
   - URLAUB.md
   - Extensions/ForeverButRetail_Journal/AGENTS.md
   - .gitattributes
+  - .github
   - .luacheckrc

@@ -140,7 +140,7 @@ foreach ($key in $enKeys.Keys) {
 
 # TOC entries must point to existing files.
 Get-ChildItem -Path $root -Recurse -Filter *.toc -File |
-    Where-Object { $_.FullName -notmatch '\\(blizzard-ui|\.git)\\' } | ForEach-Object {
+    Where-Object { $_.FullName -notmatch '\\(blizzard-ui|tools|\.git)\\' } | ForEach-Object {
         $toc = $_
         Get-Content -LiteralPath $toc.FullName | ForEach-Object {
             $entry = $_.Trim()
@@ -151,6 +151,17 @@ Get-ChildItem -Path $root -Recurse -Filter *.toc -File |
             }
         }
     }
+
+# Lua syntax (tools/lua-syntax.js, needs node; skipped with a hint when node is missing).
+# Catches e.g. a straight quote closing a German string too early ("„Aktual." drücken").
+if (Get-Command node -ErrorAction SilentlyContinue) {
+    $syntaxOut = & node (Join-Path $PSScriptRoot 'lua-syntax.js') @($luaFiles | Where-Object { $_.Extension -eq '.lua' } | ForEach-Object { $_.FullName })
+    foreach ($s in $syntaxOut) {
+        if ($s) { $errors.Add("Syntax: " + $s.Replace("$root\", '')) }
+    }
+} else {
+    $warnings.Add("node fehlt: Lua-Syntaxprüfung übersprungen")
+}
 
 foreach ($e in $errors) { Write-Host "FEHLER  $e" -ForegroundColor Red }
 if (-not $Quiet) { foreach ($w in $warnings) { Write-Host "Hinweis $w" -ForegroundColor Yellow } }

@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffChat|r
+## Notes: Chat comfort like Retail: class-coloured names, timestamps and clickable URLs.
+## Notes-deDE: Chat-Komfort wie in Retail: Namen in Klassenfarbe, Zeitstempel und anklickbare Links.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+Chat.lua

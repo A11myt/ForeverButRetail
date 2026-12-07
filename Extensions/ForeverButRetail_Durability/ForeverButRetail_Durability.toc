@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffDurability|r
+## Notes: Durability warning like Retail: warns before your gear breaks and reminds you to repair.
+## Notes-deDE: Haltbarkeitswarnung wie in Retail: warnt, bevor die Ausrüstung kaputtgeht, und erinnert ans Reparieren.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+Durability.lua

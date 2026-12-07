@@ -47,7 +47,7 @@ local header
 -- Atlas swaps ------------------------------------------------------------------------------------
 
 local function HasClientAtlas(name)
-    return C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(name) ~= nil
+    return name and C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(name) ~= nil
 end
 
 local function SetAtlasQuietly(texture, name)

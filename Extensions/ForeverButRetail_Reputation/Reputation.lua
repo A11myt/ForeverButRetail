@@ -35,20 +35,44 @@ local function IsMaxed(data)
     if C_Reputation.IsMajorFaction and C_Reputation.IsMajorFaction(data.factionID) then
         return false
     end
-    return data.reaction >= MAX_REACTION and data.currentStanding >= data.nextReactionThreshold
+    -- An exalted/capped faction can report nextReactionThreshold as nil; treat that as maxed.
+    return data.reaction >= MAX_REACTION and (data.currentStanding or 0) >= (data.nextReactionThreshold or 0)
 end
 
 -- TODO(verify): FACTION_STANDING_CHANGED fires for every gain in Forever (documented payload:
 -- factionID, updatedStanding).
+-- Last known standing per faction, so a LOSS (e.g. killing Bloodsail pirates) does not switch the bar.
+-- Primed from the reputation list on enable; unknown factions count as a gain on their first change.
+local lastStanding = {}
+
+local function PrimeStandings()
+    if not (C_Reputation.GetNumFactions and C_Reputation.GetFactionDataByIndex) then
+        return
+    end
+    for i = 1, C_Reputation.GetNumFactions() or 0 do
+        local data = C_Reputation.GetFactionDataByIndex(i)
+        if data and data.factionID and data.currentStanding then
+            lastStanding[data.factionID] = data.currentStanding
+        end
+    end
+end
+
 local function OnStandingChanged(_, _, factionID)
     local db = Reputation.db
     if not (db.autoWatch and type(factionID) == "number" and factionID > 0) then
         return
     end
+    local data = C_Reputation.GetFactionDataByID and C_Reputation.GetFactionDataByID(factionID)
+    local before = lastStanding[factionID]
+    if data and data.currentStanding then
+        lastStanding[factionID] = data.currentStanding
+        if before and data.currentStanding < before then
+            return -- reputation lost: keep the current bar
+        end
+    end
     if factionID == GetWatchedID() then
         return
     end
-    local data = C_Reputation.GetFactionDataByID and C_Reputation.GetFactionDataByID(factionID)
     -- Headers (e.g. "Alliance") and hidden factions have no bar of their own.
     if not data or data.name == "" or (data.isHeader and not data.isHeaderWithRep) then
         return
@@ -67,5 +91,6 @@ function Reputation:OnEnable()
     if not (C_Reputation and C_Reputation.SetWatchedFactionByID) then
         return
     end
+    ns:SafeCall(PrimeStandings)
     ns:RegisterEvent("FACTION_STANDING_CHANGED", self, OnStandingChanged)
 end
