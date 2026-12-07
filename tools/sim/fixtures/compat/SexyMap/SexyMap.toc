@@ -1,0 +1,6 @@
+## Interface: 16001
+## Title: SexyMap (simulator dummy, never shipped)
+## Version: 0
+# Re-anchors the minimap header buttons after login like a minimap add-on does (scenario 17_minimap_bags_windows).
+
+Buttons.lua

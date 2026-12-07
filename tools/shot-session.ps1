@@ -13,12 +13,19 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
 if (-not $OutDir) { $OutDir = Join-Path $root "docs\screenshots" }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+# Absolute path: screenshot.ps1 saves via .NET, which does not follow the PowerShell location.
+$OutDir = (Resolve-Path $OutDir).Path
 
 $shots = Get-Content (Join-Path $PSScriptRoot "shotlist.tsv") -Encoding UTF8 |
     Where-Object { $_ -and -not $_.StartsWith("#") } |
     ForEach-Object { $c = $_ -split "`t"; [pscustomobject]@{ File = $c[0]; Motif = $c[1]; Setup = $c[2] } }
-$Only = @($Only | ForEach-Object { $_ -split "," } | Where-Object { $_ })  # pwsh -File passes "02,04" as one string
-if ($Only.Count -gt 0) { $shots = $shots | Where-Object { $Only -contains $_.File.Substring(0, 2) } }
+# pwsh -File passes "02,04" as one string; "8" means "08".
+$Only = @($Only | ForEach-Object { $_ -split "," } | ForEach-Object { $_.Trim() } | Where-Object { $_ } |
+    ForEach-Object { $_.PadLeft(2, "0") })
+if ($Only.Count -gt 0) {
+    $shots = @($shots | Where-Object { $Only -contains $_.File.Substring(0, 2) })
+    if ($shots.Count -eq 0) { throw "No motif matches -Only $($Only -join ',') (see tools\shotlist.tsv)." }
+}
 
 function Invoke-Capture([string]$name) {
     $out = Join-Path $OutDir $name

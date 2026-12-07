@@ -1,0 +1,4 @@
+## Interface: 16001
+## Title: BasicMinimap (simulator dummy, never shipped)
+## Version: 0
+# Empty on purpose: only "is loaded" matters for ns:GetConflict (Core/Compat.lua).

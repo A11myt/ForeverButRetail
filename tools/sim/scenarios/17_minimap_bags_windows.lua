@@ -2,7 +2,8 @@
 -- the minimap header buttons (and back on hover, when Blizzard re-sets them), Retail arrangement of the
 -- header (zone, calendar, mail, addon button) with Edit Mode's "header underneath", waiting for the end of
 -- a fight, bag and window art on show, load-on-demand windows, switching off/on without stacking hooks,
--- and stepping back for other UI add-ons (ElvUI, Bagnon; runs with dummies in run.sh).
+-- and stepping back for other UI add-ons (ElvUI, Bagnon, SexyMap/BasicMinimap; runs with dummies in run.sh;
+-- the SexyMap dummy places the header buttons itself, and those anchors must survive every re-apply).
 
 local function FindOption(module, key)
     for _, option in ipairs(module.options or {}) do
@@ -139,12 +140,68 @@ local function MinimapHooks(env, textures)
     return snapshot
 end
 
+-- Header buttons a minimap add-on places itself (the SexyMap dummy does so after login); the indicator
+-- is left out because Blizzard's own MiniMapIndicatorFrame_UpdatePosition re-anchors it.
+local function OwnedSnapshot(env)
+    local snapshot = {}
+    for key, frame in pairs(LayoutFrames(env)) do
+        if key ~= "indicator" then
+            snapshot[key] = Points(frame) .. (" %dx%d"):format(frame:GetWidth(), frame:GetHeight())
+        end
+    end
+    return snapshot
+end
+
 local function CheckMinimapSteppedBack(t)
-    local env = t.env
+    local ns, env = t.ns, t.env
+    local Frames = t:Module("Frames")
+    local conflict = tostring(ns:GetConflict("minimap"))
     t:Check(#SwapTextures(env) == 0 or not SwapTextures(env)[1].comfySwapped,
-        "Minimap trotz Konflikt umgestaltet (" .. tostring(t.ns:GetConflict("minimap")) .. ")")
+        "Minimap trotz Konflikt umgestaltet (" .. conflict .. ")")
     t:Check(not IsArranged(env), "Minimap-Kopfleiste trotz Konflikt in Retail-Anordnung")
     t:Check(env.MinimapCompassTexture.comfyRetailAtlas == nil, "Minimap-Ring trotz Konflikt mit Retail-Grafik")
+
+    -- Everything that would re-arrange without the conflict: the other add-on's anchors must survive it.
+    -- With the SexyMap dummy they are known (fixtures/compat/SexyMap/Buttons.lua), otherwise Blizzard's.
+    local owned = OwnedSnapshot(env)
+    if t:Loaded("SexyMap") then
+        local minimap = tostring(env.Minimap)
+        owned = {
+            zone = ("TOP>%s.TOP(0,18) 140x14"):format(minimap),
+            calendar = ("TOPRIGHT>%s.TOPRIGHT(6,6) 24x24"):format(minimap),
+            compartment = ("BOTTOMRIGHT>%s.BOTTOMRIGHT(4,-4) 20x20"):format(minimap),
+        }
+    end
+    local function Keep(label)
+        local now = OwnedSnapshot(env)
+        for key, value in pairs(owned) do
+            t:Check(now[key] == value, ("%s (%s): %s verschoben auf %s statt %s"):format(label, conflict, key,
+                now[key], value))
+        end
+    end
+    Keep("nach dem Login")
+    if env.MiniMapIndicatorFrame_UpdatePosition then
+        env.MiniMapIndicatorFrame_UpdatePosition()
+        t:Advance(0.1)
+        Keep("MiniMapIndicatorFrame_UpdatePosition")
+    end
+    Set(t, Frames, "minimapButtons", false)
+    Set(t, Frames, "minimapButtons", true)
+    Keep("minimapButtons aus/an")
+    Set(t, Frames, "minimap", false)
+    Set(t, Frames, "minimap", true)
+    Keep("minimap aus/an")
+    ns:SetModuleEnabled("Frames", false)
+    t:Advance(0.1)
+    ns:SetModuleEnabled("Frames", true)
+    t:Advance(0.1)
+    Keep("Frames aus/an")
+    t:Combat(true)
+    Set(t, Frames, "minimapButtons", false)
+    Set(t, Frames, "minimapButtons", true)
+    t:Combat(false)
+    t:Advance(0.5)
+    Keep("nach dem Kampf")
 end
 
 local function CheckMinimap(t)
