@@ -9,7 +9,7 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 
 | Bereich | Fortschritt | ✓ | ~ | Punkte |
 |---|---|---|---|---|
-| 0. Grundlagen | `██████████████▓▓▓▓▓▓` | 14 | 6 | 14/20 |
+| 0. Grundlagen | `█████████████▓▓▓▓▓▓▓` | 14 | 7 | 14/21 |
 | 1. Core | `███████████▓▓▓▓▓▓▓▓░` | 8 | 6 | 8/15 |
 | 2. LevelUp | `██████████▓▓▓▓▓▓▓▓░░` | 4 | 3 | 4/8 |
 | 3. Bars | `█████████▓▓▓▓▓▓▓▓▓░░` | 10 | 10 | 10/22 |
@@ -32,7 +32,7 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 | 18. AutoQuest | `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░` | 0 | 3 | 0/4 |
 | 19. Gruppensuche | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 2 | 4 | 2/6 |
 | 20. Simulator (Linux) | `████████████████████` | 18 | 0 | 18/18 |
-| **Gesamt** | `████████▓▓▓▓▓▓▓▓▓▓░░` | **79** | **94** | **79/195 (41 %)** – mit ungetestetem Code 173/195 (89 %) |
+| **Gesamt** | `████████▓▓▓▓▓▓▓▓▓▓░░` | **79** | **95** | **79/196 (40 %)** – mit ungetestetem Code 174/196 (89 %) |
 
 Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Export). Bars mit Original-Retail-Grafik ingame bestätigt (Buttons, Mikromenü, XP-Leiste)
 
@@ -62,6 +62,7 @@ Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Exp
 - [x] Lint prüft Lua-Syntax (`tools/lua-syntax.js`, node): fing den kaputten LFG-Locale-String und einen eigenen Tippfehler, 2026-11-28
 - [~] **Gesamt-Review 2026-11-28** (BugGrabber + 3 Review-Agenten), behoben: LFG-Locales Syntaxfehler (Erweiterung lud nicht), LFG Suche/`/who` aus Timer blockiert → nur per Klick, Zone aus `areaName`, native Filterleiste nur noch ausgrauen (kein Eingriff in Blizzards Tabellen), Enter-Doppelsuche, Rollen-Sync; Questie-Tracker im Kampf nicht verschieben (TrackerAvoid); Chat Klassenfarbe/Zeitstempel über Blizzard-CVars (Spieler-Links waren kaputt), URL-Link-Handler; Waypoint-Pfeil erschien nie (OnUpdate auf verstecktem Frame) + Richtung gespiegelt + UI-Skalierung; RareScan Zeitangabe, Secret-Guards, Vignetten-Spam; GearAdvisor Zweihänder/Schild/Beidhändig, Questlog-Pfeile, ItemDB-Version statt DB-Vollzählung, Endlos-Refresh bei unauflösbaren Items, AH-Scan doppelt; Statistics Options-Knopf-Fehler + deutsche Beute-Muster; MapUtilities Koordinatenleiste verschwand dauerhaft; FlightTimer Verlassen-Knopf nur auf Taxi verschieben (Edit-Mode); Durability doppelte Reparatur-Meldung; Reputation nur bei Rufgewinn; AutoQuest Gossip/trivial; SkillPlan `C_SpellBook.IsSpellKnown` + Level-Up-Hinweis; XPView EP nach Level-Up
 
+- [~] **Verify nach dem Sync (#16) wieder grün** (2026-12-07): Lint, Simulator und Paketprüfung waren rot. Behoben: GearAdvisor fand keine Ausrüstungsplätze (globales `GetInventorySlotInfo` fehlt in Forever → `C_PaperDollInfo`), Geldbeträge in Statistics/PriceTip/Durability ohne Münzen (`GetCoinTextureString` fehlt → `GetMoneyString`), MapMarkers-Knopf „Liste öffnen“ in den Optionen warf einen Fehler, GearAdvisor schrieb das Global `_` (Taint), XPView Höchststufe, Talent-Planer nutzte nach Änderungen einen veralteten Baum-Scan, 18 Optionen ohne Hilfetext, 14 Erweiterungen fehlten in `.pkgmeta` (nicht im Release-Zip)
 
 ## 1. Core
 

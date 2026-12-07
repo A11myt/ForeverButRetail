@@ -517,6 +517,8 @@ local specCache = {}
 
 function Talents:InvalidateSpec()
     specCache.time = nil
+    -- Spec or tree changed: the same-frame tree scan (ScanTree) is stale as well.
+    self._treeCache, self._treeCacheFrame = nil, nil
 end
 
 -- Cached for a second: the Trainer extension asks once per trainer row.

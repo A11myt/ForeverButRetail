@@ -30,16 +30,16 @@ local XPView = ns:RegisterModule("XPView", {
         { key = "show", label = "XPView_OptShow", tooltip = "XPView_OptShowTip" },
         { key = "minimapButton", label = "XPView_OptMinimap", tooltip = "XPView_OptMinimapTip" },
         { type = "header", label = "XPView_HeaderLines" },
-        { key = "lineRate", label = "XPView_OptLineRate" },
-        { key = "lineTime", label = "XPView_OptLineTime" },
-        { key = "lineLeft", label = "XPView_OptLineLeft" },
-        { key = "linePercent", label = "XPView_OptLinePercent", parent = "lineLeft",
+        { key = "lineRate", label = "XPView_OptLineRate", tooltip = "XPView_OptLineRateTip" },
+        { key = "lineTime", label = "XPView_OptLineTime", tooltip = "XPView_OptLineTimeTip" },
+        { key = "lineLeft", label = "XPView_OptLineLeft", tooltip = "XPView_OptLineLeftTip" },
+        { key = "linePercent", label = "XPView_OptLinePercent", tooltip = "XPView_OptLinePercentTip", parent = "lineLeft",
             disabled = function(m) return not m.db.lineLeft end },
         { key = "lineKills", label = "XPView_OptLineKills", tooltip = "XPView_OptLineKillsTip" },
         { type = "header", label = "XPView_HeaderData" },
         { type = "button", label = "XPView_BtnReset", tooltip = "XPView_BtnResetTip",
             func = function(m) m:ResetSession() end },
-        { type = "button", label = "XPView_BtnResetPos",
+        { type = "button", label = "XPView_BtnResetPos", tooltip = "XPView_BtnResetPosTip",
             func = function(m) m:ResetPosition() end },
     },
 })
@@ -55,10 +55,8 @@ local UPDATE_INTERVAL = 1 -- only refreshes the elapsed-time derived values; eve
 local session
 
 local function MaxLevel()
-    if GetMaxPlayerLevel then
-        return GetMaxPlayerLevel()
-    end
-    return MAX_PLAYER_LEVEL or 60
+    -- MAX_PLAYER_LEVEL only exists in the Classic/Cata constants, which camelot does not load.
+    return (GetMaxPlayerLevel and GetMaxPlayerLevel()) or 60
 end
 
 local function IsMaxLevel()

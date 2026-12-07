@@ -9,7 +9,6 @@ local ns = ForeverButRetail
 -- Default is cautious (user choice 2026-11-22): accept on, turn-in and gossip off until opted in.
 -- Holding Shift pauses everything so NPCs can be used normally.
 
-local L = ns.L
 
 local AutoQuest = ns:RegisterModule("AutoQuest", {
     defaults = {

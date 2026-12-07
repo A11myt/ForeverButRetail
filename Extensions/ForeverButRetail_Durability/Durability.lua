@@ -24,7 +24,7 @@ local Durability = ns:RegisterModule("Durability", {
     options = {
         { type = "header", label = "Durability_HeaderWarn" },
         { key = "warn", label = "Durability_OptWarn", tooltip = "Durability_OptWarnTip" },
-        { key = "sound", label = "Durability_OptSound", parent = "warn" },
+        { key = "sound", label = "Durability_OptSound", tooltip = "Durability_OptSoundTip", parent = "warn" },
         { type = "slider", key = "threshold", label = "Durability_OptThreshold", tooltip = "Durability_OptThresholdTip",
             min = 5, max = 50, step = 5, format = "Durability_SliderPercent", parent = "warn" },
         { key = "repairReminder", label = "Durability_OptRepairReminder", tooltip = "Durability_OptRepairReminderTip" },
@@ -202,7 +202,7 @@ local function OnMerchantShow()
     if not (canRepair and cost and cost > 0) then
         return
     end
-    local money = (GetCoinTextureString and GetCoinTextureString(cost)) or tostring(cost)
+    local money = (GetMoneyString and GetMoneyString(cost, true)) or tostring(cost)
     ns:Print(L["Durability_RepairReminder"], money, currentPercent)
 end
 

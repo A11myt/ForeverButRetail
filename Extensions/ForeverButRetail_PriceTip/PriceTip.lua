@@ -18,9 +18,9 @@ local PriceTip = ns:RegisterModule("PriceTip", {
     },
     options = {
         { type = "header", label = "PriceTip_Header" },
-        { key = "showSell", label = "PriceTip_OptSell" },
-        { key = "showStack", label = "PriceTip_OptStack" },
-        { key = "showBags", label = "PriceTip_OptBags" },
+        { key = "showSell", label = "PriceTip_OptSell", tooltip = "PriceTip_OptSellTip" },
+        { key = "showStack", label = "PriceTip_OptStack", tooltip = "PriceTip_OptStackTip" },
+        { key = "showBags", label = "PriceTip_OptBags", tooltip = "PriceTip_OptBagsTip" },
     },
 })
 
@@ -33,10 +33,11 @@ local function Plain(value)
     return value
 end
 
--- Coin string: Blizzard's GetCoinTextureString (with the coin icons) if available, else g/s/c text.
+-- Coin string with the coin icons: Blizzard's GetMoneyString (SharedXML; Forever has no global
+-- GetCoinTextureString), else g/s/c text.
 local function Money(copper)
-    if GetCoinTextureString then
-        return GetCoinTextureString(copper)
+    if GetMoneyString then
+        return GetMoneyString(copper, true)
     end
     local gold = math.floor(copper / 10000)
     local silver = math.floor((copper % 10000) / 100)

@@ -195,11 +195,11 @@ function RareScan:ScanVignettes()
 end
 
 function RareScan:OnEnable()
-    ns:RegisterEvent("NAME_PLATE_UNIT_ADDED", self, function(self, _, unit) self:CheckUnit(unit) end)
-    ns:RegisterEvent("UPDATE_MOUSEOVER_UNIT", self, function(self) self:CheckUnit("mouseover") end)
-    ns:RegisterEvent("PLAYER_TARGET_CHANGED", self, function(self) self:CheckUnit("target") end)
+    ns:RegisterEvent("NAME_PLATE_UNIT_ADDED", self, function(rs, _, unit) rs:CheckUnit(unit) end)
+    ns:RegisterEvent("UPDATE_MOUSEOVER_UNIT", self, function(rs) rs:CheckUnit("mouseover") end)
+    ns:RegisterEvent("PLAYER_TARGET_CHANGED", self, function(rs) rs:CheckUnit("target") end)
     if C_VignetteInfo and C_VignetteInfo.GetVignettes then
-        ns:RegisterEvent("VIGNETTES_UPDATED", self, function(self) self:ScanVignettes() end)
+        ns:RegisterEvent("VIGNETTES_UPDATED", self, function(rs) rs:ScanVignettes() end)
     end
     self:UpdateMinimapButton()
     self:UpdateMapPins()

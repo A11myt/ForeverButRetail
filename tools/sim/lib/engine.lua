@@ -21,7 +21,8 @@ function Engine.New(root, options, report)
         api = dofile(root .. "/tools/sim/data/api.lua"),
         fx = dofile(options.framexml),
         sources = {},       -- chunk name -> addon name
-        calls = {},         -- "Name" -> list of argument lists (stub/mocks protocol)
+        calls = {},         -- "Name" -> list of argument lists (stub/mocks protocol, first 200 kept)
+        callCounts = {},    -- "Name" -> number of calls (not capped)
         onUpdate = {},       -- strong: the client never frees frames, so OnUpdate handlers keep running
         playingAnimations = setmetatable({}, { __mode = "k" }),
         subscriptions = {}, -- event -> ordered list of { frame, units }
@@ -93,10 +94,11 @@ function Engine:RecordCall(name, ...)
     if #list < 200 then
         list[#list + 1] = { ... }
     end
+    self.callCounts[name] = (self.callCounts[name] or 0) + 1
 end
 
 function Engine:CallCount(name)
-    return self.calls[name] and #self.calls[name] or 0
+    return self.callCounts[name] or 0
 end
 
 -- Default return values -----------------------------------------------------------------------------------

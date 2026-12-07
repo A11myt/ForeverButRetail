@@ -12,7 +12,7 @@ local L = ns.L
 local GearAdvisor = ns:GetModule("GearAdvisor")
 
 -- Forever has no global GetItemInfo (moved to C_Item.GetItemInfo); alias so all calls just work.
-local GetItemInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+local GetItemInfo = C_Item and C_Item.GetItemInfo -- the global GetItemInfo is gone in Forever
 
 local WIDTH, HEIGHT = 690, 512
 local LEFT_W = 200
@@ -122,7 +122,8 @@ local function ItemDungeon(itemID)
 end
 
 local function SlotID(name)
-    return GetInventorySlotInfo and (GetInventorySlotInfo(name))
+    -- Forever has no global GetInventorySlotInfo any more (Blizzard code uses C_PaperDollInfo).
+    return C_PaperDollInfo and C_PaperDollInfo.GetInventorySlotInfo and (C_PaperDollInfo.GetInventorySlotInfo(name))
 end
 
 local function PrettySpec(key)
@@ -265,17 +266,18 @@ local function BuildEntries(slot)
         -- Couple curated targets to real items: prefer a verified ID on the entry, else resolve by name
         -- (works once we've seen the item). A real ID turns the target into an icon+score entry.
         local id = e.itemID or GearAdvisor:ResolveItemByName(nm)
-        if id and addedIDs[id] then
-            -- already shown above as a discovered candidate; skip the duplicate
-        elseif id then
-            addedIDs[id] = true
-            local score = GearAdvisor:Score("item:" .. id)
-            push(e.source, { type = "item", itemID = id, name = nm, score = score,
-                diff = (isMe and score) and (score - eqScore) or nil,
-                where = e.where and LocalText(e.where), source = e.source })
-        else
-            push(e.source, { type = "item", name = nm, where = e.where and LocalText(e.where),
-                isHand = true, source = e.source })
+        -- An id already in addedIDs was shown above as a discovered candidate: skip the duplicate.
+        if not (id and addedIDs[id]) then
+            if id then
+                addedIDs[id] = true
+                local score = GearAdvisor:Score("item:" .. id)
+                push(e.source, { type = "item", itemID = id, name = nm, score = score,
+                    diff = (isMe and score) and (score - eqScore) or nil,
+                    where = e.where and LocalText(e.where), source = e.source })
+            else
+                push(e.source, { type = "item", name = nm, where = e.where and LocalText(e.where),
+                    isHand = true, source = e.source })
+            end
         end
     end
 
@@ -460,7 +462,7 @@ local function CreateWindow()
 
     -- Left column: one row per slot.
     frame.slotRows = {}
-    for i, slot in ipairs(SLOTS) do
+    for i in ipairs(SLOTS) do
         local row = CreateFrame("Button", nil, frame)
         row:SetSize(LEFT_W, SLOT_H)
         row:SetPoint("TOPLEFT", 14, -58 - (i - 1) * SLOT_H)
@@ -639,7 +641,8 @@ local function RefreshRight()
     window.rightOffset = math.min(window.rightOffset or 0, maxOffset)
     window.rightMax = maxOffset
     local offset = window.rightOffset
-    local slotTex = slot and select(2, GetInventorySlotInfo(slot.name)) -- slot silhouette, for hand targets
+    local slotTex = slot and C_PaperDollInfo and C_PaperDollInfo.GetInventorySlotInfo
+        and select(2, C_PaperDollInfo.GetInventorySlotInfo(slot.name)) -- slot silhouette, for hand targets
     for i = 1, RIGHT_ROWS do
         local row = window.rightRows[i]
         local e = entries[i + offset]

@@ -19,6 +19,7 @@ L["MasterCraft_OptMinimapTip"] = "Shows a round button at the minimap edge that 
 L["MasterCraft_MinimapClick"] = "Click: open MasterCraft"
 L["MasterCraft_Progress"] = "%d / %d"
 L["MasterCraft_BtnOpen"] = "Open crafting panel"
+L["MasterCraft_BtnOpenTip"] = "Opens the crafting helper next to the profession window (recipe search, reagents, queue)."
 
 L["MasterCraft_Title"] = "MasterCraft"
 L["MasterCraft_Button"] = "MasterCraft"
@@ -59,6 +60,7 @@ if GetLocale() == "deDE" then
     L["MasterCraft_MinimapClick"] = "Klick: MasterCraft öffnen"
     L["MasterCraft_Progress"] = "%d / %d"
     L["MasterCraft_BtnOpen"] = "Craft-Panel öffnen"
+    L["MasterCraft_BtnOpenTip"] = "Öffnet den Berufe-Helfer neben dem Berufefenster (Rezeptsuche, Reagenzien, Warteschlange)."
 
     L["MasterCraft_Title"] = "MasterCraft"
     L["MasterCraft_Button"] = "MasterCraft"

@@ -11,7 +11,7 @@ local ns = ForeverButRetail
 local L = ns.L
 
 -- Forever has no global GetItemInfo (moved to C_Item.GetItemInfo); alias so all calls just work.
-local GetItemInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+local GetItemInfo = C_Item and C_Item.GetItemInfo -- the global GetItemInfo is gone in Forever
 
 local GearAdvisor = ns:RegisterModule("GearAdvisor", {
     defaults = {
@@ -28,7 +28,7 @@ local GearAdvisor = ns:RegisterModule("GearAdvisor", {
     },
     options = {
         { type = "header", label = "GearAdvisor_HeaderGeneral" },
-        { type = "button", label = "GearAdvisor_BtnOpen", func = function(m) m:ToggleView() end },
+        { type = "button", label = "GearAdvisor_BtnOpen", tooltip = "GearAdvisor_BtnOpenTip", func = function(m) m:ToggleView() end },
         { key = "openWithCharacter", label = "GearAdvisor_OptWithChar", tooltip = "GearAdvisor_OptWithCharTip" },
         { key = "bags", label = "GearAdvisor_OptBags", tooltip = "GearAdvisor_OptBagsTip" },
         { key = "tooltip", label = "GearAdvisor_OptTooltip", tooltip = "GearAdvisor_OptTooltipTip" },
@@ -77,7 +77,8 @@ local function SlotIDs(equipLoc)
     for _, name in ipairs(names) do
         local id = slotIDCache[name]
         if id == nil then
-            id = (GetInventorySlotInfo and GetInventorySlotInfo(name)) or false
+            id = (C_PaperDollInfo and C_PaperDollInfo.GetInventorySlotInfo
+                and C_PaperDollInfo.GetInventorySlotInfo(name)) or false
             slotIDCache[name] = id
         end
         if id then
@@ -148,7 +149,7 @@ end
 function GearAdvisor:GetEvalContext()
     local class, spec = self.evalClass, self.evalSpec
     if not class then
-        _, class = UnitClass("player")
+        class = select(2, UnitClass("player"))
         spec = self:GetPlayerSpec()
     end
     local level = self.evalLevel or (UnitLevel and UnitLevel("player")) or 60
@@ -880,7 +881,7 @@ function GearAdvisor:EquipBestFromBags()
 end
 
 local refreshPending
-local function OnGearChanged(self, event, itemID, success)
+local function OnGearChanged(self, event, _itemID, success)
     -- An item the server could not resolve would otherwise re-trigger refreshes forever.
     if event == "GET_ITEM_INFO_RECEIVED" and success == false then
         return

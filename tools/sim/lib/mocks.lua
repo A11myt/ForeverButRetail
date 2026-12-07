@@ -250,6 +250,10 @@ return function(Sim)
         local result = text:reverse():gsub("(%d%d%d)", "%1,"):reverse()
         return (result:gsub("^,", ""))
     end
+    -- Blizzard Lua/C helpers whose real return value the add-ons rely on (stubs would return nil).
+    function G.FauxScrollFrame_GetOffset(frame) return frame and frame.offset or 0 end
+    function G.GetNumQuestChoices() return 0 end
+    function G.GetNumQuestRewards() return 0 end
     function G.GetCVar(name) return env.C_CVar.GetCVar(name) end
     function G.GetCVarBool(name) return env.C_CVar.GetCVarBool(name) end
     function G.SetCVar(name, value) return env.C_CVar.SetCVar(name, value) end

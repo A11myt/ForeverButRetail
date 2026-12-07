@@ -9,4 +9,15 @@ return {
     EJ_GetCurrentTier = "SelfTest: Encounter Journal probe",
     EJ_SelectTier = "SelfTest: Encounter Journal probe",
     GetLootSourceInfo = "Journal: TODO(verify) probe of a Retail API, guarded with if GetLootSourceInfo",
+    -- C functions without API documentation that Forever's own Blizzard UI calls (so they exist); all guarded.
+    ["C_LFGList.GetAvailableCategories"] = "LFG/SelfTest: called by Blizzard_GroupFinder_VanillaStyle (loads for camelot)",
+    ["C_LFGList.GetAvailableActivities"] = "LFG: called by Blizzard_GroupFinder_VanillaStyle (loads for camelot)",
+    ["C_LFGList.RequestAvailableActivities"] = "LFG: called by Blizzard_GroupFinder_VanillaStyle (loads for camelot)",
+    ["C_LFGList.GetSearchResultMemberCounts"] = "LFG: called by Blizzard_GroupFinder_VanillaStyle (loads for camelot)",
+    ["C_TradeSkillUI.GetFilteredRecipeIDs"] = "MasterCraft: called by Blizzard_ProfessionsTemplates",
+    -- TODO(verify) probes: only Retail code (Mainline) or GlobalStrings know them; guarded.
+    ["C_LFGList.GetAvailableLanguageSearchFilter"] = "LFG: Mainline LFGList only, guarded (empty list without it)",
+    INSTANCE_RESET_SUCCESS = "InstanceLimit: GlobalStrings text (not in wow-ui-source), guarded with if",
+    IsSpellKnown = "SkillPlan: deprecation fallback, only after C_SpellBook.IsSpellKnown, guarded",
+    IsPlayerSpell = "SkillPlan: deprecation fallback, guarded",
 }

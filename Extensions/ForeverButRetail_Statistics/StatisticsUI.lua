@@ -19,8 +19,9 @@ local function FormatValue(stat, value)
         return Statistics:FormatDuration(value)
     end
     if stat.kind == "money" or stat.money then
-        if GetCoinTextureString then
-            return GetCoinTextureString(value or 0)
+        -- Forever has no global GetCoinTextureString; GetMoneyString (SharedXML) draws the same coins.
+        if GetMoneyString then
+            return GetMoneyString(value or 0, true)
         end
         return tostring(math.floor((value or 0) / 10000)) .. "g"
     end

@@ -222,7 +222,7 @@ local function DescribeStatistics()
     local hasStat = type(GetStatistic) == "function"
     local cats = hasList and GetStatisticsCategoryList() or nil
     -- 98 = "Quest rewards obtained" money in Retail; just a probe to see if any value comes back.
-    local sample = hasStat and pcall(GetStatistic, 98) and tostring(GetStatistic(98)) or "n/a"
+    local sample = hasStat and pcall(GetStatistic, 98) and tostring((GetStatistic(98))) or "n/a"
     return ("load=%s catList=%s getStat=%s numCats=%s sample98=%s"):format(loadResult, tostring(hasList),
         tostring(hasStat), cats and tostring(#cats) or "nil", sample)
 end

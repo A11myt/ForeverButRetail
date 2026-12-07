@@ -6,7 +6,7 @@ local addonName, ns = ...
 -- across all characters are collected – no scraping, no copied data. Entries use short keys to stay small:
 --   itemDB[itemID] = { n=name, i=icon, q=quality, il=itemLevel, loc=equipLoc, ml=minLevel, s=source, z=zone }
 
-local GetItemInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+local GetItemInfo = C_Item and C_Item.GetItemInfo -- the global GetItemInfo is gone in Forever
 
 local db
 local pending = {} -- itemIDs whose name/quality/ilvl are not cached yet (resolved on GET_ITEM_INFO_RECEIVED)
