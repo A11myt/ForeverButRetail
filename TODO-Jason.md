@@ -38,6 +38,11 @@ oder die nur ingame gehen. Ingame-Fragen im Detail: [docs/questions.md](docs/que
 - [ ] **Profile / Import-Export** der Einstellungen (release.md 11, ROADMAP „Danach“): als nächstes Vorhaben
       freigeben? „Alles zurücksetzen“ ist inzwischen umgesetzt (setzt nur Einstellungen zurück, keine Daten).
 
+- [ ] **PowerShell auf der claude-box?** Die `.ps1`-Werkzeuge (`lint.ps1`, `shot-session.ps1`, `deploy.ps1` …) kann ich auf
+      Linux nicht einmal auf Syntaxfehler prüfen. Ohne sudo ginge `dotnet tool install --global PowerShell` (.NET 10 ist
+      da) – das wollte ich nicht ungefragt installieren (2026-12-07). Freigeben? Dann ergänze ich in `tools/sim/lint.sh`
+      einen Parser-Check aller `.ps1` (ohne sie auszuführen).
+
 ## Accounts / Veröffentlichung (nur du)
 
 - [ ] CurseForge- und Wago-Projekt anlegen, IDs in die TOCs (`X-Curse-Project-ID`, `X-Wago-ID`) – erst nach Testsession 1.
