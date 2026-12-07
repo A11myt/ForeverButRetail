@@ -45,6 +45,9 @@ done
 COMPAT=$SIM/fixtures/compat
 sim --label "Mit ElvUI (Attrappe)" --extra $COMPAT/ElvUI
 sim --label "Mit Bartender4 + Bagnon + TipTac (Attrappen)" --extra $COMPAT/Bartender4 --extra $COMPAT/Bagnon --extra $COMPAT/TipTac
+# Minimap add-ons: SexyMap's dummy re-anchors the header buttons after login, none of our hooks may undo that.
+sim --label "Mit SexyMap (Attrappe)" --extra $COMPAT/SexyMap
+sim --label "Mit BasicMinimap (Attrappe)" --extra $COMPAT/BasicMinimap
 # Popular add-ons that take over nothing we style (no part steps back); the Questie dummy also has its
 # tracker frame, which TrackerAvoid must move clear of the right bars (scenario 01c_tracker).
 sim --label "Mit Questie + Details! + WeakAuras (Attrappen)" --extra $COMPAT/Questie --extra $COMPAT/Details \

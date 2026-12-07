@@ -25,6 +25,10 @@ local function Expected(t)
     Take("Bartender4", "actionBars", "hud")
     Take("Bagnon", "bags")
     Take("TipTac", "tooltips")
+    Take("SexyMap", "minimap")
+    if not expected.minimap then
+        Take("BasicMinimap", "minimap")
+    end
     return expected, owners
 end
 
