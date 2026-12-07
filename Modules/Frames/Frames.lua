@@ -253,7 +253,9 @@ function Frames:Refresh()
         self:ApplyGroup(group)
     end
     if self.MinimapArt then
-        self.MinimapArt.Apply(self:IsGroupActive("minimap"), self.enabled and self.db.minimapButtons)
+        -- The arrangement does not need Retail art, but steps back for minimap add-ons (SexyMap, ElvUI) too.
+        self.MinimapArt.Apply(self:IsGroupActive("minimap"),
+            self.enabled and self.db.minimapButtons and not ns:GetConflict("minimap"))
     end
     if self.WindowArt then
         self.WindowArt.Apply(self:IsGroupActive("windows"))
