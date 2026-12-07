@@ -19,8 +19,12 @@ Core\RetailArt.lua
 Core\Events.lua
 Core\Combat.lua
 Core\DB.lua
+Core\ItemSeed.lua
+Core\QuestRewardSeed.lua
+Core\ItemDB.lua
 Core\Modules.lua
 Core\MinimapButton.lua
+Core\Window.lua
 Core\Options.lua
 Core\Compat.lua
 Core\Slash.lua

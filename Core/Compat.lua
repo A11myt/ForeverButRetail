@@ -15,12 +15,13 @@ local CONFLICTS = {
     castBar = { "ElvUI", "Quartz", "Gnosis" },
     bags = { "ElvUI", "Bagnon", "AdiBags", "ArkInventory", "BetterBags", "Baganator" },
     minimap = { "ElvUI", "SexyMap", "BasicMinimap" },
+    worldmap = { "Mapster", "Leatrix_Maps", "Carbonite", "Carbonite_Maps" },
     windows = { "ElvUI", "Aurora", "AddOnSkins" },
     tooltips = { "ElvUI", "TipTac", "TinyTooltip" },
     layout = { "ElvUI" },
 }
 -- Parts in the order of the login notice.
-local PART_ORDER = { "actionBars", "hud", "unitFrames", "castBar", "bags", "minimap", "windows", "tooltips", "layout" }
+local PART_ORDER = { "actionBars", "hud", "unitFrames", "castBar", "bags", "minimap", "worldmap", "windows", "tooltips", "layout" }
 local NOTICE_DELAY = 4
 
 -- Add-ons load before PLAYER_LOGIN and do not change during the session: cached per part.

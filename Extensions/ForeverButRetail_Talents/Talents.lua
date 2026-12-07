@@ -147,7 +147,7 @@ end
 
 -- Returns tree = { configID, treeID, groups, static, ranks = {[nodeID] = ranksPurchased incl. staged},
 -- maxRanks } or nil when no config is available yet.
-function Talents:ScanTree()
+local function ComputeTree(self)
     if not HasTraitsAPI() then
         return nil
     end
@@ -185,6 +185,19 @@ function Talents:ScanTree()
             tree.maxRanks[nodeID] = info.maxRanks or 0
         end
     end
+    return tree
+end
+
+-- Scanning the whole tree (a GetNodeInfo per node) happens several times per interaction (Refresh +
+-- tooltip + click all ask for it). Cache the result for the current frame – talent changes raise C_Traits
+-- events that refresh on a later frame (new GetTime), so same-frame callers share one scan.
+function Talents:ScanTree()
+    local now = (GetTime and GetTime()) or 0
+    if self._treeCacheFrame == now then
+        return self._treeCache
+    end
+    local tree = ComputeTree(self)
+    self._treeCache, self._treeCacheFrame = tree, now
     return tree
 end
 

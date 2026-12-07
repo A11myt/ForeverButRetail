@@ -122,6 +122,9 @@ end
 
 -- Frame and all nested frames that have a nine-slice border (e.g. FriendsFrame.IgnoreListWindow).
 function NineSlice.UpdateTree(frame, active)
+    if frame.IsForbidden and frame:IsForbidden() then
+        return
+    end
     if frame.NineSlice then
         NineSlice.Update(frame, active)
     end

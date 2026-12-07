@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.6.1 (beta, in Arbeit)
+
+- New extension **Statistics**: a Retail-style statistics window (`/fbr stats`) counting gold from quests,
+  gold looted, vendor spending, quests completed, zones visited, flights, deaths, enemies slain, levels,
+  biggest hit, honorable kills and items looted – per character and account-wide. Counts from install
+  (Forever has no achievement statistics for camelot). Combat-log counting can be switched off.
+- FlightTimer: unflown routes now count down too (estimate from the route length × your learned speed,
+  shown with "~"), instead of counting up.
+- Fixed green/black Retail art: profession recipe quality border and the filter/dropdown buttons
+  (auction house, professions) keep Forever's own art (the files differ from Retail's).
 
 - Minimap: with SexyMap, BasicMinimap or ElvUI loaded, the minimap header buttons are no longer moved into the
   Retail arrangement (the Retail art already stepped back, the arrangement did not).

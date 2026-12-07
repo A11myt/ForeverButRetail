@@ -1,5 +1,12 @@
 # CLAUDE.md
 
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+> Architecture, module map, and the hard rules (taint/combat, client/API, legal, conventions) live in
+> **AGENTS.md**, imported below — it is the single source of truth and every agent starts there. Keep it
+> in sync in the same commit as any new module, Forever finding, or changed rule. This file adds only the
+> Claude-Code-specific workflow (reference clone, local environment, deploy/test commands).
+
 @AGENTS.md
 
 ## Claude-Code-spezifisch

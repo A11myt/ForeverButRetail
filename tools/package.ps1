@@ -22,7 +22,7 @@ $stage = Join-Path $dist "stage"
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Force $stage | Out-Null
 
-$excludeDirs = @("blizzard-ui", "docs", "tools", "dist", ".git", ".claude", ".vscode")
+$excludeDirs = @("blizzard-ui", "docs", "tools", "dist", ".git", ".github", ".claude", ".vscode")
 $excludeFiles = @("*.md", ".gitignore", ".gitattributes", ".pkgmeta", ".luacheckrc", "local.config", "*.ps1")
 
 function Copy-Addon([string]$from, [string]$name, [string[]]$extraExcludeDirs) {

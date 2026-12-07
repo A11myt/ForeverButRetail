@@ -59,9 +59,8 @@ local function TranslateNode(node, fromMapID, toMapID)
     if not mapPos then
         return nil
     end
-    -- Not "mapPos and mapPos:GetXY()": an and-expression keeps only the first return value (y = nil).
-    local x, y = mapPos:GetXY()
-    if not x or x < 0 or x > 1 or y < 0 or y > 1 then
+    local x, y = mapPos:GetXY() -- not "mapPos and mapPos:GetXY()": that keeps only x
+    if not (x and y) or x < 0 or x > 1 or y < 0 or y > 1 then
         return nil
     end
     -- Proxy: own position, everything else (name, kind, count …) from the recorded node.

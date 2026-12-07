@@ -1,0 +1,86 @@
+local addonName = ...
+-- Extension addon: uses the ForeverButRetail base API (see Core/Init.lua).
+local ns = ForeverButRetail
+
+-- Kept inside the module so the shared locale files stay untouched.
+local L = ns.L
+
+L["Module_MasterCraft"] = "Crafting helper"
+L["ModuleShort_MasterCraft"] = "MasterCraft"
+L["ModuleDesc_MasterCraft"] = "Adds a panel to the profession window: search recipes, see how many reagents you have and need, and queue several recipes to craft in a row."
+
+L["MasterCraft_HeaderGeneral"] = "Crafting helper"
+L["MasterCraft_OptButton"] = "Button on the profession window"
+L["MasterCraft_OptButtonTip"] = "Shows a MasterCraft button on the profession window to open the panel."
+L["MasterCraft_OptBank"] = "Count reagents in the bank"
+L["MasterCraft_OptBankTip"] = "Include items in your bank when counting how many reagents you have."
+L["MasterCraft_OptMinimap"] = "Minimap button"
+L["MasterCraft_OptMinimapTip"] = "Shows a round button at the minimap edge that opens the crafting panel."
+L["MasterCraft_MinimapClick"] = "Click: open MasterCraft"
+L["MasterCraft_Progress"] = "%d / %d"
+L["MasterCraft_BtnOpen"] = "Open crafting panel"
+
+L["MasterCraft_Title"] = "MasterCraft"
+L["MasterCraft_Button"] = "MasterCraft"
+L["MasterCraft_OnlyMakeable"] = "Only craftable"
+L["MasterCraft_Reagents"] = "Reagents"
+L["MasterCraft_Queue"] = "Queue"
+L["MasterCraft_Max"] = "Craftable now: %d"
+L["MasterCraft_Count"] = "Count"
+L["MasterCraft_AddToQueue"] = "Add to queue"
+L["MasterCraft_Clear"] = "Clear"
+L["MasterCraft_CraftAll"] = "Craft all"
+L["MasterCraft_CraftNext"] = "Craft next"
+L["MasterCraft_Missing"] = "Missing:"
+L["MasterCraft_QueueEntry"] = "%s x%d"
+L["MasterCraft_HaveNeed"] = "%d/%d"
+L["MasterCraft_SelectRecipe"] = "Select a recipe on the left."
+L["MasterCraft_QueueEmpty"] = "Queue is empty."
+L["MasterCraft_More"] = "... and %d more"
+
+L["MasterCraft_NeedProfession"] = "Open a profession window first."
+L["MasterCraft_NoCombat"] = "Not while in combat."
+L["MasterCraft_MissingReagents"] = "Queue paused: not enough reagents for %s."
+L["MasterCraft_Paused"] = "Queue paused (crafting stopped)."
+L["MasterCraft_Done"] = "Queue finished."
+
+if GetLocale() == "deDE" then
+    L["Module_MasterCraft"] = "Berufe-Helfer"
+    L["ModuleShort_MasterCraft"] = "MasterCraft"
+    L["ModuleDesc_MasterCraft"] = "Erweitert das Berufe-Fenster um ein Panel: Rezepte suchen, sehen wie viele Reagenzien du hast und brauchst, und mehrere Rezepte nacheinander herstellen."
+
+    L["MasterCraft_HeaderGeneral"] = "Berufe-Helfer"
+    L["MasterCraft_OptButton"] = "Knopf am Berufe-Fenster"
+    L["MasterCraft_OptButtonTip"] = "Zeigt einen MasterCraft-Knopf am Berufe-Fenster, der das Panel öffnet."
+    L["MasterCraft_OptBank"] = "Reagenzien in der Bank mitzählen"
+    L["MasterCraft_OptBankTip"] = "Zählt beim Reagenzien-Bestand auch die Gegenstände in deiner Bank mit."
+    L["MasterCraft_OptMinimap"] = "Minimap-Knopf"
+    L["MasterCraft_OptMinimapTip"] = "Zeigt einen runden Knopf am Minimap-Rand, der das Berufe-Panel öffnet."
+    L["MasterCraft_MinimapClick"] = "Klick: MasterCraft öffnen"
+    L["MasterCraft_Progress"] = "%d / %d"
+    L["MasterCraft_BtnOpen"] = "Craft-Panel öffnen"
+
+    L["MasterCraft_Title"] = "MasterCraft"
+    L["MasterCraft_Button"] = "MasterCraft"
+    L["MasterCraft_OnlyMakeable"] = "Nur herstellbar"
+    L["MasterCraft_Reagents"] = "Reagenzien"
+    L["MasterCraft_Queue"] = "Warteschlange"
+    L["MasterCraft_Max"] = "Jetzt herstellbar: %d"
+    L["MasterCraft_Count"] = "Anzahl"
+    L["MasterCraft_AddToQueue"] = "In die Warteschlange"
+    L["MasterCraft_Clear"] = "Leeren"
+    L["MasterCraft_CraftAll"] = "Alle herstellen"
+    L["MasterCraft_CraftNext"] = "Nächstes herstellen"
+    L["MasterCraft_Missing"] = "Fehlt:"
+    L["MasterCraft_QueueEntry"] = "%s x%d"
+    L["MasterCraft_HaveNeed"] = "%d/%d"
+    L["MasterCraft_SelectRecipe"] = "Wähle links ein Rezept."
+    L["MasterCraft_QueueEmpty"] = "Warteschlange ist leer."
+    L["MasterCraft_More"] = "... und %d weitere"
+
+    L["MasterCraft_NeedProfession"] = "Öffne zuerst ein Berufe-Fenster."
+    L["MasterCraft_NoCombat"] = "Nicht im Kampf."
+    L["MasterCraft_MissingReagents"] = "Warteschlange pausiert: nicht genug Reagenzien für %s."
+    L["MasterCraft_Paused"] = "Warteschlange pausiert (Herstellung gestoppt)."
+    L["MasterCraft_Done"] = "Warteschlange fertig."
+end

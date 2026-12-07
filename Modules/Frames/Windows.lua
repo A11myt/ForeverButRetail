@@ -27,6 +27,8 @@ local WINDOWS = {
     Blizzard_Communities = { "CommunitiesFrame" },
     Blizzard_MacroUI = { "MacroFrame" },
     Blizzard_ItemSocketingUI = { "ItemSocketingFrame" },
+    -- Forever's premade Group Finder (the "eye", vanilla-style LFG) loads on demand for camelot.
+    Blizzard_GroupFinder_VanillaStyle = { "LFGParentFrame" },
 }
 
 local active = false
@@ -91,3 +93,17 @@ ns:RegisterEvent("ADDON_LOADED", WindowArt, function(_, _, loaded)
         ApplyWindows(names)
     end
 end)
+
+-- Convenience opener for Forever's premade Group Finder (the vanilla-style "eye", in retail bound to I).
+-- /fbr groups or /fbr lfg loads the on-demand Blizzard add-on and opens the Browse tab (find groups).
+local function OpenGroupFinder()
+    if C_AddOns and C_AddOns.LoadAddOn then
+        ns:SafeCall(C_AddOns.LoadAddOn, "Blizzard_GroupFinder_VanillaStyle")
+    end
+    if type(LFGVanilla_ShowFrame) == "function" then
+        ns:SafeCall(LFGVanilla_ShowFrame, 2)
+    else
+        ns:Print(ns.L["GroupFinderUnavailable"])
+    end
+end
+ns:RegisterSlashCommand("groups", OpenGroupFinder)

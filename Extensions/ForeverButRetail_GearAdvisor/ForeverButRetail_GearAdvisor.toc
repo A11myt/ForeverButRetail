@@ -1,0 +1,19 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffGearAdvisor|r
+## Notes: Upgrade advisor: scores gear by stat weights and marks upgrades in bags and tooltips.
+## Notes-deDE: Upgrade-Berater: bewertet Ausrüstung nach Stat-Gewichten und markiert Upgrades in Taschen und Tooltips.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+GearAdvisor.lua
+Data\Weights.lua
+Data\BiS.lua
+Marks.lua
+Tooltip.lua
+QuestRewards.lua
+GearAdvisorUI.lua

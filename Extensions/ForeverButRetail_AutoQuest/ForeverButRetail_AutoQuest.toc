@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffAutoQuest|r
+## Notes: Auto-accept and (optionally) auto-turn-in quests and skip single gossip options. Hold Shift to pause.
+## Notes-deDE: Quests automatisch annehmen und (optional) abgeben, einzelne Gossip-Option überspringen. Umschalt hält an.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+AutoQuest.lua

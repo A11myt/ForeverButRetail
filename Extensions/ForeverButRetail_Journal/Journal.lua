@@ -11,6 +11,7 @@ local Journal = ns:RegisterModule("Journal", {
         entryHint = true,
         minimapButton = true,
         bossTooltip = true,
+        groupQuests = true,
         minimapAngle = 200,
         mapPins = true,
         recordEntrances = true,
@@ -41,6 +42,7 @@ local Journal = ns:RegisterModule("Journal", {
         { key = "entryHint", label = "Journal_OptHint", tooltip = "Journal_OptHintTip" },
         { key = "minimapButton", label = "Journal_OptMinimap", tooltip = "Journal_OptMinimapTip" },
         { key = "bossTooltip", label = "Journal_OptBossTooltip", tooltip = "Journal_OptBossTooltipTip" },
+        { key = "groupQuests", label = "Journal_OptGroupQuests", tooltip = "Journal_OptGroupQuestsTip" },
         { type = "header", label = "Journal_HeaderWindow" },
         { type = "button", label = "Journal_BtnOpen", tooltip = "Journal_BtnOpenTip",
             func = function(m) m:ShowWindow() end,
@@ -419,6 +421,48 @@ function Journal:GetDungeonLoot(dungeonKey)
     return list
 end
 
+-- Public: every item ID actually recorded as dungeon loot in Forever (db.loot), each once, with the
+-- localized dungeon name if known. Other extensions (GearAdvisor) use this to suggest gear from what
+-- Forever really drops – "Client-Dumps schlagen Handdaten", no copied/guessed item data.
+function Journal:ForEachRecordedLoot(callback)
+    local seen = {}
+    for dungeonKey, bosses in pairs(self.db.loot or {}) do
+        local dungeon = Data:GetDungeon(dungeonKey)
+        local name = dungeon and Data:Localize(dungeon.name) or nil
+        for _, items in pairs(bosses) do
+            for itemID in pairs(items) do
+                if type(itemID) == "number" and not seen[itemID] then
+                    seen[itemID] = true
+                    callback(itemID, name)
+                end
+            end
+        end
+    end
+end
+
+-- Dungeon an item drops in: own recorded loot first, else the hand loot tables (Data/Dungeons.lua).
+-- Returns the localized dungeon name and the dungeon entry (minLevel/maxLevel), or nil. Used by GearAdvisor.
+function Journal:GetItemDungeon(itemID)
+    if not itemID then
+        return nil
+    end
+    for dungeonKey, bosses in pairs(self.db and self.db.loot or {}) do
+        for _, items in pairs(bosses) do
+            if items[itemID] then
+                local dungeon = Data:GetDungeon(dungeonKey)
+                if dungeon then
+                    return Data:Localize(dungeon.name), dungeon
+                end
+            end
+        end
+    end
+    local dungeon = Data.GetItemDungeon and Data:GetItemDungeon(itemID)
+    if dungeon then
+        return Data:Localize(dungeon.name), dungeon
+    end
+    return nil
+end
+
 function Journal:GetBossKills(dungeonKey, bossKey)
     local kills = self.db.kills[dungeonKey]
     return kills and kills[bossKey] or 0
@@ -507,6 +551,9 @@ local function OnZoneChanged(self)
     end
     if self.OnInstanceEntered then
         self:OnInstanceEntered()
+    end
+    if self.AutoReportGroupQuests then
+        ns:SafeCall(self.AutoReportGroupQuests, self, dungeons)
     end
 end
 
@@ -605,6 +652,7 @@ function Journal:OnEnable()
     self:EnableBossTooltip()
     self:UpdateMapPins()
     self:EnableQuests()
+    self:EnableGroupQuests()
     -- Data check last and isolated: an error there must never cost the button or the pins.
     if ns:IsDevMode() then
         ns:SafeCall(CheckDataLoot, self, 0)

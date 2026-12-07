@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffStatistics|r
+## Notes: Statistics window like Retail: gold from quests, quests done, deaths, kills and more, per character and account-wide.
+## Notes-deDE: Statistik-Fenster wie in Retail: Gold aus Quests, erledigte Quests, Tode, Kills und mehr, pro Charakter und account-weit.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+Statistics.lua
+Played.lua
+StatisticsUI.lua

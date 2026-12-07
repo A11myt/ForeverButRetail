@@ -32,6 +32,23 @@ function ns:IsSecret(value)
     return issecretvalue ~= nil and issecretvalue(value) == true
 end
 
+-- Account-wide key for the current character: "Name-Realm", or just "Name" because Forever's
+-- GetRealmName() returns "" (SavedVariables 2026-12-01). Returns key, name, realm (realm may be "").
+function ns:GetCharacterKey()
+    local name = UnitName("player")
+    if name == nil or ns:IsSecret(name) then
+        return nil
+    end
+    local realm = GetRealmName and GetRealmName() or ""
+    if realm == "" and GetNormalizedRealmName then
+        realm = GetNormalizedRealmName() or ""
+    end
+    if ns:IsSecret(realm) or realm == "" then
+        return name, name, ""
+    end
+    return name .. "-" .. realm, name, realm
+end
+
 -- Atlas name of a texture, or nil if the client hides it as a secret value (Forever protects some
 -- frames like Retail since Midnight; indexing or comparing a secret string throws).
 function ns:GetAtlasName(texture)

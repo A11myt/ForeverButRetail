@@ -11,3 +11,4 @@
 
 Locales.lua
 Merchant.lua
+BulkBuy.lua

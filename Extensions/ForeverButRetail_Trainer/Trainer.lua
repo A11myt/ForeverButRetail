@@ -7,6 +7,7 @@ local L = ns.L
 local Trainer = ns:RegisterModule("Trainer", {
     defaults = {
         showTags = true,
+        minimapButton = true, -- skill-plan button at the minimap edge
         trainerDump = {},
     },
     options = {
@@ -28,6 +29,7 @@ local Trainer = ns:RegisterModule("Trainer", {
             set = function(m, value) m:SetSpecOverride(value == 0 and "auto" or tostring(value)) end },
         { type = "button", label = "Trainer_BtnStatus", tooltip = "Trainer_BtnStatusTip",
             func = function() ns:RunSlashCommand("trainer", "") end },
+        { key = "minimapButton", label = "SkillPlan_OptMinimap", tooltip = "SkillPlan_OptMinimapTip" },
     },
 })
 
@@ -349,12 +351,22 @@ function Trainer:OnEnable()
         ns:RegisterEvent("ADDON_LOADED", self, OnAddonLoaded)
     end
     self:RefreshTrainerUI()
+    self:UpdateSkillPlanButton()
 end
 
 function Trainer:OnDisable()
     self:RefreshTrainerUI()
+    self:UpdateSkillPlanButton()
 end
 
 function Trainer:OnOptionChanged()
     self:RefreshTrainerUI()
+    self:UpdateSkillPlanButton()
+end
+
+-- Defined in SkillPlan.lua (loads after this file).
+function Trainer:UpdateSkillPlanButton()
+    if ns.SkillPlan and ns.SkillPlan.UpdateMinimapButton then
+        ns.SkillPlan:UpdateMinimapButton()
+    end
 end

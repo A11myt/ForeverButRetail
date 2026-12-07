@@ -97,3 +97,10 @@ Entwurf 2026-12-06. Alles mit 🔒 macht nur der Maintainer (Accounts, Veröffen
   Tag `v<Version>`, `git push origin public:main v<Version>`, Zip aus `tools\package.ps1` als Release-Asset.
 - `master` nie pushen (Historie enthält persönliche Daten).
 - Installation für Nutzer: WowUp → „Install from URL“ mit der Repo-Adresse.
+- Ab 0.6.1 baut `.github/workflows/release.yml` (BigWigsMods/packager, nutzt `.pkgmeta`) bei jedem Tag `v*`
+  selbst: GitHub-Release mit Zip, dazu CurseForge/Wago, sobald `## X-Curse-Project-ID` / `## X-Wago-ID` in
+  `ForeverButRetail.toc` stehen und die Repo-Secrets `CF_API_KEY` / `WAGO_API_TOKEN` gesetzt sind
+  (`gh secret set … -R A11myt/ForeverButRetail`, Token nie ins Repo oder in den Chat). Kein Zip mehr von Hand hochladen.
+- Projekte auf CurseForge/Wago legt der Nutzer selbst an; Texte dafür in `docs/store-page.md`.
+  Offen: ob der Packager Interface 16001 als Forever erkennt – beim ersten Upload prüfen, sonst Spielversion
+  auf der Plattform von Hand setzen.

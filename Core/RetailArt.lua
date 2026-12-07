@@ -72,8 +72,11 @@ end
 -- common-dropdown / auctionhouse-itemicon: Forever ships a different version of these files (5412379,
 -- 3046538), the Retail coordinates hit the wrong part – filter buttons turned black/empty, the
 -- quality-tinted item border a green block (professions, auction house, 2026-11-11).
+-- "scrollbar": Blizzard's MinimalScrollBar thumb reads its own atlas back (OnSizeChanged →
+-- GetAtlasInfo(self.Middle:GetAtlas())). If we swap the thumb to a file texture, GetAtlas() turns nil
+-- and Blizzard's own code errors – so never retexture scrollbar parts.
 local SKIPPED_ATLAS_PATTERNS = { "%-bar%-", "filling", "flipbook", "cornerembellishment", "portraiton%-type",
-    "^common%-insideframe$", "^common%-dropdown", "^auctionhouse%-itemicon" }
+    "scrollbar", "^common%-insideframe$", "^common%-dropdown", "^auctionhouse%-itemicon" }
 
 local function IsSkippedAtlas(name)
     local lower = name:lower()
@@ -89,7 +92,7 @@ end
 -- has repainted that file (seen with the player frame corner piece) – then the Retail coordinates
 -- point at the wrong part. Only switch when Forever uses a different file.
 local function UsesSameFileAsRetail(name, retailFile)
-    local info = C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(name)
+    local info = name and C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(name)
     return info ~= nil and info.file == retailFile
 end
 
@@ -146,10 +149,16 @@ function ns:RestoreTexture(texture)
     end
 end
 
-local function ForEachTexture(frame, callback)
-    for _, region in ipairs({ frame:GetRegions() }) do
-        callback(region)
+-- Calls callback for each vararg value without building a table (GetRegions is walked for every
+-- frame on every Retailize/Restore, so the per-frame table added up).
+local function CallEach(callback, ...)
+    for i = 1, select("#", ...) do
+        callback((select(i, ...)))
     end
+end
+
+local function ForEachTexture(frame, callback)
+    CallEach(callback, frame:GetRegions())
     for _, getter in ipairs(BUTTON_TEXTURE_GETTERS) do
         if frame[getter] then
             callback(frame[getter](frame))
@@ -175,7 +184,7 @@ end
 
 -- Retailizes all textures of a frame (and optionally its child frames) for the given owner.
 function ns:RetailizeFrame(frame, recursive, owner)
-    if not frame then
+    if not frame or (frame.IsForbidden and frame:IsForbidden()) then -- e.g. a forbidden child in TradeFrame
         return
     end
     ForEachTexture(frame, function(texture)
@@ -193,7 +202,7 @@ function ns:RetailizeFrame(frame, recursive, owner)
 end
 
 function ns:RestoreFrame(frame, recursive)
-    if not frame then
+    if not frame or (frame.IsForbidden and frame:IsForbidden()) then
         return
     end
     ForEachTexture(frame, function(texture)

@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffRareScan|r
+## Notes: Alerts you to nearby rare creatures (nameplate, mouseover, target and map vignettes) and pins them on the world map and minimap.
+## Notes-deDE: Meldet seltene Kreaturen in der Nähe (Nameplate, Mouseover, Ziel und Karten-Vignetten) und markiert sie auf Weltkarte und Minimap.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+RareScan.lua
+WorldMapPins.lua
+MinimapPins.lua

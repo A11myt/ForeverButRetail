@@ -54,7 +54,14 @@ end
 
 -- Longest names first, so "Echtsilberader" does not also count as silver.
 local matchOrder
+-- Cached result per node name (false = no match): the continent hover polls this every 0.1 s for every
+-- recorded node, and a node's name never changes its type.
+local matchCache = {}
 local function MatchRecorded(nodeName)
+    local cached = matchCache[nodeName]
+    if cached ~= nil then
+        return cached or nil
+    end
     if not matchOrder then
         matchOrder = {}
         for key, info in pairs(Resources.TYPES) do
@@ -65,9 +72,11 @@ local function MatchRecorded(nodeName)
     local lower = nodeName:lower()
     for _, entry in ipairs(matchOrder) do
         if lower:find(entry.de, 1, true) or lower:find(entry.en, 1, true) then
+            matchCache[nodeName] = entry.key
             return entry.key
         end
     end
+    matchCache[nodeName] = false
     return nil
 end
 

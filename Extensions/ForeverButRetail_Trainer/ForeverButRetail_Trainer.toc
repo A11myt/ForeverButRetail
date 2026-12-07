@@ -21,3 +21,4 @@ Data\Warlock.lua
 Data\Druid.lua
 Trainer.lua
 TrainerUI.lua
+SkillPlan.lua

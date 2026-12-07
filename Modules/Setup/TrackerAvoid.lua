@@ -43,6 +43,12 @@ local function Adjust(frame)
         or (frame.IsDragging and frame:IsDragging()) then
         return
     end
+    -- Questie's tracker holds secure quest-item buttons, so it is protected in combat
+    -- (BugGrabber 2026-11-28: ClearAllPoints blocked). Retry once combat ends.
+    if InCombatLockdown() and frame.IsProtected and frame:IsProtected() then
+        ns:RunOutOfCombat(function() Adjust(frame) end, "trackerAvoid:" .. (frame:GetName() or "?"))
+        return
+    end
     frame.comfyAdjusting = true
     frame:ClearAllPoints()
     frame:SetPoint(unpack(anchor))

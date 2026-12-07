@@ -205,3 +205,69 @@ Save-Tga $ring (Join-Path $pinDir "Ring.tga")
 if ($PreviewDir) { $ring.Save((Join-Path $PreviewDir "Pin-Ring.png"), [System.Drawing.Imaging.ImageFormat]::Png) }
 $ring.Dispose()
 Write-Host "  Pins\Ring.tga"
+
+# Waypoint arrow (Media\Waypoint\Arrow.tga + Glow.tga): own HD chevron arrow pointing up, 128 px,
+# drawn 4x supersampled. The Retail tutorial arrow (npe_arrowup) is missing in the Forever client
+# (rendered invisible, 2026-11-30), the client nav arrow is only 22x18 – so we draw our own.
+$wpDir = Join-Path $root "Media\Waypoint"
+New-Item -ItemType Directory -Force $wpDir | Out-Null
+$WP = 128
+$WS = $WP * 4
+function New-ArrowPath([double]$k) {
+    # Chevron in 128er-Einheiten, skaliert mit $k (Supersampling).
+    $pts = @(
+        (New-Object System.Drawing.PointF (64 * $k), (10 * $k)),
+        (New-Object System.Drawing.PointF (110 * $k), (100 * $k)),
+        (New-Object System.Drawing.PointF (64 * $k), (78 * $k)),
+        (New-Object System.Drawing.PointF (18 * $k), (100 * $k))
+    )
+    $p = New-Object System.Drawing.Drawing2D.GraphicsPath
+    $p.AddPolygon([System.Drawing.PointF[]]$pts)
+    return $p
+}
+function Export-Waypoint($bigBmp, [string]$name) {
+    $small = New-Object System.Drawing.Bitmap $WP, $WP, ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+    $sg = [System.Drawing.Graphics]::FromImage($small)
+    $sg.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+    $sg.CompositingMode = [System.Drawing.Drawing2D.CompositingMode]::SourceCopy
+    $sg.DrawImage($bigBmp, 0, 0, $WP, $WP)
+    $sg.Dispose()
+    Save-Tga $small (Join-Path $wpDir "$name.tga")
+    if ($PreviewDir) { $small.Save((Join-Path $PreviewDir "Waypoint-$name.png"), [System.Drawing.Imaging.ImageFormat]::Png) }
+    $small.Dispose()
+    Write-Host "  Waypoint\$name.tga"
+}
+$k = 4
+# Arrow: dark outline, gold gradient body, light edge highlight on the left flank.
+$bmp = New-Object System.Drawing.Bitmap $WS, $WS, ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+$g = [System.Drawing.Graphics]::FromImage($bmp)
+$g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+$g.Clear([System.Drawing.Color]::Transparent)
+$path = New-ArrowPath $k
+$outline = New-Object System.Drawing.Pen ((Color 230 20 12 0)), (7 * $k)
+$outline.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
+$g.DrawPath($outline, $path)
+$brush = New-Object System.Drawing.Drawing2D.LinearGradientBrush (New-Object System.Drawing.PointF 0, (10 * $k)), (New-Object System.Drawing.PointF 0, (100 * $k)), (Color 255 255 238 150), (Color 255 214 128 10)
+$g.FillPath($brush, $path)
+$hl = New-Object System.Drawing.Pen ((Color 150 255 255 235)), (2.5 * $k)
+$hl.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
+$hl.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
+$g.DrawLine($hl, (64 * $k), (18 * $k), (27 * $k), (92 * $k))
+$g.Dispose()
+Export-Waypoint $bmp "Arrow"
+$bmp.Dispose()
+# Glow: soft white halo of the same shape (tinted + additive in game).
+$bmp = New-Object System.Drawing.Bitmap $WS, $WS, ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+$g = [System.Drawing.Graphics]::FromImage($bmp)
+$g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+$g.Clear([System.Drawing.Color]::Transparent)
+$path = New-ArrowPath $k
+foreach ($w in 30, 24, 18, 12, 7) {
+    $pen = New-Object System.Drawing.Pen ((Color 40 255 255 255)), ($w * $k)
+    $pen.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
+    $g.DrawPath($pen, $path)
+}
+$g.FillPath((New-Object System.Drawing.SolidBrush (Color 90 255 255 255)), $path)
+$g.Dispose()
+Export-Waypoint $bmp "Glow"
+$bmp.Dispose()
