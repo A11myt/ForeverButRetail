@@ -25,10 +25,10 @@ local Library = ns:RegisterModule("Library", {
     },
     options = {
         { type = "header", label = "Library_HeaderGeneral" },
-        { type = "button", label = "Library_BtnOpen", func = function(m) m:Toggle() end },
+        { type = "button", label = "Library_BtnOpen", tooltip = "Library_BtnOpenTip", func = function(m) m:Toggle() end },
         { key = "showMapPins", label = "Library_OptMapPins", tooltip = "Library_OptMapPinsTip" },
         { key = "onlyMissing", label = "Library_OptOnlyMissing", tooltip = "Library_OptOnlyMissingTip" },
-        { key = "minimapButton", label = "Library_OptMinimap" },
+        { key = "minimapButton", label = "Library_OptMinimap", tooltip = "Library_OptMinimapTip" },
         { type = "button", label = "Library_BtnNext", tooltip = "Library_BtnNextTip",
             func = function() ns:RunSlashCommand("books", "next") end },
     },

@@ -27,7 +27,7 @@ local Markers = ns:RegisterModule("MapMarkers", {
     options = {
         { type = "header", label = "MapMarkers_HeaderGeneral" },
         { type = "button", label = "MapMarkers_BtnOpen", tooltip = "MapMarkers_BtnOpenTip",
-            func = function() Markers:Toggle() end },
+            func = function(m) m:Toggle() end },
         { key = "captureBlizzard", label = "MapMarkers_OptCapture", tooltip = "MapMarkers_OptCaptureTip" },
         { key = "autoNext", label = "MapMarkers_OptAutoNext", tooltip = "MapMarkers_OptAutoNextTip" },
         { type = "slider", key = "arriveYards", label = "MapMarkers_OptArrive", tooltip = "MapMarkers_OptArriveTip",
@@ -35,7 +35,7 @@ local Markers = ns:RegisterModule("MapMarkers", {
         { key = "showEta", label = "MapMarkers_OptEta", tooltip = "MapMarkers_OptEtaTip" },
         { key = "showMapPins", label = "MapMarkers_OptMapPins", tooltip = "MapMarkers_OptMapPinsTip" },
         { key = "showMinimapPins", label = "MapMarkers_OptMinimapPins", tooltip = "MapMarkers_OptMinimapPinsTip" },
-        { key = "minimapButton", label = "MapMarkers_OptMinimap" },
+        { key = "minimapButton", label = "MapMarkers_OptMinimap", tooltip = "MapMarkers_OptMinimapTip" },
     },
 })
 

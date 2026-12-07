@@ -14,6 +14,7 @@ L["LFG_OptMinimapTip"] = "Shows a round button at the minimap edge that opens th
 L["LFG_OptPlayerZone"] = "Show player zones (/who)"
 L["LFG_OptPlayerZoneTip"] = "For solo players in the list, run a throttled /who to show which zone they are in."
 L["LFG_OptOpen"] = "Open group browser"
+L["LFG_OptOpenTip"] = "Opens the group browser with filters for role, level and language (also /fbr lfg)."
 
 L["LFG_Title"] = "Group browser"
 L["LFG_MinimapClick"] = "Click: group browser"
@@ -74,6 +75,7 @@ L["LFG_OptMinimapTip"] = "Zeigt einen runden Knopf am Minimap-Rand, der den Grup
 L["LFG_OptPlayerZone"] = "Spieler-Zonen zeigen (/who)"
 L["LFG_OptPlayerZoneTip"] = "Für Solo-Spieler in der Liste ein gedrosseltes /who ausführen, um ihre aktuelle Zone zu zeigen."
 L["LFG_OptOpen"] = "Gruppen-Browser öffnen"
+L["LFG_OptOpenTip"] = "Öffnet den Gruppen-Browser mit Filtern für Rolle, Stufe und Sprache (auch /fbr lfg)."
 
 L["LFG_Title"] = "Gruppen-Browser"
 L["LFG_MinimapClick"] = "Klick: Gruppen-Browser"

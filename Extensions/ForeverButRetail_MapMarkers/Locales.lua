@@ -27,6 +27,7 @@ L["MapMarkers_OptMapPinsTip"] = "Numbered blue rings for the markers you are not
 L["MapMarkers_OptMinimapPins"] = "Markers on the minimap"
 L["MapMarkers_OptMinimapPinsTip"] = "Other markers as blue rings; the followed one gets a gold arrow at the edge when it is far away."
 L["MapMarkers_OptMinimap"] = "Minimap button"
+L["MapMarkers_OptMinimapTip"] = "Shows a button at the minimap that opens the marker list."
 L["MapMarkers_MinimapClick"] = "Click: marker list"
 
 L["MapMarkers_BtnNearest"] = "Nearest"
@@ -72,6 +73,7 @@ if GetLocale() == "deDE" then
     L["MapMarkers_OptMinimapPins"] = "Marker auf der Minimap"
     L["MapMarkers_OptMinimapPinsTip"] = "Andere Marker als blaue Ringe; der verfolgte bekommt einen goldenen Pfeil am Rand, wenn er weit weg ist."
     L["MapMarkers_OptMinimap"] = "Minimap-Knopf"
+    L["MapMarkers_OptMinimapTip"] = "Zeigt an der Minimap einen Knopf, der die Markerliste öffnet."
     L["MapMarkers_MinimapClick"] = "Klick: Markerliste"
 
     L["MapMarkers_BtnNearest"] = "Nächster"

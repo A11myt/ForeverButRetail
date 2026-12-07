@@ -14,7 +14,7 @@ local ns = ForeverButRetail
 local L = ns.L
 
 -- Forever has no global GetItemInfo (moved to C_Item.GetItemInfo); alias so all calls just work.
-local GetItemInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+local GetItemInfo = C_Item and C_Item.GetItemInfo -- the global GetItemInfo is gone in Forever
 
 local MasterCraft = ns:RegisterModule("MasterCraft", {
     defaults = {
@@ -29,7 +29,7 @@ local MasterCraft = ns:RegisterModule("MasterCraft", {
         { key = "autoButton", label = "MasterCraft_OptButton", tooltip = "MasterCraft_OptButtonTip" },
         { key = "minimapButton", label = "MasterCraft_OptMinimap", tooltip = "MasterCraft_OptMinimapTip" },
         { key = "includeBank", label = "MasterCraft_OptBank", tooltip = "MasterCraft_OptBankTip" },
-        { type = "button", label = "MasterCraft_BtnOpen", func = function(m) m:Toggle() end },
+        { type = "button", label = "MasterCraft_BtnOpen", tooltip = "MasterCraft_BtnOpenTip", func = function(m) m:Toggle() end },
     },
 })
 

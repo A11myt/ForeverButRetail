@@ -99,6 +99,7 @@ def main():
     for literal, where in sorted(literal_where.items()):
         prefix = literal.split("_", 1)[0]
         if ("_" in literal and not literal.endswith("_") and prefix in prefixes_known
+                and not literal.isupper()  # event or constant names (LFG_LIST_…), not locale keys
                 and literal not in en and literal not in de and literal not in used
                 and not any(k.startswith(literal) for k in en)):  # "Prefix_Role" .. role
             errors.append(f"{where}: '{literal}' sieht aus wie ein Locale-Key, fehlt aber in enUS und deDE")

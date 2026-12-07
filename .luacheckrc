@@ -72,6 +72,21 @@ if fxOk then
     end
 end
 
+-- Expected probes from the simulator's allow list (tools/sim/allow.lua): undocumented C functions that
+-- Blizzard's own Forever UI calls, and guarded TODO(verify) globals. One list for both tools.
+local allowOk, allow = pcall(dofile, "tools/sim/allow.lua")
+if allowOk then
+    for name in pairs(allow) do
+        local namespace, func = name:match("^([^.]+)%.(.+)$")
+        if namespace then
+            read[namespace] = read[namespace] or { fields = {} }
+            read[namespace].fields[func] = { read_only = true }
+        elseif not read[name] then
+            read[name] = { read_only = true, other_fields = true }
+        end
+    end
+end
+
 -- Lua extensions of the WoW client (also mocked by the simulator).
 for _, name in ipairs({ "strsplit", "strjoin", "strtrim", "strconcat", "tostringall", "wipe", "tinsert", "tremove",
     "format", "strsub", "strlen", "strlower", "strupper", "strfind", "strmatch", "gsub", "gmatch", "floor", "ceil",

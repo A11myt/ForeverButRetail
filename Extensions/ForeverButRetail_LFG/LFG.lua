@@ -37,7 +37,7 @@ local LFG = ns:RegisterModule("LFG", {
         { type = "header", label = "LFG_HeaderGeneral" },
         { key = "minimapButton", label = "LFG_OptMinimap", tooltip = "LFG_OptMinimapTip" },
         { key = "showPlayerZone", label = "LFG_OptPlayerZone", tooltip = "LFG_OptPlayerZoneTip" },
-        { type = "button", label = "LFG_OptOpen", func = function(m) m:Toggle() end },
+        { type = "button", label = "LFG_OptOpen", tooltip = "LFG_OptOpenTip", func = function(m) m:Toggle() end },
     },
 })
 ns.LFG = LFG
@@ -537,22 +537,22 @@ function LFG:OnEnable()
     if C_LFGList and C_LFGList.RequestAvailableActivities then
         ns:SafeCall(C_LFGList.RequestAvailableActivities)
     end
-    ns:RegisterEvent("LFG_LIST_AVAILABILITY_UPDATE", self, function(self)
+    ns:RegisterEvent("LFG_LIST_AVAILABILITY_UPDATE", self, function(lfg)
         -- Search needs a hardware event, so do not search from here: ask the user to click refresh.
-        if self.awaitCategories then
-            self.awaitCategories, self.searching = false, false
-            self.categoriesReady = true
-            self.lastSearch = nil
+        if lfg.awaitCategories then
+            lfg.awaitCategories, lfg.searching = false, false
+            lfg.categoriesReady = true
+            lfg.lastSearch = nil
         end
-        self:RefreshWindow()
+        lfg:RefreshWindow()
     end)
-    ns:RegisterEvent("LFG_LIST_SEARCH_RESULTS_RECEIVED", self, function(self) self:OnResults() end)
-    ns:RegisterEvent("LFG_LIST_SEARCH_FAILED", self, function(self)
-        self.searching, self.searchFailed = false, true
-        self:RefreshWindow()
+    ns:RegisterEvent("LFG_LIST_SEARCH_RESULTS_RECEIVED", self, function(lfg) lfg:OnResults() end)
+    ns:RegisterEvent("LFG_LIST_SEARCH_FAILED", self, function(lfg)
+        lfg.searching, lfg.searchFailed = false, true
+        lfg:RefreshWindow()
     end)
-    ns:RegisterEvent("LFG_LIST_SEARCH_RESULT_UPDATED", self, function(self) self:RefreshWindow() end)
-    ns:RegisterEvent("WHO_LIST_UPDATE", self, function(self) self:OnWhoResults() end)
+    ns:RegisterEvent("LFG_LIST_SEARCH_RESULT_UPDATED", self, function(lfg) lfg:RefreshWindow() end)
+    ns:RegisterEvent("WHO_LIST_UPDATE", self, function(lfg) lfg:OnWhoResults() end)
     if ns.LFGNativeFilters then
         if ns.LFGNativeFilters.TryInit then ns.LFGNativeFilters:TryInit() end
         if ns.LFGNativeFilters.bar then ns.LFGNativeFilters.bar:Show() end

@@ -102,12 +102,13 @@ end
 -- "<name> has been reset." – Blizzard's global format string; the next entry counts as a new run.
 local resetPattern
 local function OnSystemMessage(_, _, message)
-    if type(message) ~= "string" or ns:IsSecret(message) or not INSTANCE_RESET_SUCCESS then
+    local resetFormat = INSTANCE_RESET_SUCCESS -- TODO(verify): GlobalStrings text ("%s has been reset.")
+    if type(message) ~= "string" or ns:IsSecret(message) or type(resetFormat) ~= "string" then
         return
     end
     -- Split the format at its %s and compare the fixed parts literally (no pattern escaping needed).
     if not resetPattern then
-        local before, after = INSTANCE_RESET_SUCCESS:match("^(.-)%%s(.*)$")
+        local before, after = resetFormat:match("^(.-)%%s(.*)$")
         resetPattern = { before = before or "", after = after or "" }
     end
     local before, after = resetPattern.before, resetPattern.after

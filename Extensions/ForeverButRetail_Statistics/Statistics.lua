@@ -34,7 +34,7 @@ local Statistics = ns:RegisterModule("Statistics", {
     },
     options = {
         { type = "header", label = "Statistics_HeaderGeneral" },
-        { type = "button", label = "Statistics_BtnOpen", func = function(m) m:Toggle() end },
+        { type = "button", label = "Statistics_BtnOpen", tooltip = "Statistics_BtnOpenTip", func = function(m) m:Toggle() end },
         { type = "header", label = "Statistics_HeaderPlayed" },
         { key = "playedExact", label = "Statistics_OptPlayedExact", tooltip = "Statistics_OptPlayedExactTip" },
         { type = "button", label = "Statistics_BtnPlayed", tooltip = "Statistics_BtnPlayedTip",

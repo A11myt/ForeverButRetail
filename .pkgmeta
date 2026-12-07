@@ -3,18 +3,33 @@ package-as: ForeverButRetail
 manual-changelog: CHANGELOG.md
 
 move-folders:
+  ForeverButRetail/Extensions/ForeverButRetail_AltStock: ForeverButRetail_AltStock
+  ForeverButRetail/Extensions/ForeverButRetail_AutoQuest: ForeverButRetail_AutoQuest
+  ForeverButRetail/Extensions/ForeverButRetail_Chat: ForeverButRetail_Chat
+  ForeverButRetail/Extensions/ForeverButRetail_Durability: ForeverButRetail_Durability
   ForeverButRetail/Extensions/ForeverButRetail_FlightTimer: ForeverButRetail_FlightTimer
   ForeverButRetail/Extensions/ForeverButRetail_Gather: ForeverButRetail_Gather
+  ForeverButRetail/Extensions/ForeverButRetail_GearAdvisor: ForeverButRetail_GearAdvisor
+  ForeverButRetail/Extensions/ForeverButRetail_InstanceLimit: ForeverButRetail_InstanceLimit
   ForeverButRetail/Extensions/ForeverButRetail_ItemLevel: ForeverButRetail_ItemLevel
   ForeverButRetail/Extensions/ForeverButRetail_Journal: ForeverButRetail_Journal
+  ForeverButRetail/Extensions/ForeverButRetail_LFG: ForeverButRetail_LFG
   ForeverButRetail/Extensions/ForeverButRetail_LevelUp: ForeverButRetail_LevelUp
+  ForeverButRetail/Extensions/ForeverButRetail_Library: ForeverButRetail_Library
+  ForeverButRetail/Extensions/ForeverButRetail_MapMarkers: ForeverButRetail_MapMarkers
+  ForeverButRetail/Extensions/ForeverButRetail_MapUtilities: ForeverButRetail_MapUtilities
+  ForeverButRetail/Extensions/ForeverButRetail_MasterCraft: ForeverButRetail_MasterCraft
   ForeverButRetail/Extensions/ForeverButRetail_Merchant: ForeverButRetail_Merchant
+  ForeverButRetail/Extensions/ForeverButRetail_PriceTip: ForeverButRetail_PriceTip
   ForeverButRetail/Extensions/ForeverButRetail_Quests: ForeverButRetail_Quests
+  ForeverButRetail/Extensions/ForeverButRetail_RareScan: ForeverButRetail_RareScan
   ForeverButRetail/Extensions/ForeverButRetail_Reputation: ForeverButRetail_Reputation
   ForeverButRetail/Extensions/ForeverButRetail_Statistics: ForeverButRetail_Statistics
   ForeverButRetail/Extensions/ForeverButRetail_Talents: ForeverButRetail_Talents
   ForeverButRetail/Extensions/ForeverButRetail_Tooltips: ForeverButRetail_Tooltips
   ForeverButRetail/Extensions/ForeverButRetail_Trainer: ForeverButRetail_Trainer
+  ForeverButRetail/Extensions/ForeverButRetail_Waypoint: ForeverButRetail_Waypoint
+  ForeverButRetail/Extensions/ForeverButRetail_XPView: ForeverButRetail_XPView
 
 ignore:
   - docs
