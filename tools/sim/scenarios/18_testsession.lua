@@ -41,6 +41,16 @@ return {
             t:Check(type(item.text) == "string" and item.text ~= "", "Testpunkt ohne Text: " .. tostring(item.id))
             ids[item.id or "?"] = true
         end
+        -- Every loaded module (base and extension) has at least one point, so new extensions get tested too.
+        local covered = {}
+        for _, item in ipairs(ns.TEST_SESSION_ITEMS) do
+            if item.module then
+                covered[item.module] = true
+            end
+        end
+        for _, name in ipairs(ns.moduleOrder) do
+            t:Check(covered[name], "Kein Testpunkt für Modul " .. name .. " (Core/TestSessionData.lua)")
+        end
 
         -- Yes on A1 via the real button, second click clears, No on A5 with a note.
         local row = FindRow(window, "A1")
