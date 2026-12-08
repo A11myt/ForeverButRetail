@@ -325,6 +325,16 @@ function ns:RunSelfTest(trigger)
     local checks = result.checks
     checks.retailData = self.retailAtlas and tostring(CountKeys(self.retailAtlas)) or "none"
     checks.retailArtActive = tostring(self.retailArtActive)
+    -- Stored error log (/fbr report, Core/Diagnostics.lua): "<total> (<module> <count>, ...)".
+    if self.GetErrorCounts then
+        local parts, total = {}, 0
+        for module, count in pairs(self:GetErrorCounts()) do
+            parts[#parts + 1] = ("%s %d"):format(module, count)
+            total = total + count
+        end
+        table.sort(parts)
+        checks.storedErrors = #parts > 0 and ("%d (%s)"):format(total, table.concat(parts, ", ")) or "0"
+    end
     checks.retailMainBar = ("%d/12"):format(CountRetailButtons("ActionButton", 12))
     checks.retailBar2 = ("%d/12"):format(CountRetailButtons("MultiBarBottomLeftButton", 12))
     local hud = self.modules.Bars and self.modules.Bars.Hud

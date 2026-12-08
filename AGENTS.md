@@ -231,7 +231,8 @@ Die Version steht **nur** in den TOCs (`## Version`), für Basis und alle Erweit
   = luacheck mit den WoW-Globals der Forever-API. Fängt Lua-/API-/Taint-Fehler früh ab, ersetzt aber keinen Ingame-Test
   (kein Rendering). Neue Features bekommen ein Szenario in `tools/sim/scenarios/` (siehe `tools/sim/README.md`).
 - **Ingame-Testsession:** `/fbr test` (Entwicklermodus) – Checkliste mit Ja/Nein/Notiz, Antworten in
-  `ForeverButRetailDB.testSession`; Auswertung `tools/read-testsession.sh <SavedVariables/ForeverButRetail.lua>`.
+  `ForeverButRetailDB.testSession`; Auswertung `tools/read-testsession.sh <SavedVariables/ForeverButRetail.lua>` (mit Fehlerprotokoll; allein
+  `tools/read-report.sh`).
   Neue Erweiterung → Stichprobenpunkt in `Core/TestSessionData.lua` und `docs/testsession-checkliste.md` (der Simulator
   meldet Module ohne Testpunkt).
 - Jede Änderung im Ergebnis mit kurzer Test-Anleitung abschließen (was ingame prüfen, welcher Slash-Command).

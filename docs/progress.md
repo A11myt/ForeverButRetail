@@ -81,7 +81,7 @@ Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Exp
 - [x] `Core/Startup.lua` – `ADDON_LOADED` → DB + `OnInitialize`; `PLAYER_LOGIN` → `OnEnable` + Optionen
 - [x] `Locales/enUS.lua`, `Locales/deDE.lua` (fehlende Keys zeigen den Key selbst)
 - [x] Fix: `module.enabled` wird vor `OnEnable` gesetzt
-- [~] **Fehlerprotokoll + Fehlerbericht** (`Core/Diagnostics.lua`, `Core/Report.lua`): eigene Fehler anonymisiert über /reload hinweg (Modul aus dem Pfad, Wiederholungen gezählt, BugGrabber-Import), `/fbr report` Kopiertext, Chat-Hinweis einmal je Sitzung, Fehlerzahl in `/fbr list`; alle Hooks über `ns:Hook`/`ns:HookScript` (SafeCall), Timer/OnUpdate über `ns:After`/`ns:NewTicker`/`ns:SetScript`, Fehlerzahl im Modul-Tooltip + Abschalt-Knöpfe im Bericht + Fehlerbremse (Opt-in), Testsession A7, Szenario `19_report`, 2026-12-08
+- [~] **Fehlerprotokoll + Fehlerbericht** (`Core/Diagnostics.lua`, `Core/Report.lua`): eigene Fehler anonymisiert über /reload hinweg (Modul aus dem Pfad, Wiederholungen gezählt, BugGrabber-Import), `/fbr report` Kopiertext, Chat-Hinweis einmal je Sitzung, Fehlerzahl in `/fbr list`; alle Hooks über `ns:Hook`/`ns:HookScript` (SafeCall), Timer/OnUpdate über `ns:After`/`ns:NewTicker`/`ns:SetScript`, Fehlerzahl im Modul-Tooltip + Abschalt-Knöpfe im Bericht + Fehlerbremse (Opt-in), Auslesen ohne Spiel `tools/read-report.sh` (auch in `read-testsession.sh`), Selbsttest `storedErrors`, Testsession A7, Szenario `19_report`, 2026-12-08
 - [ ] Ingame-Test Core (siehe unten)
 
 **Test Core:**
