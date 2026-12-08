@@ -93,6 +93,128 @@ function ns:ResetTestSession()
     end
 end
 
+
+-- Automatic hints ------------------------------------------------------------------------------
+-- What the addon can see itself, shown under the point: ("text", "ok"|"bad"|nil). Never a verdict –
+-- the maintainer still answers; the hint only says where to look.
+
+local seenEvents = {}   -- event -> true once it fired this session (situation reached)
+local reminded = {}     -- item id -> true once its chat reminder was printed this session
+
+local function CountLogged(pattern)
+    local count = 0
+    for _, message in ipairs(ns.errorLog) do
+        if not pattern or message:find(pattern) then
+            count = count + 1
+        end
+    end
+    return count
+end
+
+local function CountRetailButtons(prefix, count)
+    local retail = 0
+    for index = 1, count do
+        local button = _G[prefix .. index]
+        local normal = button and button.GetNormalTexture and button:GetNormalTexture()
+        if normal and normal.comfyRetailAtlas then
+            retail = retail + 1
+        end
+    end
+    return retail
+end
+
+local function ConflictList()
+    local names = {}
+    if ns.GetConflict then
+        for _, part in ipairs({ "actionBars", "unitFrames", "bags", "minimap", "tooltips" }) do
+            local other = ns:GetConflict(part)
+            if other and not tContains(names, other) then
+                names[#names + 1] = other
+            end
+        end
+    end
+    return names
+end
+
+local AUTO_HINTS = {
+    A1 = function()
+        local errors = CountLogged()
+        if errors == 0 then
+            return L["TestSession_HintNoErrors"], "ok"
+        end
+        return L["TestSession_HintErrors"]:format(errors), "bad"
+    end,
+    B1 = function()
+        local retail = CountRetailButtons("ActionButton", 12)
+        return L["TestSession_HintButtons"]:format(retail), retail == 12 and "ok" or "bad"
+    end,
+    B4 = function()
+        if ns.retailArtActive then
+            return L["TestSession_HintRetailArt"], "ok"
+        end
+        return L["TestSession_HintNoRetailArt"], "bad"
+    end,
+    C1 = function()
+        local blocked = CountLogged("ADDON_ACTION")
+        if blocked > 0 then
+            return L["TestSession_HintBlocked"]:format(blocked), "bad"
+        end
+        return L["TestSession_HintNotBlocked"], "ok"
+    end,
+    E1 = function()
+        local names = ConflictList()
+        if #names == 0 then
+            return L["TestSession_HintNoOtherAddons"]
+        end
+        return L["TestSession_HintOtherAddons"]:format(table.concat(names, ", ")), "ok"
+    end,
+}
+
+-- text, status for the row under a point (nil: nothing to say).
+function ns:GetTestItemHint(item)
+    if not self:IsTestItemAvailable(item) then
+        return L["TestSession_NotLoaded"]:format(item.module)
+    end
+    local auto = AUTO_HINTS[item.id]
+    if auto then
+        local ok, text, status = pcall(auto)
+        if ok and text then
+            return text, status
+        end
+    end
+    if item.event then
+        if seenEvents[item.event] then
+            return L["TestSession_HintSituationSeen"], "ok"
+        end
+        return L["TestSession_HintSituationOpen"]
+    end
+end
+
+-- Short answer for chat/Discord: "Testsession 0.6.0 (12/43): alles Ja außer A5 (Notiz), D14 · offen: B3".
+function ns:GetTestSessionSummary()
+    local answered, total = self:GetTestSessionProgress()
+    local noList, openList = {}, {}
+    for _, item in ipairs(ns.TEST_SESSION_ITEMS) do
+        local result = self:GetTestResult(item.id)
+        local state = result and result.s
+        if state == "no" then
+            noList[#noList + 1] = result.note and ("%s (%s)"):format(item.id, result.note) or item.id
+        elseif not state and self:IsTestItemAvailable(item) and not item.optional then
+            openList[#openList + 1] = item.id
+        end
+    end
+    local text = L["TestSession_SummaryHead"]:format(tostring(self.version), answered, total)
+    if #noList == 0 then
+        text = text .. L["TestSession_SummaryAllYes"]
+    else
+        text = text .. L["TestSession_SummaryExcept"]:format(table.concat(noList, ", "))
+    end
+    if #openList > 0 then
+        text = text .. L["TestSession_SummaryOpen"]:format(table.concat(openList, ", "))
+    end
+    return text
+end
+
 -- Window ---------------------------------------------------------------------------------------
 
 -- Flat list for the scroll frame: section headers followed by their points.
@@ -152,10 +274,14 @@ local function UpdateRow(row, entry)
     row.text:SetText(item.text)
     row.text:SetTextColor(available and 1 or 0.5, available and 1 or 0.5, available and 1 or 0.5)
     row.text:Show()
-    if available then
-        row.hint:SetText("")
+    local hint, status = ns:GetTestItemHint(item)
+    row.hint:SetText(hint or "")
+    if status == "ok" then
+        row.hint:SetTextColor(0.3, 0.85, 0.3)
+    elseif status == "bad" then
+        row.hint:SetTextColor(1, 0.35, 0.3)
     else
-        row.hint:SetText(L["TestSession_NotLoaded"]:format(item.module))
+        row.hint:SetTextColor(0.6, 0.6, 0.6)
     end
     row.hint:Show()
     row.yes:Show(); row.no:Show(); row.note:Show()
@@ -229,7 +355,7 @@ local function CreateRow(parent, index)
     row.text:SetWordWrap(true)
     row.text:SetMaxLines(2)
 
-    row.hint = row:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
+    row.hint = row:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     row.hint:SetPoint("BOTTOMLEFT", 34, 2)
     row.hint:SetWidth(300)
     row.hint:SetJustifyH("LEFT")
@@ -287,9 +413,42 @@ local function CreateWindow()
         frame.rows[index] = CreateRow(frame, index)
     end
 
+    local summary = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
+    summary:SetSize(110, 22)
+    summary:SetPoint("BOTTOMRIGHT", -14, 12)
+    summary:SetText(L["TestSession_SummaryButton"])
+    frame.summaryButton = summary
+
+    -- Read-only copy field for the short answer (Ctrl+C), same idea as the Chat extension's URL box.
+    local copy = CreateFrame("EditBox", nil, frame, "InputBoxTemplate")
+    copy:SetAutoFocus(false)
+    copy:SetHeight(20)
+    copy:SetPoint("BOTTOMLEFT", 22, 13)
+    copy:SetPoint("RIGHT", summary, "LEFT", -10, 0)
+    copy:SetScript("OnEscapePressed", function(self) self:ClearFocus(); self:Hide() end)
+    copy:SetScript("OnEnterPressed", function(self) self:ClearFocus(); self:Hide() end)
+    copy:SetScript("OnTextChanged", function(self)
+        if self:GetText() ~= (frame.summaryText or "") then
+            self:SetText(frame.summaryText or "")
+        end
+        self:HighlightText()
+    end)
+    copy:SetScript("OnHide", function() frame.footer:Show() end)
+    copy:Hide()
+    frame.copy = copy
+
+    summary:SetScript("OnClick", function()
+        frame.summaryText = ns:GetTestSessionSummary()
+        frame.footer:Hide()
+        copy:Show()
+        copy:SetText(frame.summaryText)
+        copy:SetFocus()
+        copy:HighlightText()
+    end)
+
     local footer = frame:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
     footer:SetPoint("BOTTOMLEFT", 16, 18)
-    footer:SetPoint("BOTTOMRIGHT", -16, 18)
+    footer:SetPoint("RIGHT", summary, "LEFT", -10, 0)
     footer:SetJustifyH("LEFT")
     footer:SetText(L["TestSession_Footer"])
     frame.footer = footer
@@ -299,6 +458,10 @@ local function CreateWindow()
 end
 
 function ns:ShowTestSession()
+    local db = self:GetTestSessionDB()
+    if db then
+        db.started = db.started or (GetServerTime and GetServerTime() or 0)
+    end
     window = window or CreateWindow()
     window:Show()
     Refresh()
@@ -317,6 +480,10 @@ local function HandleSlash(args)
         Refresh()
         return
     end
+    if args == "summary" then
+        ns:Print(ns:GetTestSessionSummary())
+        return
+    end
     if window and window:IsShown() then
         window:Hide()
     else
@@ -325,3 +492,52 @@ local function HandleSlash(args)
 end
 
 ns:RegisterSlashCommand("test", HandleSlash, "Help_Test", true)
+
+-- Reminders: when a point's situation comes up (merchant, trainer, flight master …), say once per session
+-- which point to check now. Only in developer mode and only once the session was opened (db.started).
+local function OnSituation(_, event)
+    seenEvents[event] = true
+    local db = ns:IsDevMode() and ns:GetTestSessionDB()
+    if not (db and db.started) then
+        return
+    end
+    for _, item in ipairs(ns.TEST_SESSION_ITEMS) do
+        local result = db.results[item.id]
+        if item.event == event and not reminded[item.id] and not (result and result.s)
+            and ns:IsTestItemAvailable(item) then
+            reminded[item.id] = true
+            ns:Print(L["TestSession_Reminder"], item.id, item.text)
+        end
+    end
+    Refresh()
+end
+
+local situationOwner = {}
+local loginOwner = {}
+ns:RegisterEvent("PLAYER_LOGIN", loginOwner, function()
+    ns:UnregisterEvent("PLAYER_LOGIN", loginOwner)
+    local events = {}
+    for _, item in ipairs(ns.TEST_SESSION_ITEMS) do
+        if item.event and not events[item.event] then
+            events[item.event] = true
+            ns:RegisterEvent(item.event, situationOwner, OnSituation)
+        end
+    end
+end)
+
+-- For the report (tools/read-testsession.sh): which points could not be tested because their module was
+-- off or not loaded. Written at logout, the moment WoW saves the SavedVariables.
+local logoutOwner = {}
+ns:RegisterEvent("PLAYER_LOGOUT", logoutOwner, function()
+    local db = ns.db and type(ns.db.testSession) == "table" and ns.db.testSession
+    if not (db and db.started) then
+        return
+    end
+    local skipped = {}
+    for _, item in ipairs(ns.TEST_SESSION_ITEMS) do
+        if not ns:IsTestItemAvailable(item) then
+            skipped[#skipped + 1] = item.id
+        end
+    end
+    db.skipped = skipped
+end)

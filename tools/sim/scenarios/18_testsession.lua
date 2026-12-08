@@ -74,6 +74,28 @@ return {
         local answered, total, no = ns:GetTestSessionProgress()
         t:Check(answered == 2 and no == 1 and total >= 10, ("Fortschritt falsch: %d/%d, %d Nein"):format(answered, total, no))
 
+        -- Short answer names the "no" with its note and the open points; the button fills the copy field.
+        local summary = ns:GetTestSessionSummary()
+        t:Check(summary:find("A5 (Umlaut kaputt)", 1, true) and summary:find("B1", 1, true) ~= nil,
+            "Kurzantwort ohne Nein/offene Punkte: " .. summary)
+        window.summaryButton:Click()
+        t:Check(window.copy:IsShown() and window.copy:GetText() == summary, "Kurzantwort-Feld nicht gefüllt")
+
+        -- Hints: A1 knows the own error log, B1 counts Retail buttons.
+        local hint, status = ns:GetTestItemHint(ns.TEST_SESSION_ITEMS[1])
+        t:Check(hint ~= nil and status ~= nil, "A1 ohne automatischen Hinweis")
+
+        -- Reminder: opening a merchant names D4 once (Merchant loaded, D4 still open).
+        if t:Module("Merchant") and t:Module("Merchant").enabled then
+            t:ClearChat()
+            t:Fire("MERCHANT_SHOW")
+            t:Check(t:ChatContains("D4"), "keine Erinnerung an D4 beim Händler")
+            t:ClearChat()
+            t:Fire("MERCHANT_SHOW")
+            t:Check(not t:ChatContains("D4"), "Erinnerung an D4 doppelt")
+            t:Fire("MERCHANT_CLOSED")
+        end
+
         -- "Open only" hides answered points.
         window.onlyOpen = true
         ns.RefreshTestSession()
