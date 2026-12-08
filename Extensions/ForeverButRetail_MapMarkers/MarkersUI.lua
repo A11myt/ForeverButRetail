@@ -131,7 +131,7 @@ local function CreateWindow()
     end)
     -- Distances change while walking: refresh once a second while open.
     frame.elapsed = 0
-    frame:SetScript("OnUpdate", function(self, elapsed)
+    ns:SetScript(frame, "OnUpdate", function(self, elapsed)
         self.elapsed = self.elapsed + elapsed
         if self.elapsed > 1 then
             self.elapsed = 0

@@ -99,3 +99,31 @@ function ns:HookScript(frame, script, handler)
         ns:SafeCall(handler, ...)
     end)
 end
+
+-- C_Timer.After / C_Timer.NewTicker with the callback run through SafeCall: errors land in the error
+-- log (/fbr report) even without BugGrabber. Same arguments and return value as C_Timer.
+function ns:After(seconds, callback)
+    return C_Timer.After(seconds, function(...)
+        ns:SafeCall(callback, ...)
+    end)
+end
+
+function ns:NewTicker(seconds, callback, iterations)
+    return C_Timer.NewTicker(seconds, function(...)
+        ns:SafeCall(callback, ...)
+    end, iterations)
+end
+
+-- frame:SetScript(script, handler) through SafeCall (handler nil clears the script). An OnUpdate
+-- handler that fails is stopped: it would otherwise raise the same error every frame and cost FPS.
+function ns:SetScript(frame, script, handler)
+    if not handler then
+        frame:SetScript(script, nil)
+        return
+    end
+    frame:SetScript(script, function(...)
+        if not ns:SafeCall(handler, ...) and script == "OnUpdate" then
+            frame:SetScript("OnUpdate", nil)
+        end
+    end)
+end

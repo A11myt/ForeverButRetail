@@ -65,7 +65,7 @@ end
 
 function Setup:OnEnable()
     self:EnableTrackerAvoid()
-    C_Timer.After(APPLY_DELAY, function()
+    ns:After(APPLY_DELAY, function()
         if not Setup.enabled then
             return
         end

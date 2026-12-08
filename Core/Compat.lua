@@ -72,7 +72,7 @@ end
 local owner = {}
 ns:RegisterEvent("PLAYER_LOGIN", owner, function()
     ns:UnregisterEvent("PLAYER_LOGIN", owner)
-    C_Timer.After(NOTICE_DELAY, function()
+    ns:After(NOTICE_DELAY, function()
         ns:SafeCall(PrintNotice)
     end)
 end)

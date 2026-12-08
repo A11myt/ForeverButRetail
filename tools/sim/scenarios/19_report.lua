@@ -95,6 +95,30 @@ return {
         t:Check(#ns:GetErrors() <= 30, "Fehlerprotokoll nicht begrenzt: " .. #ns:GetErrors())
         t:Check(ns:GetErrorCounts().Core ~= nil, "Zählung je Modul fehlt")
 
+        -- Timers and OnUpdate through SafeCall: the error is logged, a failing OnUpdate stops.
+        ns:ClearErrors()
+        local env = t.sim.env
+        local oldHandler = env.geterrorhandler()
+        local raised = 0
+        env.seterrorhandler(function() raised = raised + 1 end)
+        local tickerRuns = 0
+        ns:After(0.1, function() error("timer boom") end)
+        local ticker = ns:NewTicker(0.1, function() tickerRuns = tickerRuns + 1 end, 2)
+        local frame = env.CreateFrame("Frame")
+        local updates = 0
+        ns:SetScript(frame, "OnUpdate", function()
+            updates = updates + 1
+            error("onupdate boom")
+        end)
+        t:Advance(1)
+        env.seterrorhandler(oldHandler)
+        t:Check(Find(ns, "timer boom") ~= nil, "Timer-Fehler nicht protokolliert")
+        t:Check(tickerRuns == 2 and ticker and ticker.Cancel, "ns:NewTicker läuft nicht wie C_Timer")
+        local onUpdate = Find(ns, "onupdate boom")
+        t:Check(onUpdate and onUpdate.count == 1 and updates == 1 and not frame:GetScript("OnUpdate"),
+            "fehlerhaftes OnUpdate nicht gestoppt: " .. updates .. "x")
+        t:Check(raised == 2, "Fehler nicht an den Fehler-Handler gemeldet: " .. raised)
+
         t:Slash("/fbr report clear")
         t:Check(#ns:GetErrors() == 0, "/fbr report clear leert das Protokoll nicht")
     end,

@@ -290,7 +290,7 @@ local function OnFrameContentChanged(_, event, unit)
     end
     if not rescanPending then
         rescanPending = true
-        C_Timer.After(0, RescanUnitFrames)
+        ns:After(0, RescanUnitFrames)
     end
 end
 

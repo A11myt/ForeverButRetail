@@ -456,7 +456,7 @@ end, "Help_SelfTest", true)
 local selfTestOwner = {}
 ns:RegisterEvent("PLAYER_LOGIN", selfTestOwner, function()
     ns:UnregisterEvent("PLAYER_LOGIN", selfTestOwner)
-    C_Timer.After(LOGIN_DELAY, function()
+    ns:After(LOGIN_DELAY, function()
         if ns:IsDevMode() then
             ns:SafeCall(ns.RunSelfTest, ns, "login")
         end

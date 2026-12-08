@@ -412,11 +412,11 @@ local function CreateModelPanel(info)
     end
     model:SetScript("OnMouseDown", function(self)
         self.dragX = GetCursorPosition()
-        self:SetScript("OnUpdate", RotateWithCursor)
+        ns:SetScript(self, "OnUpdate", RotateWithCursor)
     end)
     model:SetScript("OnMouseUp", function(self)
         self.dragX = nil
-        self:SetScript("OnUpdate", nil)
+        ns:SetScript(self, "OnUpdate", nil)
     end)
     local shadowFrame = CreateFrame("Frame", nil, panel)
     shadowFrame:SetAllPoints()

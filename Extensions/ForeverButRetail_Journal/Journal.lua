@@ -508,7 +508,7 @@ local function OnItemInfoReceived(self, _, itemID, success)
         return
     end
     refreshQueued = true
-    C_Timer.After(0.2, function()
+    ns:After(0.2, function()
         refreshQueued = false
         if self.enabled then
             self:RefreshWindow()
@@ -629,7 +629,7 @@ local function CheckDataLoot(self, pass)
     end
     self.db.lootCheck = check
     if not isLast then
-        C_Timer.After(LOOT_CHECK_DELAYS[pass + 1], function()
+        ns:After(LOOT_CHECK_DELAYS[pass + 1], function()
             ns:SafeCall(CheckDataLoot, self, pass + 1)
         end)
     end

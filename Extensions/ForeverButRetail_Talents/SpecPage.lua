@@ -449,7 +449,7 @@ local function ScheduleRefresh()
         return
     end
     refreshPending = true
-    C_Timer.After(0, function()
+    ns:After(0, function()
         refreshPending = false
         ns:SafeCall(Refresh)
     end)
@@ -588,7 +588,7 @@ end
 
 -- TalentsUI creates its bar one frame after the window shows; look a moment later.
 local function ScheduleAttach()
-    C_Timer.After(0.1, function()
+    ns:After(0.1, function()
         ns:SafeCall(AttachSpecButton)
     end)
 end

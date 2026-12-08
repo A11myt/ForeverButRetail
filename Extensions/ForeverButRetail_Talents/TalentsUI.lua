@@ -107,7 +107,7 @@ local function CreateBar()
         end
         self.confirmUntil = GetTime() + CONFIRM_SECONDS
         self:SetText(L["Talents_PlanClearConfirm"])
-        C_Timer.After(CONFIRM_SECONDS, function()
+        ns:After(CONFIRM_SECONDS, function()
             if self.confirmUntil and GetTime() > self.confirmUntil then
                 self.confirmUntil = nil
                 self:SetText(L["Talents_PlanClear"])
@@ -344,7 +344,7 @@ ScheduleRefresh = function()
         return
     end
     refreshPending = true
-    C_Timer.After(0, function()
+    ns:After(0, function()
         refreshPending = false
         ns:SafeCall(Refresh)
     end)

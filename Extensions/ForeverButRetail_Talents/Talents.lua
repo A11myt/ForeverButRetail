@@ -802,7 +802,7 @@ local function RemindNextPoint(self)
 end
 
 local function ScheduleReminder(self)
-    C_Timer.After(REMINDER_DELAY, function()
+    ns:After(REMINDER_DELAY, function()
         if self.enabled then
             ns:SafeCall(RemindNextPoint, self)
         end
@@ -811,7 +811,7 @@ end
 
 local function OnLoginOrConfig(self)
     -- Configs may arrive a moment after login; dump once they exist.
-    C_Timer.After(2, function()
+    ns:After(2, function()
         self:TryAutoDump()
     end)
 end

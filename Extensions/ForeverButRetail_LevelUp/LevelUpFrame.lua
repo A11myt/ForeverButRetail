@@ -236,7 +236,7 @@ function LevelUp:ShowBanner(info)
     -- Token so an older timer cannot close a newer banner.
     self.bannerToken = (self.bannerToken or 0) + 1
     local token = self.bannerToken
-    C_Timer.After(self.db.duration, function()
+    ns:After(self.db.duration, function()
         if self.bannerToken == token then
             self:HideBanner()
         end

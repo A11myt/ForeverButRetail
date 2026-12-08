@@ -239,7 +239,7 @@ local function SetupEscapeKey(frame)
         if key == "ESCAPE" then
             self:SetPropagateKeyboardInput(false)
             self:Hide()
-            C_Timer.After(0, function()
+            ns:After(0, function()
                 ns:RunOutOfCombat(function() self:SetPropagateKeyboardInput(true) end, "JournalWindow:Keyboard")
             end)
         else

@@ -14,7 +14,7 @@ Kein Ersatz des Blizzard-UIs, sondern **Reskin + Zusatzmodule**. Alles, was Bliz
   (`## Dependencies: ForeverButRetail`, `## Group: ForeverButRetail`, `## Category: |cff66ccffForever|rButRetail`), eigenen
   Texten (`Locales.lua`) und eigenen Daten. In der Addon-Liste erscheint sie eingeklappt unter der Basis und ist dort einzeln abschaltbar.
 - Erweiterungen nutzen nur die öffentliche Basis-API `ForeverButRetail` (= `ns` der Basis): `RegisterModule`, `RegisterEvent`, `RegisterUnitEvent` (nur für bestimmte Einheiten, z.B. "player" – spart CPU),
-  `Hook`/`HookScript` (Hooks über `SafeCall`), `RecordError`, `RegisterSlashCommand` (3. Argument: Locale-Key des Hilfetexts für `/fbr help`, 4.: nur im Entwicklermodus), `RunOutOfCombat`, `GetCharacterKey` (Name bzw. Name-Realm), `L`, `SetRetailAtlas`/`RetailizeFrame`, `SetMinimapButtonShown`, `CreateWindow`/`AddWindowSection`
+  `Hook`/`HookScript` (Hooks über `SafeCall`), `After`/`NewTicker`/`SetScript` (Timer/OnUpdate über `SafeCall`), `RecordError`, `RegisterSlashCommand` (3. Argument: Locale-Key des Hilfetexts für `/fbr help`, 4.: nur im Entwicklermodus), `RunOutOfCombat`, `GetCharacterKey` (Name bzw. Name-Realm), `L`, `SetRetailAtlas`/`RetailizeFrame`, `SetMinimapButtonShown`, `CreateWindow`/`AddWindowSection`
   (gemeinsamer Fenster-Stil, `Core/Window.lua`), `IsSecret`, `GetAtlasName` usw. Ihre Daten liegen in `ForeverButRetailDB.modules[<Name>]`. Gemeinsame Helfer gehören in die Basis, nicht kopiert in Erweiterungen.
 - Neue Features **standardmäßig als Erweiterung** bauen; in die Basis nur, was zum Standard-Styling oder Core gehört.
 - Andere UI-Addons (ElvUI, Bartender, Bagnon, SexyMap, TipTac …): Bereiche, die sie übernehmen, fragen `ns:GetConflict(part)`
@@ -124,6 +124,8 @@ comfyUi/            # Basis, wird als AddOns\ForeverButRetail ausgeliefert (tool
 - Keine Blizzard-Funktionen überschreiben. Nur `hooksecurefunc` bzw. `HookScript` verwenden – und zwar über
   `ns:Hook([tabelle,] name, fn)` / `ns:HookScript(frame, script, fn)` (Core/Init.lua): die laufen über `SafeCall`, ein
   Fehler in unserem Hook landet im Fehlerprotokoll (`/fbr report`) und bricht Blizzards aufrufenden Code nicht ab.
+  Ebenso Timer und OnUpdate: `ns:After`/`ns:NewTicker` statt `C_Timer.After`/`NewTicker`, `ns:SetScript(frame, "OnUpdate", fn)`
+  statt `frame:SetScript` (ein fehlerhaftes OnUpdate stoppt sich, statt jeden Frame denselben Fehler zu werfen).
 - Keine globalen Blizzard-Tabellen verändern.
 - **Weltkarte nicht unnötig anfassen** (BugGrabber 2026-12-02): `SetScale`/`SetPoint`/`PlayerMovementFrameFader.AddDeferredFrame` auf `WorldMapFrame` aus Addon-Code machen Blizzards Karten-Refresh unsauber (Taint) – öffnet man die Karte danach im Kampf, wird `SetPassThroughButtons` der Quest-Pins blockiert. Nur ändern, wenn der Nutzer vom Standard abweicht, nie im Kampf (MapAdjust).
 - Verbotene (forbidden) Frames beim Durchlaufen von `GetChildren` überspringen (`frame:IsForbidden()`), z.B. im Handelsfenster.

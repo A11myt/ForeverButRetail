@@ -270,7 +270,7 @@ ns:AddErrorListener(function(entry, isNew)
         return
     end
     ns.errorHinted = true
-    C_Timer.After(HINT_DELAY, function()
+    ns:After(HINT_DELAY, function()
         local settings = ns:GetUISettings()
         if settings and settings.errorHint ~= false then
             ns:Print(L["Report_ChatHint"], entry.module or "?")

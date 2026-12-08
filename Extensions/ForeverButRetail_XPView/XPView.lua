@@ -196,7 +196,7 @@ local function CreateHUD()
     hud:SetScript("OnLeave", GameTooltip_Hide)
 
     hud.elapsed = 0
-    hud:SetScript("OnUpdate", function(self, elapsed)
+    ns:SetScript(hud, "OnUpdate", function(self, elapsed)
         self.elapsed = self.elapsed + elapsed
         if self.elapsed >= UPDATE_INTERVAL then
             self.elapsed = 0

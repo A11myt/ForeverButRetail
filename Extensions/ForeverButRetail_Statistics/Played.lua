@@ -102,7 +102,7 @@ function Statistics:EnablePlayed()
         session.total, session.level = entry.total, entry.levelTime or 0
     end
     if (not entry.total or self.db.playedExact) and RequestTimePlayed and C_Timer and C_Timer.After then
-        C_Timer.After(REQUEST_DELAY, function()
+        ns:After(REQUEST_DELAY, function()
             if Statistics.enabled then
                 RequestTimePlayed()
             end

@@ -83,7 +83,7 @@ local function BuyNext()
     BuyMerchantItem(run.index, count)
     run.left = run.left - count
     if run.left > 0 then
-        C_Timer.After(BUY_STEP, BuyNext)
+        ns:After(BUY_STEP, BuyNext)
     else
         run = nil
     end

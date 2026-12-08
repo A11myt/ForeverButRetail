@@ -422,7 +422,7 @@ function Quests:OnQuestAccepted(_, questID)
         lastTurnIn = nil
     end
     -- The log entry (and its text) may not be ready in the same frame.
-    C_Timer.After(1, function()
+    ns:After(1, function()
         if Quests.enabled then
             Quests:CacheQuestText(questID)
         end
@@ -495,7 +495,7 @@ function Quests:RequestRefresh()
         return
     end
     refreshPending = true
-    C_Timer.After(0.2, function()
+    ns:After(0.2, function()
         refreshPending = false
         if Quests.enabled and Quests:IsWindowShown() then
             Quests:RefreshWindow()
@@ -516,7 +516,7 @@ function Quests:OnEnable()
     ns:RegisterEvent("QUEST_TURNED_IN", self, self.OnQuestTurnedIn)
     ns:RegisterEvent("QUEST_ACCEPTED", self, self.OnQuestAccepted)
     -- The quest log is filled shortly after login.
-    C_Timer.After(5, function()
+    ns:After(5, function()
         if Quests.enabled then
             Quests:CacheLogTexts()
         end

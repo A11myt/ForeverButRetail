@@ -103,7 +103,7 @@ end
 -- Called from Setup:OnEnable.
 function Setup:EnableTrackerAvoid()
     for _, delay in ipairs(FIND_DELAYS) do
-        C_Timer.After(delay, function()
+        ns:After(delay, function()
             if Setup.enabled then
                 FindTrackers()
             end

@@ -544,7 +544,7 @@ function Waypoint:OnEnable()
     UpdateMouse()
     accumulated = UPDATE_INTERVAL -- update on the first tick
     driver = driver or CreateFrame("Frame")
-    driver:SetScript("OnUpdate", Tick)
+    ns:SetScript(driver, "OnUpdate", Tick)
     driver:Show()
 
     ns:RegisterSlashCommand("waypoint", function(args)
@@ -576,7 +576,7 @@ end
 
 function Waypoint:OnDisable()
     if driver then
-        driver:SetScript("OnUpdate", nil)
+        ns:SetScript(driver, "OnUpdate", nil)
     end
     if frame then
         frame:Hide()

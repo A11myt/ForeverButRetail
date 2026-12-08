@@ -170,7 +170,7 @@ local function WarmSeed()
             i = i + 1
         end
         if i <= #ids and C_Timer and C_Timer.After then
-            C_Timer.After(1, step)
+            ns:After(1, step)
         end
     end
     step()
@@ -181,7 +181,7 @@ ns:RegisterEvent("PLAYER_LOGIN", owner, function()
     ns:SafeCall(ScanBags)
     -- Delay the warm so it never competes with the login rush.
     if C_Timer and C_Timer.After then
-        C_Timer.After(8, WarmSeed)
+        ns:After(8, WarmSeed)
     end
 end)
 ns:RegisterEvent("PLAYER_EQUIPMENT_CHANGED", owner, ScanEquipped)
@@ -245,7 +245,7 @@ local function ProcessReplicateBatch()
         replicateIndex = replicateIndex + 1
     end
     if replicateIndex < n and C_Timer and C_Timer.After then
-        C_Timer.After(0, function() -- continue next frame
+        ns:After(0, function() -- continue next frame
             if not ns:SafeCall(ProcessReplicateBatch) then
                 replicateRunning = false
             end

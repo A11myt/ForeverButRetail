@@ -69,8 +69,8 @@ local function CreateButton(spec)
     button:SetHighlightTexture(HIGHLIGHT, "ADD")
 
     button:SetScript("OnClick", function() spec.onClick() end)
-    button:SetScript("OnDragStart", function(self) self:SetScript("OnUpdate", FollowCursor) end)
-    button:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
+    button:SetScript("OnDragStart", function(self) ns:SetScript(self, "OnUpdate", FollowCursor) end)
+    button:SetScript("OnDragStop", function(self) ns:SetScript(self, "OnUpdate", nil) end)
     button:SetScript("OnEnter", ShowTooltip)
     button:SetScript("OnLeave", GameTooltip_Hide)
     return button
