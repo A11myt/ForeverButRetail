@@ -10,7 +10,7 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 | Bereich | Fortschritt | ✓ | ~ | Punkte |
 |---|---|---|---|---|
 | 0. Grundlagen | `█████████████▓▓▓▓▓▓▓` | 14 | 7 | 14/21 |
-| 1. Core | `██████████▓▓▓▓▓▓▓▓▓░` | 8 | 7 | 8/16 |
+| 1. Core | `█████████▓▓▓▓▓▓▓▓▓░░` | 8 | 8 | 8/17 |
 | 2. LevelUp | `██████████▓▓▓▓▓▓▓▓░░` | 4 | 3 | 4/8 |
 | 3. Bars | `█████████▓▓▓▓▓▓▓▓▓░░` | 10 | 10 | 10/22 |
 | 4. Setup | `███████▓▓▓▓▓▓▓▓▓▓▓░░` | 3 | 6 | 3/10 |
@@ -32,7 +32,7 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 | 18. AutoQuest | `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░` | 0 | 3 | 0/4 |
 | 19. Gruppensuche | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 2 | 4 | 2/6 |
 | 20. Simulator (Linux) | `████████████████████` | 18 | 0 | 18/18 |
-| **Gesamt** | `████████▓▓▓▓▓▓▓▓▓▓░░` | **79** | **96** | **79/197 (40 %)** – mit ungetestetem Code 175/197 (89 %) |
+| **Gesamt** | `████████▓▓▓▓▓▓▓▓▓▓░░` | **79** | **97** | **79/198 (40 %)** – mit ungetestetem Code 176/198 (89 %) |
 
 Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Export). Bars mit Original-Retail-Grafik ingame bestätigt (Buttons, Mikromenü, XP-Leiste)
 
@@ -81,6 +81,7 @@ Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Exp
 - [x] `Core/Startup.lua` – `ADDON_LOADED` → DB + `OnInitialize`; `PLAYER_LOGIN` → `OnEnable` + Optionen
 - [x] `Locales/enUS.lua`, `Locales/deDE.lua` (fehlende Keys zeigen den Key selbst)
 - [x] Fix: `module.enabled` wird vor `OnEnable` gesetzt
+- [~] **Fehlerprotokoll + Fehlerbericht** (`Core/Diagnostics.lua`, `Core/Report.lua`): eigene Fehler anonymisiert über /reload hinweg (Modul aus dem Pfad, Wiederholungen gezählt, BugGrabber-Import), `/fbr report` Kopiertext, Chat-Hinweis einmal je Sitzung, Fehlerzahl in `/fbr list`; alle Hooks über `ns:Hook`/`ns:HookScript` (SafeCall), Testsession A7, Szenario `19_report`, 2026-12-08
 - [ ] Ingame-Test Core (siehe unten)
 
 **Test Core:**

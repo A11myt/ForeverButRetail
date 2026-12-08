@@ -31,6 +31,8 @@ ns.TEST_SESSION_ITEMS = {
     { id = "A5", section = "A", text = "/fbr help: Grundbefehle + ein Befehl je Erweiterung, keine kaputten Zeichen" },
     { id = "A6", section = "A",
       text = "Addon-Liste (Charakterauswahl): eigenes Icon, Erweiterungen eingeklappt unter der Basis" },
+    { id = "A7", section = "A",
+      text = "/fbr report: Fenster mit Bericht, „Alles markieren“ + Strg+C kopiert ihn; kein Charaktername darin" },
 
     -- B · Basis – Retail-Look
     { id = "B1", section = "B", module = "Bars",

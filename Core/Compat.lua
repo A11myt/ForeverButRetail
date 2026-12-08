@@ -23,6 +23,8 @@ local CONFLICTS = {
 -- Parts in the order of the login notice.
 local PART_ORDER = { "actionBars", "hud", "unitFrames", "castBar", "bags", "minimap", "worldmap", "windows", "tooltips", "layout" }
 local NOTICE_DELAY = 4
+-- Read by the bug report (Core/Report.lua).
+ns.COMPAT_PARTS = PART_ORDER
 
 -- Add-ons load before PLAYER_LOGIN and do not change during the session: cached per part.
 local found = {}

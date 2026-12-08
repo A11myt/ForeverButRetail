@@ -68,6 +68,7 @@ Extensions – separate add-ons, listed under ForeverButRetail in the add-on lis
 | `/fbr setup` | open the setup wizard again (Retail layout, comfort settings) |
 | `/fbr list` · `/fbr enable <module>` · `/fbr disable <module>` | modules and switching them |
 | `/fbr reset <module>` · `/fbr reset all` | settings back to defaults (type twice to confirm; collected data is kept) |
+| `/fbr report` | bug report to copy: versions, modules, other add-ons and the last errors (no character name or paths) |
 | `/fbr journal` · `/fbr talents` · `/fbr quests` · `/fbr gather` · `/fbr trainer` · `/fbr levelup` | extensions |
 
 Every option has a help text in the settings. Every module page ends with **Reset settings**; the main page has
@@ -103,7 +104,9 @@ This is a **beta**. Built for WoW Forever (Interface 16001), which differs from 
 - **New Forever dungeons**: levels and bosses from public guides; four of them have no known boss list yet –
   the journal records bosses on your first run. Their quests have no IDs yet (English names, no progress).
 - **Endgame loot tables** (level 50+) are not yet verified.
-- Bugs and ideas: please open an issue.
+- Bugs and ideas: please open an issue. For a bug, type `/fbr report`, click **Select all**, press Ctrl+C and paste
+  the text into the issue – it lists versions, enabled modules, other add-ons and ForeverButRetail's recent errors
+  (also those BugGrabber caught), without character name, realm or local paths.
 
 ## Notes
 
@@ -136,4 +139,5 @@ einmal im Chat. Abschaltbar über „Rücksicht auf andere UI-Addons“ (Allgeme
 
 **Beta:** Talent-Pfade bisher für Paladin, Magier und Hexenmeister; Lehrer-Bewertungen und Endgame-Beute noch
 nicht vollständig geprüft; bei den neuen Forever-Dungeons fehlen teils Bosslisten und Quest-IDs (werden beim
-Spielen ergänzt). Fehler und Ideen bitte als Issue melden.
+Spielen ergänzt). Fehler und Ideen bitte als Issue melden – bei Fehlern mit dem Text aus `/fbr report` („Alles
+markieren“, Strg+C): Versionen, Module, andere Addons und die letzten Fehler, ohne Charaktername, Realm und Pfade.

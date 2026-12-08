@@ -43,6 +43,8 @@ local UI_DEFAULTS = {
     collectMinimap = false,
     -- Self-test on login/logout, data dumps and checks for maintaining the addon (tools/read-selftest.ps1).
     devMode = false,
+    -- One chat line per session when our code hit an error, pointing at /fbr report (Core/Report.lua).
+    errorHint = true,
     -- Journal's button sits at 200 degrees; keep ours apart.
     minimapAngle = 245,
 }
@@ -386,6 +388,11 @@ local function FillMainCategory(category, layout)
         function() return ns:GetUISettings().respectOtherAddons ~= false end,
         function(value) ns:GetUISettings().respectOtherAddons = value end)
     Settings.CreateCheckbox(category, respect, L["Options_RespectAddonsTip"])
+    local errorHint = RegisterProxy(category, VAR_PREFIX .. "ERROR_HINT", Settings.VarType.Boolean,
+        L["Options_ErrorHint"], UI_DEFAULTS.errorHint,
+        function() return ns:GetUISettings().errorHint ~= false end,
+        function(value) ns:GetUISettings().errorHint = value end)
+    Settings.CreateCheckbox(category, errorHint, L["Options_ErrorHintTip"])
 
     if ns.modules.Setup then
         AddButton(layout, nil, { label = "Options_BtnWizard", tooltip = "Options_BtnWizardTip",
@@ -395,6 +402,8 @@ local function FillMainCategory(category, layout)
         func = function() ns:PrintSlashHelp() end })
     AddButton(layout, nil, { label = "Options_BtnTestSession", tooltip = "Options_BtnTestSessionTip",
         func = function() ns:RunSlashCommand("test") end })
+    AddButton(layout, nil, { label = "Options_BtnReport", tooltip = "Options_BtnReportTip",
+        func = function() ns:RunSlashCommand("report") end })
     AddButton(layout, nil, { label = "Options_ResetAll", tooltip = "Options_ResetAllTip", confirm = true,
         func = function() ns:ResetAllSettings() end })
 

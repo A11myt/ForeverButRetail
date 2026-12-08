@@ -59,9 +59,13 @@ function ns:GetAtlasName(texture)
     return name
 end
 
-function ns:LogError(message)
+-- source/module: see ns:RecordError (Core/Diagnostics.lua, kept across /reload for /fbr report).
+function ns:LogError(message, source, module)
     if #self.errorLog < MAX_LOGGED_ERRORS then
         table.insert(self.errorLog, tostring(message))
+    end
+    if self.RecordError then
+        pcall(self.RecordError, self, message, source, nil, module)
     end
 end
 

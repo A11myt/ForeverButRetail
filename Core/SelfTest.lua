@@ -472,8 +472,9 @@ local function OnActionBlocked(_, event, blockedAddon, func)
     end
     local focus = GetMouseFoci and GetMouseFoci()[1]
     local focusName = focus and focus.GetDebugName and focus:GetDebugName() or "?"
+    local module = blockedAddon:match("^ForeverButRetail_(.+)$") or "Core"
     ns:LogError(("%s: %s (mouse: %s, combat: %s)"):format(event, tostring(func), tostring(focusName),
-        tostring(InCombatLockdown())))
+        tostring(InCombatLockdown())), "blocked", module)
 end
 
 local blockedOwner = {}

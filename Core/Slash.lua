@@ -17,8 +17,12 @@ local function ListModules()
         return
     end
     ns:Print(L["ModuleListHeader"])
+    local errors = ns.GetErrorCounts and ns:GetErrorCounts() or {}
     for _, name in ipairs(ns.moduleOrder) do
         local state = ns.modules[name].enabled and L["ModuleStateOn"] or L["ModuleStateOff"]
+        if errors[name] then
+            state = state .. " " .. L["ModuleErrors"]:format(errors[name])
+        end
         print(("  %s: %s"):format(name, state))
     end
 end

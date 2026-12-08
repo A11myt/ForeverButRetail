@@ -20,4 +20,5 @@ return {
     INSTANCE_RESET_SUCCESS = "InstanceLimit: GlobalStrings text (not in wow-ui-source), guarded with if",
     IsSpellKnown = "SkillPlan: deprecation fallback, only after C_SpellBook.IsSpellKnown, guarded",
     IsPlayerSpell = "SkillPlan: deprecation fallback, guarded",
+    BugGrabber = "Diagnostics/Report: optional foreign add-on (BugGrabber), its error DB is only read when present",
 }
