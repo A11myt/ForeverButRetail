@@ -339,6 +339,24 @@ local function CreateRow(parent, index)
     row:SetSize(WIDTH - 52, ROW_H)
     row:SetPoint("TOPLEFT", 14, -58 - (index - 1) * ROW_H)
 
+    -- Full text + hint as tooltip: the row shows at most two lines.
+    row:EnableMouse(true)
+    row:SetScript("OnEnter", function(self)
+        local item = self.entry and self.entry.item
+        if not item then
+            return
+        end
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(item.id, 1, 0.82, 0)
+        GameTooltip:AddLine(item.text, 1, 1, 1, true)
+        local hint = ns:GetTestItemHint(item)
+        if hint then
+            GameTooltip:AddLine(hint, 0.6, 0.6, 0.6, true)
+        end
+        GameTooltip:Show()
+    end)
+    row:SetScript("OnLeave", function() GameTooltip:Hide() end)
+
     row.header = row:CreateFontString(nil, "ARTWORK", "GameFontNormal")
     row.header:SetPoint("BOTTOMLEFT", 2, 6)
     row.header:SetTextColor(1, 0.82, 0)

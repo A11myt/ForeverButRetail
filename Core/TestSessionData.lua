@@ -25,7 +25,7 @@ ns.TEST_SESSION_ITEMS = {
     { id = "A2", section = "A", module = "Setup",
       text = "/fbr setup → beide Haken → Übernehmen: Leisten springen ins Retail-Layout" },
     { id = "A3", section = "A", module = "Setup",
-      text = "/fbr → Einrichtung → „Vorheriges Layout wiederherstellen“: altes Layout kommt zurück (danach A2 wiederholen)" },
+      text = "/fbr → Einrichtung → „Vorheriges Layout wiederherstellen“: altes Layout kommt zurück (dann A2 erneut)" },
     { id = "A4", section = "A", module = "Bars",
       text = "/fbr → „Aktionsleisten“: Schalter aus/an wirkt sofort; „Einstellungen zurücksetzen“ (2×) springt zurück" },
     { id = "A5", section = "A", text = "/fbr help: Grundbefehle + ein Befehl je Erweiterung, keine kaputten Zeichen" },
@@ -55,7 +55,7 @@ ns.TEST_SESSION_ITEMS = {
     -- D · Erweiterungen
     { id = "D1", section = "D", module = "LevelUp", text = "/fbr levelup: Vorschaufenster mit Stufe, Werten, neuen Zaubern" },
     { id = "D2", section = "D", module = "Trainer", event = "TRAINER_SHOW",
-      text = "Klassenlehrer: jede Fähigkeit mit „Kaufen / Opt. / Nein“, Tooltip nennt die Spezialisierung; danach /fbr trainer" },
+      text = "Klassenlehrer: jede Fähigkeit mit „Kaufen/Opt./Nein“, Tooltip nennt die Spezialisierung; dann /fbr trainer" },
     { id = "D3", section = "D", module = "Talents",
       text = "Talentfenster (N): Pfad-Overlay; /fbr spec öffnet die Spezialisierungs-Seite" },
     { id = "D4", section = "D", module = "Merchant", event = "MERCHANT_SHOW",
@@ -71,7 +71,7 @@ ns.TEST_SESSION_ITEMS = {
     { id = "D10", section = "D", module = "Journal",
       text = "/fbr journal: Abenteuerführer im Retail-Look, ein Dungeon mit Bossen anklickbar" },
     { id = "D11", section = "D", module = "FlightTimer", event = "TAXIMAP_OPENED",
-      text = "Flugmeister: Tooltip „Flugzeit“ (nach einem Flug), im Flug Countdown. Notiz: alte Taxi- oder Retail-Karte?" },
+      text = "Flugmeister: Tooltip „Flugzeit“ (nach 1 Flug), im Flug Countdown. Notiz: Taxi- oder Retail-Karte?" },
     -- Extensions from the 2026-12-07 sync (PR #16): one sample point each.
     { id = "D12", section = "D", module = "AltStock", event = "BANKFRAME_OPENED",
       text = "Bank öffnen, Twink einloggen: Gegenstands-Tooltip nennt den Bestand des anderen Charakters; /fbr alts" },
@@ -108,7 +108,7 @@ ns.TEST_SESSION_ITEMS = {
 
     -- E · Nur wenn installiert
     { id = "E1", section = "E", optional = true,
-      text = "Mit ElvUI/Bartender/Bagnon/TipTac: Chat-Zeile „Rücksicht auf …“, Bereich bleibt im Look des anderen Addons" },
+      text = "ElvUI/Bartender/Bagnon/TipTac: Chat „Rücksicht auf …“, Bereich bleibt im Look des anderen Addons" },
     { id = "E2", section = "E", optional = true,
       text = "Esc → Optionen → AddOns: gibt es unten Blizzards „Standard“-Knopf? (nicht klicken, nur melden)" },
 }

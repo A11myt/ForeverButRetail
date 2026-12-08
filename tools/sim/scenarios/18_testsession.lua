@@ -74,6 +74,16 @@ return {
         local answered, total, no = ns:GetTestSessionProgress()
         t:Check(answered == 2 and no == 1 and total >= 10, ("Fortschritt falsch: %d/%d, %d Nein"):format(answered, total, no))
 
+        -- Tooltip with the full text on hover.
+        local hover = FindRow(window, "B1")
+        if hover then
+            t:RunScript(hover, "OnEnter")
+            t:RunScript(hover, "OnLeave")
+        end
+        -- The self-test carries the session progress (read-selftest.ps1).
+        t:Check((ns:RunSelfTest("manual").checks.testSession or ""):find("1 no", 1, true) ~= nil,
+            "Selbsttest ohne Testsession-Stand")
+
         -- Short answer names the "no" with its note and the open points; the button fills the copy field.
         local summary = ns:GetTestSessionSummary()
         t:Check(summary:find("A5 (Umlaut kaputt)", 1, true) and summary:find("B1", 1, true) ~= nil,
