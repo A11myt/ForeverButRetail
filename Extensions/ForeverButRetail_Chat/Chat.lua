@@ -241,7 +241,7 @@ function Chat:OnEnable()
             OpenUrlLink(link)
         end)
     else
-        hooksecurefunc("SetItemRef", OpenUrlLink)
+        ns:Hook("SetItemRef", OpenUrlLink)
     end
 end
 

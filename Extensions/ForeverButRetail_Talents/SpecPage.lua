@@ -601,7 +601,7 @@ local function InstallTalentFrameHook()
         return
     end
     installed = true
-    talentsFrame:HookScript("OnShow", ScheduleAttach)
+    ns:HookScript(talentsFrame, "OnShow", ScheduleAttach)
     if talentsFrame:IsVisible() then
         ScheduleAttach()
     end
@@ -619,7 +619,7 @@ else
 end
 
 -- Keeps the page in sync when the path is chosen elsewhere (bar in the talent window, slash).
-hooksecurefunc(Talents, "SetPreset", ScheduleRefresh)
+ns:Hook(Talents, "SetPreset", ScheduleRefresh)
 
 -- "/fbr talents" has no hook for sub-commands, so the page gets its own command.
 ns:RegisterSlashCommand("spec", function()

@@ -432,7 +432,7 @@ local function HookFlightMap()
         return
     end
     flightMapHooked = true
-    hooksecurefunc(mixin, "OnMouseEnter", function(pin)
+    ns:Hook(mixin, "OnMouseEnter", function(pin)
         ns:SafeCall(OnFlightPinEnter, pin)
     end)
 end
@@ -443,21 +443,21 @@ function FlightTimer:OnEnable()
     if not hooked then
         hooked = true
         if TakeTaxiNode then
-            hooksecurefunc("TakeTaxiNode", function(slot)
+            ns:Hook("TakeTaxiNode", function(slot)
                 ns:SafeCall(OnTaxiTaken, slot)
             end)
         end
         if TaxiRequestEarlyLanding then
-            hooksecurefunc("TaxiRequestEarlyLanding", MarkPartial)
+            ns:Hook("TaxiRequestEarlyLanding", MarkPartial)
         end
         if TaxiNodeOnButtonEnter then
-            hooksecurefunc("TaxiNodeOnButtonEnter", function(button)
+            ns:Hook("TaxiNodeOnButtonEnter", function(button)
                 ns:SafeCall(OnTaxiButtonEnter, button)
             end)
         end
         -- Keep the native leave button in our flight UI zone whenever Blizzard shows it.
         if MainMenuBarVehicleLeaveButton and MainMenuBarVehicleLeaveButton.HookScript then
-            MainMenuBarVehicleLeaveButton:HookScript("OnShow", function()
+            ns:HookScript(MainMenuBarVehicleLeaveButton, "OnShow", function()
                 ns:SafeCall(RepositionLeaveButton)
             end)
         end

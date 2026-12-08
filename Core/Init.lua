@@ -78,3 +78,24 @@ function ns:SafeCall(func, ...)
     end
     return ok
 end
+
+-- hooksecurefunc with the hook run through SafeCall (same arguments: [table,] name, hook). An error in
+-- our hook is logged for /fbr report and no longer aborts the Blizzard code that called the hooked
+-- function (an error in a plain post-hook propagates to that caller).
+function ns:Hook(target, method, hook)
+    local function SafeHook(...)
+        ns:SafeCall(hook, ...)
+    end
+    if type(target) == "table" then
+        hooksecurefunc(target, method, SafeHook)
+    else
+        hooksecurefunc(target, function(...) ns:SafeCall(method, ...) end)
+    end
+end
+
+-- frame:HookScript(script, handler) through SafeCall, like ns:Hook.
+function ns:HookScript(frame, script, handler)
+    frame:HookScript(script, function(...)
+        ns:SafeCall(handler, ...)
+    end)
+end

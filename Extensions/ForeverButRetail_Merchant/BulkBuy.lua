@@ -203,7 +203,7 @@ local function Hook()
         return
     end
     hooked = true
-    hooksecurefunc(StackSplitFrame, "OpenStackSplitFrame", function(_, _, owner)
+    ns:Hook(StackSplitFrame, "OpenStackSplitFrame", function(_, _, owner)
         ns:SafeCall(OnStackSplitOpened, owner)
     end)
 end

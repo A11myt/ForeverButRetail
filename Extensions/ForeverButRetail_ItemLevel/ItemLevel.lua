@@ -186,7 +186,7 @@ local function WatchCharacterFrame()
     end
     if not averageHooked then
         averageHooked = true
-        CharacterFrame:HookScript("OnShow", function()
+        ns:HookScript(CharacterFrame, "OnShow", function()
             ns:SafeCall(UpdateAverage)
         end)
     end
@@ -203,7 +203,7 @@ local seen = setmetatable({}, { __mode = "k" })
 function ItemLevel:OnEnable()
     if not hooked and SetItemButtonQuality then
         hooked = true
-        hooksecurefunc("SetItemButtonQuality", function(button, quality, item)
+        ns:Hook("SetItemButtonQuality", function(button, quality, item)
             if button and button.GetName then
                 local args = seen[button] or {}
                 args[1], args[2] = quality, item

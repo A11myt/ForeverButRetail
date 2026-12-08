@@ -62,7 +62,7 @@ function GearAdvisor:InstallMarks()
         return
     end
     hooked = true
-    hooksecurefunc("SetItemButtonQuality", function(button)
+    ns:Hook("SetItemButtonQuality", function(button)
         if button and button.GetBagID then
             seen[button] = true
             ns:SafeCall(UpdateButton, button)
@@ -175,12 +175,12 @@ function GearAdvisor:InstallSlotArrows()
         return
     end
     popoutsHooked = true
-    PaperDollFrame:HookScript("OnShow", function()
+    ns:HookScript(PaperDollFrame, "OnShow", function()
         ns:SafeCall(GearAdvisor.UpdateSlotArrows, GearAdvisor)
     end)
     -- Closing the Equipment Manager sidebar hides them all again: put ours back right after.
     if type(EquipmentFlyoutPopoutButton_HideAll) == "function" then
-        hooksecurefunc("EquipmentFlyoutPopoutButton_HideAll", function()
+        ns:Hook("EquipmentFlyoutPopoutButton_HideAll", function()
             ns:SafeCall(GearAdvisor.UpdateSlotArrows, GearAdvisor)
         end)
     end
@@ -194,7 +194,7 @@ function GearAdvisor:InstallFlyoutMarks()
         return
     end
     flyoutHooked = true
-    hooksecurefunc("EquipmentFlyout_DisplayButton", function(button, paperDollItemSlot)
+    ns:Hook("EquipmentFlyout_DisplayButton", function(button, paperDollItemSlot)
         ns:SafeCall(UpdateFlyoutButton, button, paperDollItemSlot)
     end)
 end

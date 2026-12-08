@@ -376,12 +376,12 @@ local function InstallHooks()
         return
     end
     installed = true
-    talentsFrame:HookScript("OnShow", function()
+    ns:HookScript(talentsFrame, "OnShow", function()
         Talents:TryAutoDump()
         ScheduleRefresh()
     end)
     -- Closing the window ends plan mode (clicks learn again next time).
-    talentsFrame:HookScript("OnHide", function()
+    ns:HookScript(talentsFrame, "OnHide", function()
         Talents.planMode = nil
         HideOverlays()
     end)

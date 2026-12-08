@@ -108,7 +108,7 @@ local function WatchTexture(texture)
     end
     texture.comfyRetailHooked = true
     -- Blizzard re-sets atlases (state changes, Edit Mode); switch back to Retail right after.
-    hooksecurefunc(texture, "SetAtlas", function(t)
+    ns:Hook(texture, "SetAtlas", function(t)
         if not suspended and IsOwnerActive(t.comfyRetailOwner) then
             ns:RetailizeTexture(t, t.comfyRetailOwner)
         end
@@ -173,7 +173,7 @@ local function WatchButton(button)
     button.comfyRetailButtonHooked = true
     for _, setter in ipairs(BUTTON_ATLAS_SETTERS) do
         if button[setter] then
-            hooksecurefunc(button, setter, function(b)
+            ns:Hook(button, setter, function(b)
                 if not suspended and IsOwnerActive(b.comfyRetailOwner) then
                     ns:RetailizeFrame(b, false, b.comfyRetailOwner)
                 end

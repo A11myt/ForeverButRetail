@@ -125,7 +125,7 @@ function Bars:HookButtons()
     self.hooked = true
     ForEachActionButton(function(button)
         if button.UpdateButtonArt then
-            hooksecurefunc(button, "UpdateButtonArt", function(b)
+            ns:Hook(button, "UpdateButtonArt", function(b)
                 Bars:StyleActionButton(b)
             end)
         end

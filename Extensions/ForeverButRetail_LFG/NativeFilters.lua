@@ -352,10 +352,10 @@ local function TryInit()
     NF.built = true
     BuildBar()
     if type(LFGBrowseSearchEntry_Update) == "function" then
-        hooksecurefunc("LFGBrowseSearchEntry_Update", DimEntry)
+        ns:Hook("LFGBrowseSearchEntry_Update", DimEntry)
     end
     if LFGBrowseFrame.HookScript then
-        LFGBrowseFrame:HookScript("OnShow", function() NF:SyncControls(); NF:UpdateLanguageButton(); NF:ReApply() end)
+        ns:HookScript(LFGBrowseFrame, "OnShow", function() NF:SyncControls(); NF:UpdateLanguageButton(); NF:ReApply() end)
     end
 end
 

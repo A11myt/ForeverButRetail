@@ -114,7 +114,7 @@ function GearAdvisor:InstallQuestRewards()
         return -- Forever without the quest-info layout: silently no feature (nil-safe).
     end
     hooked = true
-    hooksecurefunc("QuestInfo_ShowRewards", function()
+    ns:Hook("QuestInfo_ShowRewards", function()
         ns:SafeCall(UpdateRewards)
     end)
 end

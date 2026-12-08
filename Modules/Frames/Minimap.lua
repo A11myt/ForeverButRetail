@@ -102,7 +102,7 @@ local function WatchSwap(texture)
     texture.comfySwapHooked = true
     table.insert(swapTextures, texture)
     -- The Camelot button mixins re-set their atlas on every hover/press (OnButtonStateChanged).
-    hooksecurefunc(texture, "SetAtlas", function(t, atlas)
+    ns:Hook(texture, "SetAtlas", function(t, atlas)
         if artOn and not swapping and atlas and not ns:IsSecret(atlas) and atlas:lower() == t.comfySwapFrom then
             SwapTexture(t)
             -- SetDate only re-sets StateTexture (Mainline/GameTime.lua:154); the hover overlay must
@@ -339,18 +339,18 @@ local function InstallHooks()
     hooksInstalled = true
     -- Edit Mode re-lays out the header (Blizzard_Minimap/Camelot/Minimap.lua:68).
     if MinimapCluster.SetHeaderUnderneath then
-        hooksecurefunc(MinimapCluster, "SetHeaderUnderneath", function(_, underneath)
+        ns:Hook(MinimapCluster, "SetHeaderUnderneath", function(_, underneath)
             headerUnderneath = underneath and true or false
             QueueLayout()
         end)
     end
     -- Rotate option / login: ring atlas and size are set again (Camelot/Minimap.lua:31).
     if MinimapCluster.UpdateMinimapConfig then
-        hooksecurefunc(MinimapCluster, "UpdateMinimapConfig", UpdateCompass)
+        ns:Hook(MinimapCluster, "UpdateMinimapConfig", UpdateCompass)
     end
     -- Adds a TOPRIGHT point to the indicator frame when tracking is shown (Mainline/Minimap.lua:490).
     if MiniMapIndicatorFrame_UpdatePosition then
-        hooksecurefunc("MiniMapIndicatorFrame_UpdatePosition", QueueLayout)
+        ns:Hook("MiniMapIndicatorFrame_UpdatePosition", QueueLayout)
     end
 end
 

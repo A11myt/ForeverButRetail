@@ -119,7 +119,7 @@ function Trainer:InstallTooltipHook()
         return
     end
     tooltipHooked = true
-    hooksecurefunc(GameTooltip, "SetTrainerService", function(tooltip, index)
+    ns:Hook(GameTooltip, "SetTrainerService", function(tooltip, index)
         ns:SafeCall(AddTooltipLines, tooltip, index)
     end)
 end
@@ -130,10 +130,10 @@ function Trainer:InstallTrainerHooks()
         return
     end
     trainerHooked = true
-    hooksecurefunc("ClassTrainerFrame_InitServiceButton", function(button)
+    ns:Hook("ClassTrainerFrame_InitServiceButton", function(button)
         ns:SafeCall(UpdateButton, button)
     end)
-    hooksecurefunc("ClassTrainerFrame_Update", function()
+    ns:Hook("ClassTrainerFrame_Update", function()
         ns:SafeCall(UpdateSummary)
     end)
 end
