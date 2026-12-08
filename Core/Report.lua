@@ -11,6 +11,9 @@ local MAX_OTHER_ADDONS = 40
 local STACK_LINES = 4
 local CONFIRM_SECONDS = 5
 local ICON = "Interface\\Icons\\INV_Misc_Note_01"
+local MAX_DISABLE_BUTTONS = 3
+-- Error brake (opt-in): errors of one module in this session before it is switched off until /reload.
+ns.ERROR_BRAKE_LIMIT = 50
 
 local function OnOff(value)
     return value and L["Report_On"] or L["Report_Off"]
@@ -48,6 +51,15 @@ local function ModuleLines(lines)
     lines[#lines + 1] = L["Report_ModulesOn"]:format(#on, table.concat(on, ", "))
     if #off > 0 then
         lines[#lines + 1] = L["Report_ModulesOff"]:format(table.concat(off, ", "))
+    end
+    local braked = {}
+    for _, name in ipairs(ns.moduleOrder) do
+        if ns.modules[name].braked then
+            braked[#braked + 1] = name
+        end
+    end
+    if #braked > 0 then
+        lines[#lines + 1] = L["Report_Braked"]:format(table.concat(braked, ", "))
     end
     local missing = {}
     for _, name in ipairs(ns.KNOWN_EXTENSIONS or {}) do
@@ -153,13 +165,66 @@ end
 
 local window
 
-local function Refresh()
+-- Enabled modules with errors, most errors first (for the "switch off" buttons).
+function ns:GetFailingModules()
+    local list = {}
+    for name, count in pairs(self:GetErrorCounts()) do
+        local module = self.modules[name]
+        if module and module.enabled then
+            list[#list + 1] = { name = name, count = count }
+        end
+    end
+    table.sort(list, function(a, b)
+        if a.count ~= b.count then
+            return a.count > b.count
+        end
+        return a.name < b.name
+    end)
+    return list
+end
+
+local Refresh
+
+-- One button per failing module (switches it off for good, like the checkbox in the settings).
+local function UpdateDisableButtons()
+    local failing = ns:GetFailingModules()
+    window.disableLabel:SetText(#failing > 0 and L["Report_DisableLabel"] or L["Report_DisableNone"])
+    for index, button in ipairs(window.disableButtons) do
+        local item = failing[index]
+        button.moduleName = item and item.name
+        if item then
+            button:SetText(L["Report_Disable"]:format(ns:GetModuleTitle(item.name), item.count))
+            button:SetWidth(math.max(110, button:GetTextWidth() + 24))
+        end
+        button:SetShown(item ~= nil)
+    end
+end
+
+local function OnDisableClick(button)
+    local name = button.moduleName
+    if not name then
+        return
+    end
+    ns:RunOutOfCombat(function()
+        ns:SetModuleEnabled(name, false)
+        ns:Print(L["Report_Disabled"], ns:GetModuleTitle(name))
+        if ns.RefreshOptions then
+            ns:RefreshOptions()
+        end
+        if window:IsShown() then
+            Refresh()
+        end
+    end, "report-disable-" .. name)
+end
+
+function Refresh()
     window.text = ns:BuildReport()
     window.edit:SetText(window.text)
     window.edit:SetCursorPosition(0)
     local count = #ns:GetErrors()
     window.status:SetText(count > 0 and L["Report_StatusErrors"]:format(count) or L["Report_StatusNone"])
     window.clear:SetEnabled(count > 0)
+    ns:SafeCall(UpdateDisableButtons)
 end
 
 local function SelectAll()
@@ -203,7 +268,7 @@ local function GetWindow()
 
     local scroll = CreateFrame("ScrollFrame", "$parentScroll", window, "UIPanelScrollFrameTemplate")
     scroll:SetPoint("TOPLEFT", 14, -58)
-    scroll:SetPoint("BOTTOMRIGHT", -34, 66)
+    scroll:SetPoint("BOTTOMRIGHT", -34, 96)
     local edit = CreateFrame("EditBox", nil, scroll)
     edit:SetMultiLine(true)
     edit:SetAutoFocus(false)
@@ -226,6 +291,19 @@ local function GetWindow()
     hint:SetJustifyH("LEFT")
     hint:SetText(L["Report_Hint"])
 
+    local disableLabel = window:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
+    disableLabel:SetPoint("BOTTOMLEFT", 16, 72)
+    window.disableLabel = disableLabel
+    window.disableButtons = {}
+    local previous = disableLabel
+    for index = 1, MAX_DISABLE_BUTTONS do
+        local button = CreateButton(window, "", 110, OnDisableClick)
+        button:SetPoint("LEFT", previous, "RIGHT", index == 1 and 8 or 4, 0)
+        button:Hide()
+        window.disableButtons[index] = button
+        previous = button
+    end
+
     local selectButton = CreateButton(window, L["Report_SelectAll"], 150, SelectAll)
     selectButton:SetPoint("BOTTOMLEFT", 14, 14)
     local refresh = CreateButton(window, L["Report_Refresh"], 120, Refresh)
@@ -234,6 +312,7 @@ local function GetWindow()
     window.clear:SetPoint("BOTTOMRIGHT", -14, 14)
 
     window:SetScript("OnShow", Refresh)
+    ns.reportWindow = window -- for the simulator scenario
     return window
 end
 
@@ -260,6 +339,31 @@ local function HandleSlash(args)
 end
 
 ns:RegisterSlashCommand("report", HandleSlash, "Help_Report")
+
+-- Error brake (option, General page, default off): a module that keeps failing in this session is
+-- switched off until the next /reload (its saved on/off choice stays), so it cannot flood the error
+-- handler or cost FPS. BugGrabber imports do not count (they are errors already seen).
+ns:AddErrorListener(function(entry)
+    local name = entry.module
+    local module = name and ns.modules[name]
+    if not module or entry.source == "BugGrabber" then
+        return
+    end
+    module.sessionErrors = (module.sessionErrors or 0) + 1
+    local settings = ns:GetUISettings()
+    if module.braked or not module.enabled or module.sessionErrors < ns.ERROR_BRAKE_LIMIT
+        or not (settings and settings.errorBrake) then
+        return
+    end
+    module.braked = true
+    -- Outside the code that just failed, and protected frames only out of combat.
+    ns:After(0, function()
+        ns:RunOutOfCombat(function()
+            ns:DisableModule(name)
+            ns:Print(L["Report_BrakeTripped"], ns:GetModuleTitle(name), module.sessionErrors)
+        end, "error-brake-" .. name)
+    end)
+end)
 
 -- One chat line per session at the first new error (option "Error hint", General page). Printed a moment
 -- later, outside the code that just failed.

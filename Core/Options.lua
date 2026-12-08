@@ -45,6 +45,8 @@ local UI_DEFAULTS = {
     devMode = false,
     -- One chat line per session when our code hit an error, pointing at /fbr report (Core/Report.lua).
     errorHint = true,
+    -- Error brake: a module with very many errors in one session switches itself off until /reload (opt-in).
+    errorBrake = false,
     -- Journal's button sits at 200 degrees; keep ours apart.
     minimapAngle = 245,
 }
@@ -198,7 +200,11 @@ function ns:RefreshOptions()
     end
 end
 
+-- Locale key, or a function returning the text (tooltips that change, e.g. the error count).
 local function Text(key)
+    if type(key) == "function" then
+        return key
+    end
     return key and L[key] or nil
 end
 
@@ -321,6 +327,15 @@ local function AddOption(state, index, option)
     end
 end
 
+-- Module tooltips name the stored error count, so a failing module stands out in the settings.
+local function WithErrors(name, text)
+    local count = ns.GetErrorCounts and ns:GetErrorCounts()[name]
+    if not count or count == 0 then
+        return text
+    end
+    return text .. "\n\n|cffff6060" .. L["Options_ModuleErrors"]:format(count) .. "|r"
+end
+
 local function RegisterEnabledSetting(category, variable, name)
     local module = ns.modules[name]
     return RegisterProxy(category, variable, Settings.VarType.Boolean, ns:GetModuleTitle(name),
@@ -336,12 +351,16 @@ local function RegisterModuleCategory(parent, name)
     local prefix = VAR_PREFIX .. name:upper() .. "_"
     local enabledData = { tooltip = ns:LocaleOr("ModuleDesc_" .. name, "Module_" .. name) }
     local enabled = RegisterEnabledSetting(category, prefix .. "MODULE_ENABLED", name)
-    local enabledInitializer = Settings.CreateCheckbox(category, enabled, function() return enabledData.tooltip end)
+    local enabledInitializer = Settings.CreateCheckbox(category, enabled,
+        function() return WithErrors(name, enabledData.tooltip) end)
     local state = { category = category, layout = layout, module = module, prefix = prefix,
         enabledData = enabledData, enabledInitializer = enabledInitializer, initializers = {} }
     for index, option in ipairs(module.options or {}) do
         ns:SafeCall(AddOption, state, index, option)
     end
+    AddButton(layout, module, { label = "Options_BtnReport",
+        tooltip = function() return WithErrors(name, L["Options_ModuleReportTip"]) end,
+        func = function() ns:RunSlashCommand("report") end })
     AddButton(layout, module, { label = "Options_ResetModule", tooltip = "Options_ResetModuleTip", confirm = true,
         func = function(m) ns:ResetModuleSettings(m.name, true) end })
 end
@@ -393,6 +412,11 @@ local function FillMainCategory(category, layout)
         function() return ns:GetUISettings().errorHint ~= false end,
         function(value) ns:GetUISettings().errorHint = value end)
     Settings.CreateCheckbox(category, errorHint, L["Options_ErrorHintTip"])
+    local errorBrake = RegisterProxy(category, VAR_PREFIX .. "ERROR_BRAKE", Settings.VarType.Boolean,
+        L["Options_ErrorBrake"], UI_DEFAULTS.errorBrake,
+        function() return ns:GetUISettings().errorBrake and true or false end,
+        function(value) ns:GetUISettings().errorBrake = value end)
+    Settings.CreateCheckbox(category, errorBrake, L["Options_ErrorBrakeTip"]:format(ns.ERROR_BRAKE_LIMIT or 50))
 
     if ns.modules.Setup then
         AddButton(layout, nil, { label = "Options_BtnWizard", tooltip = "Options_BtnWizardTip",
@@ -413,7 +437,8 @@ local function FillMainCategory(category, layout)
         layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(L[group[1]], tooltip))
         for _, name in ipairs(group[2]) do
             local setting = RegisterEnabledSetting(category, VAR_PREFIX .. "MAIN_" .. name:upper(), name)
-            Settings.CreateCheckbox(category, setting, ns:LocaleOr("ModuleDesc_" .. name, "Module_" .. name))
+            local description = ns:LocaleOr("ModuleDesc_" .. name, "Module_" .. name)
+            Settings.CreateCheckbox(category, setting, function() return WithErrors(name, description) end)
         end
     end
     return base, extensions

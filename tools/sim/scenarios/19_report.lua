@@ -9,6 +9,10 @@ local function Find(ns, pattern)
     end
 end
 
+local function L_Braked(ns)
+    return (ns.L["Report_Braked"]:gsub("%%s.*$", ""))
+end
+
 return {
     name = "report",
     run = function(t)
@@ -118,6 +122,42 @@ return {
         t:Check(onUpdate and onUpdate.count == 1 and updates == 1 and not frame:GetScript("OnUpdate"),
             "fehlerhaftes OnUpdate nicht gestoppt: " .. updates .. "x")
         t:Check(raised == 2, "Fehler nicht an den Fehler-Handler gemeldet: " .. raised)
+
+        -- Error brake (opt-in) and "switch off" buttons in the report window.
+        local gatherModule = t:Module("Gather")
+        if gatherModule and gatherModule.enabled then
+            local settings = ns:GetUISettings()
+            local function GatherErrors(count)
+                for index = 1, count do
+                    ns:RecordError(("Interface/AddOns/ForeverButRetail_Gather/Gather.lua:%d: brake"):format(index % 3))
+                end
+                t:Advance(0.2)
+            end
+            settings.errorBrake = false
+            GatherErrors(ns.ERROR_BRAKE_LIMIT)
+            t:Check(gatherModule.enabled, "Fehlerbremse greift, obwohl sie aus ist")
+            settings.errorBrake = true
+            GatherErrors(1)
+            t:Check(not gatherModule.enabled and gatherModule.braked, "Fehlerbremse schaltet Gather nicht ab")
+            t:Check(gatherModule.db.enabled, "Fehlerbremse ändert die gespeicherte Einstellung")
+            t:Check(ns:BuildReport():find(L_Braked(ns), 1, true) ~= nil, "Bericht nennt die Fehlerbremse nicht")
+            ns:SetModuleEnabled("Gather", true)
+            t:Check(gatherModule.enabled and not gatherModule.braked, "Einschalten hebt die Fehlerbremse nicht auf")
+            GatherErrors(1)
+            t:Check(gatherModule.enabled, "Fehlerbremse greift nach dem Einschalten sofort wieder")
+            settings.errorBrake = false
+
+            local failing = ns:GetFailingModules()
+            t:Check(failing[1] and failing[1].name == "Gather", "GetFailingModules ohne Gather")
+            t:Slash("/fbr report")
+            local button = ns.reportWindow and ns.reportWindow.disableButtons[1]
+            if t:Check(button and button:IsShown() and button.moduleName == "Gather", "kein Abschalt-Knopf für Gather") then
+                button:Click()
+                t:Check(not gatherModule.enabled and not gatherModule.db.enabled, "Abschalt-Knopf schaltet Gather nicht ab")
+                ns:SetModuleEnabled("Gather", true)
+            end
+            ns.reportWindow:Hide()
+        end
 
         t:Slash("/fbr report clear")
         t:Check(#ns:GetErrors() == 0, "/fbr report clear leert das Protokoll nicht")

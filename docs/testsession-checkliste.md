@@ -23,6 +23,7 @@ Weg: Login in einer Hauptstadt → Lehrer → Händler → raus vor die Stadt (M
 | A5 | `/fbr help`: Grundbefehle + ein Befehl je Erweiterung, keine kaputten Zeichen | [ ] | [ ] | |
 | A6 | Addon-Liste (Charakterauswahl): eigenes Icon statt Schraubenschlüssel, Erweiterungen eingeklappt unter der Basis | [ ] | [ ] | |
 | A7 | `/fbr report`: Fenster mit Bericht, „Alles markieren“ + Strg+C kopiert ihn (in einen Editor einfügen); **kein** Charaktername darin | [ ] | [ ] | |
+| A8 | Fehlerbericht bei Fehlern: Knopf „Abschalten: Modul (n)“ schaltet es ab; Knöpfe passen ins Fenster, Modul-Tooltip in den Optionen nennt die Fehlerzahl | [ ] | [ ] | |
 
 ## B · Basis – Retail-Look (≈ 4 min)
 
