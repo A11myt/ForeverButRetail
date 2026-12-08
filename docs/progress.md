@@ -10,7 +10,7 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 | Bereich | Fortschritt | ✓ | ~ | Punkte |
 |---|---|---|---|---|
 | 0. Grundlagen | `█████████████▓▓▓▓▓▓▓` | 14 | 7 | 14/21 |
-| 1. Core | `███████████▓▓▓▓▓▓▓▓░` | 8 | 6 | 8/15 |
+| 1. Core | `██████████▓▓▓▓▓▓▓▓▓░` | 8 | 7 | 8/16 |
 | 2. LevelUp | `██████████▓▓▓▓▓▓▓▓░░` | 4 | 3 | 4/8 |
 | 3. Bars | `█████████▓▓▓▓▓▓▓▓▓░░` | 10 | 10 | 10/22 |
 | 4. Setup | `███████▓▓▓▓▓▓▓▓▓▓▓░░` | 3 | 6 | 3/10 |
@@ -32,7 +32,7 @@ Details zu den APIs: [api-check.md](api-check.md) · Offene Fragen: [questions.m
 | 18. AutoQuest | `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░` | 0 | 3 | 0/4 |
 | 19. Gruppensuche | `█████▓▓▓▓▓▓▓▓▓▓░░░░░` | 2 | 4 | 2/6 |
 | 20. Simulator (Linux) | `████████████████████` | 18 | 0 | 18/18 |
-| **Gesamt** | `████████▓▓▓▓▓▓▓▓▓▓░░` | **79** | **95** | **79/196 (40 %)** – mit ungetestetem Code 174/196 (89 %) |
+| **Gesamt** | `████████▓▓▓▓▓▓▓▓▓▓░░` | **79** | **96** | **79/197 (40 %)** – mit ungetestetem Code 175/197 (89 %) |
 
 Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Export). Bars mit Original-Retail-Grafik ingame bestätigt (Buttons, Mikromenü, XP-Leiste)
 
@@ -75,6 +75,7 @@ Module: **0/8 fertig** · Code vorhanden: Core, LevelUp, Bars, Setup (Layout-Exp
 - [x] Eigenes Optionsfenster im Retail-Stil – getestet („durch klicken war erst mal ok“), dann auf Nutzerwunsch durch Blizzards Einstellungen ersetzt (2026-11-08)
 - [~] Optionen in Blizzards Einstellungen (Esc → Optionen → AddOns → ForeverButRetail): Hauptseite mit Allgemein + Modul-Schaltern, je Modul eine Unterseite, automatisch aus `module.options` (Proxy-Settings, Häkchen/Auswahl/Regler/Knöpfe, Hinweise im Überschrift-Tooltip); `/fbr` und Minimap-Button öffnen sie; eigenes Fenster entfernt
 - [~] `Core/Slash.lua` – `/fbr` (auch `/foreverbutretail`, alt `/comfy`), `list`, `enable|disable <Modul>`, Modul-Befehle via `ns:RegisterSlashCommand`; `/fbr help` listet alle Befehle der geladenen Module mit Hilfetext (auch bei unbekanntem Befehl), Hauptseite der Einstellungen mit „Einrichtungs-Assistent“ und „Befehle anzeigen“ (2026-12-04)
+- [~] `Core/TestSession.lua` – Ingame-Testsession `/fbr test` (Entwicklermodus): Checkliste A–E + D12–D27 als Fenster mit Ja/Nein/Notiz, „Nur offene“, automatische Hinweise (eigene Fehler, Retail-Knöpfe, blockierte Aktionen, Fremd-Addons, Situation erreicht), Chat-Erinnerung beim passenden Ereignis, Kurzantwort zum Kopieren (`/fbr test summary`); Auswertung `tools/read-testsession.sh`; Simulator-Szenario `18_testsession.lua` (2026-12-08)
 - [~] `Core/Reset.lua` – Einstellungen zurücksetzen: Button je Modulseite und „Alle Einstellungen zurücksetzen“ auf der Hauptseite (zweiter Klick), `/fbr reset <Modul|all>` (zweimal eingeben); nur Schlüssel aus `module.options` + An/Aus, gesammelte Daten und Assistenten-Wahl (`noReset`) bleiben; Simulator-Szenario `14_reset.lua` (2026-12-04)
 - [x] `Core/Probe.lua` – `/fbr probe` hat seinen Zweck erfüllt (Retail-Dateien im Client nachgewiesen) und ist entfernt (2026-11-08)
 - [x] `Core/Startup.lua` – `ADDON_LOADED` → DB + `OnInitialize`; `PLAYER_LOGIN` → `OnEnable` + Optionen

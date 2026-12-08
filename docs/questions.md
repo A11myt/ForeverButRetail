@@ -9,8 +9,11 @@ Reihenfolge so gewählt, dass möglichst viel auf einem Weg geprüft wird. Nach 
 schreiben – Selbsttest, Dumps und Screenshot lese ich dann selbst (`tools/read-selftest.ps1`, `tools/screenshot.ps1`).
 Fehler zeigt BugSack; einfach „Fehler in Block X“ sagen, den Text lese ich aus der Datei.
 
-**Am schnellsten:** [testsession-checkliste.md](testsession-checkliste.md) – alles unten als eine Ja/Nein-Liste
-(Basis + je ein Punkt pro Erweiterung, ≈ 20 min).
+**Am schnellsten – im Spiel:** Entwicklermodus an, `/fbr test`. Dieselbe Ja/Nein-Liste wie
+[testsession-checkliste.md](testsession-checkliste.md) als Fenster (Basis + je ein Punkt pro Erweiterung, ≈ 30 min), mit
+Hinweisen je Punkt und Chat-Erinnerung, sobald z. B. ein Händler offen ist. Am Ende `/reload` und „Testsession fertig“ schreiben
+oder die **Kurzantwort** (Knopf unten rechts, `/fbr test summary`) schicken; die Antworten lese ich mit
+`tools/read-testsession.sh` aus den SavedVariables.
 
 ### Kurzfassung – 15 Punkte, ≈ 30 min (zuerst die Basis)
 

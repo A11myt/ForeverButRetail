@@ -1,4 +1,7 @@
-# Ingame-Checkliste – ein Durchgang, ≈ 20 min
+# Ingame-Checkliste – ein Durchgang, ≈ 30 min
+
+> **Im Spiel:** dieselbe Liste mit Ja/Nein-Knöpfen über `/fbr test` (Entwicklermodus). Antworten landen in den
+> SavedVariables – dann muss diese Datei nicht ausgefüllt werden. Punkte und IDs: `Core/TestSessionData.lua` (synchron halten).
 
 Eine Seite statt Kurzfassung + Nachträge + Blöcke (`docs/questions.md`). Je Zeile nur **Ja** oder **Nein** ankreuzen
 (`[x]`); bei Nein reicht ein Stichwort in „Notiz“. Die Liste einfach ausgefüllt zurückschicken oder „alles Ja außer B3, E2“
@@ -40,7 +43,7 @@ Weg: Login in einer Hauptstadt → Lehrer → Händler → raus vor die Stadt (M
 | C1 | Im Kampf `/fbr` öffnen/schließen und einen Leisten-Schalter umlegen: **keine** „Aktion blockiert“-Meldung | [ ] | [ ] | |
 | C2 | Nach dem Kampf greift die Änderung aus C1 | [ ] | [ ] | |
 
-## D · Erweiterungen – je ein Stichprobenpunkt (≈ 10 min)
+## D · Erweiterungen – je ein Stichprobenpunkt (≈ 20 min)
 
 Steht eine Erweiterung auf Nein, bleibt sie bis zur Korrektur in der Beta-Tabelle „experimentell“.
 
@@ -57,6 +60,22 @@ Steht eine Erweiterung auf Nein, bleibt sie bis zur Korrektur in der Beta-Tabell
 | D9 | Quests | `/fbr quests`: Fenster öffnet sich; Questreihe sichtbar oder leer, aber ohne Fehler | [ ] | [ ] | |
 | D10 | Journal | `/fbr journal`: Abenteuerführer im Retail-Look, ein Dungeon mit Bossen anklickbar | [ ] | [ ] | |
 | D11 | FlightTimer | Flugmeister: Tooltip zeigt „Flugzeit“ (nach einem Flug); im Flug Countdown-Leiste. Welche Karte öffnet sich – alte Taxi-Karte oder Retail-Weltkarte? | [ ] | [ ] | Karte: |
+| D12 | AltStock | Bank öffnen, Twink einloggen: Gegenstands-Tooltip nennt den Bestand des anderen Charakters; /fbr alts | [ ] | [ ] | |
+| D13 | AutoQuest | Questgeber ansprechen: Quest wird automatisch angenommen; mit gedrückter Umschalttaste nicht | [ ] | [ ] | |
+| D14 | Chat | Chat: Spielernamen in Klassenfarbe; eine URL ist anklickbar und öffnet das Kopierfeld | [ ] | [ ] | |
+| D15 | Durability | Rüstung beschädigt: Warnung unter der Schwelle; beim Händler Reparatur-Erinnerung mit Kosten | [ ] | [ ] | |
+| D16 | GearAdvisor | /fbr gear: Fenster je Ausrüstungsplatz; grüner Pfeil auf einem besseren Taschen-Gegenstand | [ ] | [ ] | |
+| D17 | InstanceLimit | Dungeon betreten und verlassen: /fbr instances zählt den Lauf | [ ] | [ ] | |
+| D18 | LFG | Gruppensuche (Auge) → Durchsuchen: Filterleiste darunter, „Suchen: DE + EN“ ohne Fehlermeldung; /fbr lfg | [ ] | [ ] | |
+| D19 | Library | /fbr books: Liste mit Fundorten, Klick setzt einen Wegpunkt auf der Karte | [ ] | [ ] | |
+| D20 | MapMarkers | Strg+Klick auf die Weltkarte zweimal: /fbr way listet beide, Ankunftszeit unter der Entfernung | [ ] | [ ] | |
+| D21 | MapUtilities | Weltkarte (M): Spieler- und Maus-Koordinaten; Kontinentkarte zeigt Stufenbereiche je Zone | [ ] | [ ] | |
+| D22 | MasterCraft | Berufsfenster: Suchfeld/Filter und Reagenzien „hast/brauchst“ neben dem Rezept | [ ] | [ ] | |
+| D23 | PriceTip | Maus über einen Gegenstand in der Tasche: Verkaufswert, Stapelwert und Anzahl im Tooltip | [ ] | [ ] | |
+| D24 | RareScan | Seltenen Mob anvisieren (silberner Drache): Ton + Chat, /fbr rares listet ihn, Marker auf der Karte | [ ] | [ ] | |
+| D25 | Statistics | /fbr stats: Statistik-Fenster mit Zahlen seit Installation; /fbr played zeigt die Spielzeit je Charakter | [ ] | [ ] | |
+| D26 | Waypoint | Nur wenn eingeschaltet: Quest verfolgen → Bildschirm-Pfeil mit Entfernung und Zielname | [ ] | [ ] | |
+| D27 | XPView | /fbr xp: HUD mit EP/Stunde und Zeit bis Level, verschiebbar; nach ein paar Kills plausible Werte | [ ] | [ ] | |
 
 ## E · Nur wenn installiert (optional)
 

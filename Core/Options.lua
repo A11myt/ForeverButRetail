@@ -393,6 +393,8 @@ local function FillMainCategory(category, layout)
     end
     AddButton(layout, nil, { label = "Options_BtnHelp", tooltip = "Options_BtnHelpTip",
         func = function() ns:PrintSlashHelp() end })
+    AddButton(layout, nil, { label = "Options_BtnTestSession", tooltip = "Options_BtnTestSessionTip",
+        func = function() ns:RunSlashCommand("test") end })
     AddButton(layout, nil, { label = "Options_ResetAll", tooltip = "Options_ResetAllTip", confirm = true,
         func = function() ns:ResetAllSettings() end })
 

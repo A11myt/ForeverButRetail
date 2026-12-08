@@ -424,6 +424,10 @@ function ns:RunSelfTest(trigger)
     checks.statistics = DescribeStatistics()
     checks.groupFinder = DescribeGroupFinder()
     checks.lootCVars = DescribeLootCVars()
+    if self.GetTestSessionProgress then
+        local answered, total, no = self:GetTestSessionProgress()
+        checks.testSession = ("%d/%d answered, %d no"):format(answered, total, no)
+    end
 
     for _, name in ipairs(FRAMES_TO_LOCATE) do
         result.frames[name] = DescribeFrame(name)

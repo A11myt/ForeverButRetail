@@ -5,8 +5,9 @@ oder die nur ingame gehen. Ingame-Fragen im Detail: [docs/questions.md](docs/que
 
 ## Ingame (blockiert den Fortschritt am meisten)
 
-- [ ] **Testsession 1** – am schnellsten mit der Ja/Nein-Liste [`docs/testsession-checkliste.md`](docs/testsession-checkliste.md)
-      (≈ 20 min, ausgefüllt zurückschicken); ausführlich: `docs/questions.md`, Blöcke A–E. 70 Punkte sind „Code fertig, ungetestet“. Der Simulator
+- [ ] **Testsession 1** – am schnellsten im Spiel: Entwicklermodus an, **`/fbr test`** (Ja/Nein je Punkt, ≈ 30 min), danach
+      `/reload` und „fertig“ melden bzw. die Kurzantwort schicken. Ohne Spiel-Fenster: Ja/Nein-Liste
+      [`docs/testsession-checkliste.md`](docs/testsession-checkliste.md) (ausgefüllt zurückschicken); ausführlich: `docs/questions.md`, Blöcke A–E. 70 Punkte sind „Code fertig, ungetestet“. Der Simulator
       prüft inzwischen Gather, Journal, Quests und Talente auf Lua-/API-Fehler – im Spiel geht es vor allem um Aussehen,
       echte Server-Daten (Lehrer, Talentbaum, Dungeon-IDs) und ob Boss-Beute über ein Plünderfenster kommt.
 - [ ] Charaktere anderer Klassen einmal einloggen (Talentbaum-Dump für neue Talent-Pfade).

@@ -30,6 +30,8 @@ Core\Compat.lua
 Core\Slash.lua
 Core\Reset.lua
 Core\SelfTest.lua
+Core\TestSessionData.lua
+Core\TestSession.lua
 Core\Startup.lua
 
 Modules\Bars\Bars.lua
