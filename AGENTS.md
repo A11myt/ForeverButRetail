@@ -24,7 +24,7 @@ Kein Ersatz des Blizzard-UIs, sondern **Reskin + Zusatzmodule**. Alles, was Bliz
 
 | Modul | Ort | Zweck | Status |
 |---|---|---|---|
-| `Core` | Basis | Modulsystem, Event-Dispatcher, SavedVariables, Optionen, Selbsttest, Erweiterungs-API | umgesetzt |
+| `Core` | Basis | Modulsystem, Event-Dispatcher, SavedVariables, Optionen, Selbsttest, Erweiterungs-API, Ingame-Testsession `/fbr test` (`TestSession.lua`, Punkte in `TestSessionData.lua` = `docs/testsession-checkliste.md`, Entwicklermodus) | umgesetzt |
 | `Bars` | Basis | Retail-Look für Aktionsleisten, Begleiter/Haltung, Taschen, Mikromenü, XP-Leiste – originale Retail-Grafik aus dem Client (`Data/RetailAtlas.lua`), eigene Texturen als Rückfall | umgesetzt, ingame bestätigt |
 | `Frames` | Basis | Retail-Grafik für Einheitenfenster, Zauberleiste, Minimap (inkl. Retail-Anordnung der Knöpfe), Taschen, Blizzard-Fenster inkl. Gruppensuche/`LFGParentFrame` (`Windows.lua`, Metallrahmen über `NineSlice.lua`) | umgesetzt, ingame ungetestet |
 | `Setup` | Basis | Retail-Layout automatisch, Komfort-CVars, Begrüßung | umgesetzt, Layout bestätigt |
@@ -226,6 +226,10 @@ Die Version steht **nur** in den TOCs (`## Version`), für Basis und alle Erweit
   Talente, Bars/Frames-Styling, Minimap/Taschen/Fenster, Logout) durch; `tools/sim/lint.sh`
   = luacheck mit den WoW-Globals der Forever-API. Fängt Lua-/API-/Taint-Fehler früh ab, ersetzt aber keinen Ingame-Test
   (kein Rendering). Neue Features bekommen ein Szenario in `tools/sim/scenarios/` (siehe `tools/sim/README.md`).
+- **Ingame-Testsession:** `/fbr test` (Entwicklermodus) – Checkliste mit Ja/Nein/Notiz, Antworten in
+  `ForeverButRetailDB.testSession`; Auswertung `tools/read-testsession.sh <SavedVariables/ForeverButRetail.lua>`.
+  Neue Erweiterung → Stichprobenpunkt in `Core/TestSessionData.lua` und `docs/testsession-checkliste.md` (der Simulator
+  meldet Module ohne Testpunkt).
 - Jede Änderung im Ergebnis mit kurzer Test-Anleitung abschließen (was ingame prüfen, welcher Slash-Command).
 
 ## Arbeitsweise für Agents
