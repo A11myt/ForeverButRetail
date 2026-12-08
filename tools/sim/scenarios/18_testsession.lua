@@ -66,6 +66,7 @@ return {
         row = FindRow(window, "A5")
         if row then
             row.no:Click()
+            t:RunScript(row.note, "OnEditFocusGained")
             row.note:SetText("Umlaut kaputt")
             t:RunScript(row.note, "OnEnterPressed")
             local result = ns:GetTestResult("A5")
@@ -104,6 +105,21 @@ return {
             t:Fire("MERCHANT_SHOW")
             t:Check(not t:ChatContains("D4"), "Erinnerung an D4 doppelt")
             t:Fire("MERCHANT_CLOSED")
+        end
+
+        -- A note typed into a row that then shows another point stays with its own point.
+        local typing = FindRow(window, "A6")
+        if typing then
+            typing.note:SetFocus()
+            t:RunScript(typing.note, "OnEditFocusGained")
+            typing.note:SetText("Icon fehlt")
+            t.env.FauxScrollFrame_SetOffset(window.scroll, 3)
+            ns.RefreshTestSession()
+            local a6 = ns:GetTestResult("A6")
+            t:Check(a6 and a6.note == "Icon fehlt", "Notiz beim Scrollen verloren/falscher Punkt")
+            t.env.FauxScrollFrame_SetOffset(window.scroll, 0)
+            ns:SetTestResult("A6", nil, "")
+            ns.RefreshTestSession()
         end
 
         -- "Open only" hides answered points.

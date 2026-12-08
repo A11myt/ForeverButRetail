@@ -83,7 +83,7 @@ ns.TEST_SESSION_ITEMS = {
       text = "Rüstung beschädigt: Warnung unter der Schwelle; beim Händler Reparatur-Erinnerung mit Kosten" },
     { id = "D16", section = "D", module = "GearAdvisor",
       text = "/fbr gear: Fenster je Ausrüstungsplatz; grüner Pfeil auf einem besseren Taschen-Gegenstand" },
-    { id = "D17", section = "D", module = "InstanceLimit", event = "ZONE_CHANGED_NEW_AREA",
+    { id = "D17", section = "D", module = "InstanceLimit",
       text = "Dungeon betreten und verlassen: /fbr instances zählt den Lauf" },
     { id = "D18", section = "D", module = "LFG",
       text = "Gruppensuche (Auge) → Durchsuchen: Filterleiste darunter, „Suchen: DE + EN“ ohne Fehlermeldung; /fbr lfg" },

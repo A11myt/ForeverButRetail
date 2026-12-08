@@ -205,7 +205,9 @@ function ns:GetTestSessionSummary()
     end
     local text = L["TestSession_SummaryHead"]:format(tostring(self.version), answered, total)
     if #noList == 0 then
-        text = text .. L["TestSession_SummaryAllYes"]
+        if answered > 0 then
+            text = text .. L["TestSession_SummaryAllYes"]
+        end
     else
         text = text .. L["TestSession_SummaryExcept"]:format(table.concat(noList, ", "))
     end
@@ -251,7 +253,26 @@ local function SetButtonState(button, active, r, g, b)
     button:SetAlpha(active and 1 or 0.75)
 end
 
+-- The note belongs to the point the box was focused for (rows are reused when the list scrolls or
+-- "open only" drops an answered point), not to whatever the row shows when focus is lost.
+local function SaveNote(edit)
+    local id = edit.itemID
+    edit.itemID = nil
+    if id then
+        local result = ns:GetTestResult(id)
+        local text = edit:GetText() or ""
+        if text ~= ((result and result.note) or "") then
+            ns:SetTestResult(id, nil, text)
+        end
+    end
+end
+
 local function UpdateRow(row, entry)
+    if row.entry ~= entry and row.note:HasFocus() then
+        -- Row is about to show another point: save the typed note for its own point first.
+        row.note:ClearFocus()
+        SaveNote(row.note)
+    end
     row.entry = entry
     if not entry then
         row:Hide()
@@ -323,17 +344,6 @@ local function OnAnswer(button, state)
     Refresh()
 end
 
-local function SaveNote(edit)
-    local entry = edit:GetParent().entry
-    if entry and entry.item then
-        local result = ns:GetTestResult(entry.item.id)
-        local text = edit:GetText() or ""
-        if text ~= ((result and result.note) or "") then
-            ns:SetTestResult(entry.item.id, nil, text)
-        end
-    end
-end
-
 local function CreateRow(parent, index)
     local row = CreateFrame("Frame", nil, parent)
     row:SetSize(WIDTH - 52, ROW_H)
@@ -398,6 +408,10 @@ local function CreateRow(parent, index)
     row.note:SetMaxLetters(120)
     row.note:SetScript("OnEnterPressed", function(self) SaveNote(self); self:ClearFocus() end)
     row.note:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    row.note:SetScript("OnEditFocusGained", function(self)
+        local entry = self:GetParent().entry
+        self.itemID = entry and entry.item and entry.item.id
+    end)
     row.note:SetScript("OnEditFocusLost", SaveNote)
     return row
 end
@@ -472,6 +486,7 @@ local function CreateWindow()
     frame.footer = footer
 
     frame:SetScript("OnShow", Refresh)
+    frame:SetScript("OnHide", function() copy:Hide() end)
     return frame
 end
 
