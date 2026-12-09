@@ -217,7 +217,7 @@ local function OnDisableClick(button)
     end, "report-disable-" .. name)
 end
 
-function Refresh()
+Refresh = function()
     window.text = ns:BuildReport()
     window.edit:SetText(window.text)
     window.edit:SetCursorPosition(0)

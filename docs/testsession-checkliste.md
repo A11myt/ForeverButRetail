@@ -78,6 +78,7 @@ Steht eine Erweiterung auf Nein, bleibt sie bis zur Korrektur in der Beta-Tabell
 | D25 | Statistics | /fbr stats: Statistik-Fenster mit Zahlen seit Installation; /fbr played zeigt die Spielzeit je Charakter | [ ] | [ ] | |
 | D26 | Waypoint | Nur wenn eingeschaltet: Quest verfolgen → Bildschirm-Pfeil mit Entfernung und Zielname | [ ] | [ ] | |
 | D27 | XPView | /fbr xp: HUD mit EP/Stunde und Zeit bis Level, verschiebbar; nach ein paar Kills plausible Werte | [ ] | [ ] | |
+| D28 | LayerSwap | /fbr layer → „Layer wechseln“: Status zählt Anfragen, nach Einladung Wechsel erkannt und Gruppe verlassen | [ ] | [ ] | |
 
 ## E · Nur wenn installiert (optional)
 

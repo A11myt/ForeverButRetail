@@ -7,6 +7,7 @@ local L = ns.L
 local Talents = ns:RegisterModule("Talents", {
     defaults = {
         showPresets = true,
+        inspectPanel = true,
         autoDump = true,
         treeDump = {},
     },
@@ -19,6 +20,7 @@ local Talents = ns:RegisterModule("Talents", {
     options = {
         { type = "header", label = "Talents_HeaderWindow" },
         { key = "showPresets", label = "Talents_OptPresets", tooltip = "Talents_OptPresetsTip" },
+        { key = "inspectPanel", label = "Talents_OptInspect", tooltip = "Talents_OptInspectTip" },
         -- Same as /fbr talents path <tree>; 0 = automatic (tree with the most points).
         { type = "select", label = "Talents_OptPath", tooltip = "Talents_OptPathTip", default = 0,
             values = function(m)
@@ -754,6 +756,8 @@ local function HandleSlash(args)
         Talents:PrintStatus()
     elseif command == "apply" then
         Talents:ApplyPath()
+    elseif command == "inspect" then
+        Talents:CheckInspect()
     elseif command == "plan" and rest:lower() == "clear" then
         Talents:ClearPlan()
         ns:Print(L["Talents_PlanCleared"])
@@ -839,13 +843,18 @@ function Talents:OnEnable()
 end
 
 function Talents:OnDisable()
+    if self.RefreshInspectPanel then
+        self:RefreshInspectPanel()
+    end
     if self.RefreshUI then
         self:RefreshUI()
     end
 end
 
 function Talents:OnOptionChanged(key)
-    if key == "autoDump" then
+    if key == "inspectPanel" then
+        self:RefreshInspectPanel()
+    elseif key == "autoDump" then
         self:TryAutoDump()
     elseif self.RefreshUI then
         self:RefreshUI()

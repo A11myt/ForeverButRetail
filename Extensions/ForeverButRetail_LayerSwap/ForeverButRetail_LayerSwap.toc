@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: ForeverButRetail |cff66ccffLayerSwap|r
+## Notes: Swap your layer with one click through a party invite; works with LayerSwap, Layer Anarchy and Forever Layer Hop users. Optional hosting for others.
+## Notes-deDE: Layer mit einem Klick per Gruppeneinladung wechseln; kompatibel mit LayerSwap, Layer Anarchy und Forever Layer Hop. Auf Wunsch selbst Wechsel hosten.
+## Version: 0.6.0
+## Author: A11myt
+## X-License: MIT
+## Category: |cff66ccffForever|rButRetail
+## Group: ForeverButRetail
+## Dependencies: ForeverButRetail
+
+Locales.lua
+LayerSwap.lua
+LayerSwapUI.lua
