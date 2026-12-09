@@ -89,10 +89,12 @@ end
 -- Cached: markers never move and the minimap asks ten times a second.
 local positionCache = {}
 
+-- Returns false when the marker can never be on that map (other continent) – safe to cache – and nil
+-- when map data is not available yet (e.g. right after login), so the next call tries again.
 local function ConvertPosition(marker, mapID)
     local continent, world = WorldPos(marker.mapID, marker.x, marker.y)
     if not (continent and C_Map.GetMapPosFromWorldPos) then
-        return false
+        return nil
     end
     -- Only project onto maps of the same continent (otherwise pins would land on a wrong spot).
     if WorldPos(mapID, 0.5, 0.5) ~= continent then
@@ -100,7 +102,7 @@ local function ConvertPosition(marker, mapID)
     end
     local ok, _, pos = pcall(C_Map.GetMapPosFromWorldPos, continent, world, mapID)
     if not (ok and pos) then
-        return false
+        return nil
     end
     local x, y = pos:GetXY()
     x, y = Plain(x), Plain(y)
@@ -417,6 +419,11 @@ end
 -- /fbr way <x> <y> [name]  marker in the current zone (0..100)
 -- /fbr way next | clear
 local function OnSlash(args)
+    -- Slash commands stay registered after the module is switched off; do nothing then.
+    if not Markers.enabled then
+        ns:Print(L["ModuleDisabled"], "MapMarkers")
+        return
+    end
     args = strtrim(args or "")
     local lower = args:lower()
     if lower == "next" then

@@ -113,6 +113,10 @@ local function RotationFromNavFrame()
     if not (C_Navigation and C_Navigation.GetFrame) then
         return nil
     end
+    -- Blizzard's SuperTrackedFrame checks this too: otherwise the nav frame keeps a stale position.
+    if C_Navigation.HasValidScreenPosition and not C_Navigation.HasValidScreenPosition() then
+        return nil
+    end
     local navFrame = C_Navigation.GetFrame() -- TODO(verify): returns a frame in Forever
     if not navFrame or not navFrame.GetCenter then
         return nil
@@ -130,6 +134,30 @@ local function RotationFromNavFrame()
     local scale = UIParent:GetEffectiveScale()
     centerX, centerY = centerX / scale, centerY / scale
     return RotationFromScreenVector(navX - centerX, navY - centerY)
+end
+
+-- Map size in yards (maps aren't square: a raw map-coordinate delta would skew the direction).
+local mapSize = {}
+local function MapSizeYards(mapID)
+    local cached = mapSize[mapID]
+    if cached == nil then
+        cached = false
+        if C_Map.GetWorldPosFromMapPos and CreateVector2D then
+            local _, a = C_Map.GetWorldPosFromMapPos(mapID, CreateVector2D(0, 0))
+            local _, b = C_Map.GetWorldPosFromMapPos(mapID, CreateVector2D(1, 1))
+            if a and b then
+                local ax, ay = a:GetXY()
+                local bx, by = b:GetXY()
+                -- World x runs north, world y runs west: map width = world y span, height = world x span.
+                local w, h = math.abs(ay - by), math.abs(ax - bx)
+                if w > 0 and h > 0 then
+                    cached = { w = w, h = h }
+                end
+            end
+        end
+        mapSize[mapID] = cached
+    end
+    return cached or nil
 end
 
 -- Fallback: user map waypoint direction from the map-position delta, turned by player facing.
@@ -159,7 +187,12 @@ local function RotationFromUserWaypoint()
     end
     -- Map coordinates grow down (y) and right (x). World-north is up on the map, so the heading to
     -- the target in world space is atan2(dx, -dy): 0 = north, increasing clockwise (east).
+    -- Maps are not square: scale the delta to yards, else the arrow is off on 3:2 zone maps.
     local dx, dy = tx - px, ty - py
+    local size = MapSizeYards(mapID)
+    if size then
+        dx, dy = dx * size.w, dy * size.h
+    end
     if dx == 0 and dy == 0 then
         return 0
     end
@@ -168,30 +201,6 @@ local function RotationFromUserWaypoint()
     -- to where the player looks: rotate the world heading by the player's facing.
     -- SetRotation turns counter-clockwise for positive values, so negate (as SuperTrackedFrame does).
     return -((targetHeading + facing) % PI2)
-end
-
--- Map size in yards (maps aren't square: a raw map-coordinate delta would skew the direction).
-local mapSize = {}
-local function MapSizeYards(mapID)
-    local cached = mapSize[mapID]
-    if cached == nil then
-        cached = false
-        if C_Map.GetWorldPosFromMapPos and CreateVector2D then
-            local _, a = C_Map.GetWorldPosFromMapPos(mapID, CreateVector2D(0, 0))
-            local _, b = C_Map.GetWorldPosFromMapPos(mapID, CreateVector2D(1, 1))
-            if a and b then
-                local ax, ay = a:GetXY()
-                local bx, by = b:GetXY()
-                -- World x runs north, world y runs west: map width = world y span, height = world x span.
-                local w, h = math.abs(ay - by), math.abs(ax - bx)
-                if w > 0 and h > 0 then
-                    cached = { w = w, h = h }
-                end
-            end
-        end
-        mapSize[mapID] = cached
-    end
-    return cached or nil
 end
 
 -- Rotation + distance (yards, or nil) from the player to a point on the player's current map.
@@ -483,6 +492,9 @@ local function Tick(_, elapsed)
     if wpMap then
         rotation, distance = RotationToMapPoint(wpMap, wx, wy)
         stopText = rotation and wtext
+        if rotation and not distance then
+            distance = CurrentDistance() -- map without a yard size (city, instance)
+        end
     end
     if rotation == nil then
         rotation = RotationFromNavFrame()

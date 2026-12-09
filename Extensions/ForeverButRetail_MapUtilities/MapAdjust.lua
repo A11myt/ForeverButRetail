@@ -97,6 +97,9 @@ local function AfterCombat(self)
     pendingCombat = false
     if MapUtilities.enabled then
         MapUtilities:ApplyAdjust()
+    else
+        -- Switched off during combat: undo our changes now instead of leaving the map scaled until /reload.
+        MapUtilities:ResetAdjust()
     end
 end
 
@@ -140,7 +143,14 @@ end
 
 function MapUtilities:ResetAdjust()
     local frame = WorldMapFrame
-    if not frame or InCombatLockdown() then
+    if not frame then
+        return
+    end
+    if InCombatLockdown() then
+        if not pendingCombat then
+            pendingCombat = true
+            ns:RegisterEvent("PLAYER_REGEN_ENABLED", applied, AfterCombat)
+        end
         return
     end
     if applied.scale then
