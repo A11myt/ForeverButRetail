@@ -274,6 +274,9 @@ local function BuildBar()
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
         GameTooltip:SetText(L["LFG_Language"])
         GameTooltip:AddLine(L["LFG_LangTip"], 0.8, 0.8, 0.8, true)
+        if NF.stale then
+            GameTooltip:AddLine(L["LFG_LangStaleHint"], 1, 0.6, 0.3, true)
+        end
         GameTooltip:AddLine(L["LFG_LangButtonHint"], 0.6, 0.8, 1, true)
         GameTooltip:Show()
     end)
@@ -301,8 +304,29 @@ local function BuildBar()
 end
 
 function NF:UpdateLanguageButton()
-    if self.langButton then
-        self.langButton:SetText(L["LFG_SearchLang"]:format(LFG:LanguageSummary()))
+    local b = self.langButton
+    if not b then return end
+    local key = self.stale and "LFG_SearchLangStale" or "LFG_SearchLang"
+    b:SetText(L[key]:format(LFG:LanguageSummary()))
+    if self.stale then b:LockHighlight() else b:UnlockHighlight() end
+end
+
+-- True when our language set reaches beyond the client language, i.e. Blizzard's search (nil = client
+-- language only) shows fewer groups than ours.
+local function WantsMoreLanguages()
+    for code in pairs(LFG:GetLanguageSet()) do
+        if code ~= GetLocale() then return true end
+    end
+    return false
+end
+
+-- Blizzard's browser searches again on refresh, category/activity changes or delist – with no language
+-- filter, so our multi-language result gets replaced (user 2026-12-08: "kurz mehr Gruppen, dann weg").
+-- We cannot repeat the search here (one Search per hardware event), so mark the button instead.
+local function OnNativeSearch()
+    if LFG.enabled and WantsMoreLanguages() then
+        NF.stale = true
+        NF:UpdateLanguageButton()
     end
 end
 
@@ -324,6 +348,8 @@ function NF:SearchWithLanguages()
         ids = (type(LFGUtil_GetFilteredActivities) == "function" and LFGUtil_GetFilteredActivities(categoryID)) or {}
     end
     ns:SafeCall(C_LFGList.Search, categoryID, 0, 0, LFG:GetLanguageFilter(), false, nil, ids)
+    self.stale = false
+    self:UpdateLanguageButton()
 end
 
 -- Keep the bar's own widgets in step with the shared filter state (e.g. reset or changes from the window).
@@ -353,6 +379,9 @@ local function TryInit()
     BuildBar()
     if type(LFGBrowseSearchEntry_Update) == "function" then
         ns:Hook("LFGBrowseSearchEntry_Update", DimEntry)
+    end
+    if type(LFGBrowse_DoSearch) == "function" then
+        ns:Hook("LFGBrowse_DoSearch", OnNativeSearch)
     end
     if LFGBrowseFrame.HookScript then
         ns:HookScript(LFGBrowseFrame, "OnShow", function() NF:SyncControls(); NF:UpdateLanguageButton(); NF:ReApply() end)

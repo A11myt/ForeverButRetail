@@ -109,6 +109,8 @@ ns.TEST_SESSION_ITEMS = {
       text = "Nur wenn eingeschaltet: Quest verfolgen → Bildschirm-Pfeil mit Entfernung und Zielname" },
     { id = "D27", section = "D", module = "XPView",
       text = "/fbr xp: HUD mit EP/Stunde und Zeit bis Level, verschiebbar; nach ein paar Kills plausible Werte" },
+    { id = "D28", section = "D", module = "LayerSwap",
+      text = "/fbr layer → „Layer wechseln“: Status zählt Anfragen, nach Einladung Wechsel erkannt und Gruppe verlassen" },
 
     -- E · Nur wenn installiert
     { id = "E1", section = "E", optional = true,

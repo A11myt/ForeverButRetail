@@ -33,7 +33,7 @@ local L = ns.L
 
 -- Modules that come with the base addon; every other registered module is an extension.
 ns.BASE_MODULES = { "Bars", "Frames", "Setup" }
-local EXTENSION_ORDER = { "LevelUp", "Talents", "Trainer", "Gather", "Quests", "Journal", "Tooltips", "PriceTip", "ItemLevel", "FlightTimer", "Merchant", "Durability", "Reputation", "Statistics", "XPView", "MasterCraft", "GearAdvisor", "MapUtilities", "Waypoint", "AutoQuest", "RareScan", "LFG", "Chat", "Library", "MapMarkers" }
+local EXTENSION_ORDER = { "LevelUp", "Talents", "Trainer", "Gather", "Quests", "Journal", "Tooltips", "PriceTip", "ItemLevel", "FlightTimer", "Merchant", "Durability", "Reputation", "Statistics", "XPView", "MasterCraft", "GearAdvisor", "MapUtilities", "Waypoint", "AutoQuest", "RareScan", "LFG", "Chat", "Library", "MapMarkers", "LayerSwap" }
 -- Extension addons the overview knows about (shown as "not loaded" when installed but off).
 ns.KNOWN_EXTENSIONS = EXTENSION_ORDER
 

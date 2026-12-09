@@ -13,6 +13,7 @@ move-folders:
   ForeverButRetail/Extensions/ForeverButRetail_InstanceLimit: ForeverButRetail_InstanceLimit
   ForeverButRetail/Extensions/ForeverButRetail_ItemLevel: ForeverButRetail_ItemLevel
   ForeverButRetail/Extensions/ForeverButRetail_Journal: ForeverButRetail_Journal
+  ForeverButRetail/Extensions/ForeverButRetail_LayerSwap: ForeverButRetail_LayerSwap
   ForeverButRetail/Extensions/ForeverButRetail_LFG: ForeverButRetail_LFG
   ForeverButRetail/Extensions/ForeverButRetail_LevelUp: ForeverButRetail_LevelUp
   ForeverButRetail/Extensions/ForeverButRetail_Library: ForeverButRetail_Library
