@@ -13,6 +13,7 @@
 - **Fixes (group finder):** the role filter no longer hides every raid listing, and a failed search no longer leaves
   the window stuck on "Searching…".
 - **Fix (AltStock):** currency attachments in the mailbox no longer show up as "Mail" stock on an unrelated item.
+- **Fix (XPView):** XP from a quest that crosses a level boundary is counted in full (it was mostly lost).
 - **Bug report** (`/fbr report`, button on the main settings page): one text to copy into an issue – versions,
   enabled modules, other add-ons and ForeverButRetail's recent errors, without character name, realm or paths.
   Errors are kept across /reload (repeats counted, with the module they came from; BugGrabber's finds included),
