@@ -2,6 +2,18 @@
 
 ## 0.6.1 (beta, in Arbeit)
 
+- **Fixes before the test session (automation):** AutoQuest no longer accepts PvP-flagging quests without
+  Blizzard's confirmation and acknowledges auto-accept quests the way Blizzard's button does. Durability also warns
+  when a single item is badly worn (one broken weapon used to hide behind a ~90% average). Restock buys whole vendor
+  bundles. Clickable chat URLs no longer open two copy boxes when another chat add-on handles "url" links.
+- **Fixes (map & navigation):** the Waypoint arrow's map-pin fallback now accounts for non-square zone maps and
+  no longer follows a stale navigation position; distance also shows on the way to an intermediate stop in cities.
+  World map size/opacity/position is undone after combat when the module is switched off in combat. Map markers on
+  other maps no longer stay hidden when map data was not ready at login; `/fbr way` does nothing while MapMarkers is off.
+- **Fixes (group finder):** the role filter no longer hides every raid listing, and a failed search no longer leaves
+  the window stuck on "Searching…".
+- **Fix (AltStock):** currency attachments in the mailbox no longer show up as "Mail" stock on an unrelated item.
+- **Fix (XPView):** XP from a quest that crosses a level boundary is counted in full (it was mostly lost).
 - **Bug report** (`/fbr report`, button on the main settings page): one text to copy into an issue – versions,
   enabled modules, other add-ons and ForeverButRetail's recent errors, without character name, realm or paths.
   Errors are kept across /reload (repeats counted, with the module they came from; BugGrabber's finds included),

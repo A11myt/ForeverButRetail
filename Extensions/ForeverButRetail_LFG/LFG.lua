@@ -226,7 +226,16 @@ function LFG:DoSearch()
     self.categoryID = self.categoryID or cats[1].id
     self.lastSearch = now
     self.searching, self.searchFailed = true, false
-    local activityIDs = ResolveActivityIDs(self.categoryID, self.activityGroupID)
+    -- One unknown activity ID makes Blizzard's filter helper throw; without this the window would stay on
+    -- "Searching…" until the next click and the error would bypass /fbr report.
+    local activityIDs
+    if not ns:SafeCall(function()
+        activityIDs = ResolveActivityIDs(self.categoryID, self.activityGroupID)
+    end) then
+        self.searching, self.searchFailed = false, true
+        self:RefreshWindow()
+        return
+    end
     -- Signature verified in blizzard-ui (Blizzard_LFGVanilla_Browse):
     --   Search(categoryID, filter, preferredFilters, languageFilter, crossFaction, advancedFilter, activityIDs)
     -- languageFilter is a set { [WowLocale] = true } like Retail's GetLanguageSearchFilter.
@@ -360,6 +369,10 @@ local function MatchesRoles(db, info, counts, soloRoles)
         return true
     end
     local isSolo = (info.numMembers or 1) <= 1
+    -- EXPECTED is a 5-player group: raids (more members) would always look full, so let them pass.
+    if (info.numMembers or 1) > 5 then
+        return true
+    end
     local function wants(role, soloFlag)
         if isSolo then
             return soloRoles and soloFlag

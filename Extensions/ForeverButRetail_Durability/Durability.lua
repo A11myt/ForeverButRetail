@@ -52,6 +52,7 @@ local SOUND_URGENT = SOUNDKIT and (SOUNDKIT.ALARM_CLOCK_WARNING_3 or SOUNDKIT.RA
 local warned = false
 -- Cached overall percentage (0–100) and whether any gear has durability at all.
 local currentPercent = 100
+local lowestPercent = 100
 local hasDurability = false
 local display
 
@@ -59,19 +60,23 @@ local display
 
 -- Overall durability in percent (0–100). Returns nil if nothing equipped has durability (fresh
 -- character, naked), so callers can skip warnings/display instead of reading "0%".
+-- Second return: the most worn single item in percent. One broken weapon among ten intact items still
+-- reads ~90% overall, so the warning looks at the worst item too (like Blizzard's armour figure).
 local function CalcPercent()
     local current, max = 0, 0
+    local lowest = 100
     for slot = FIRST_SLOT, LAST_SLOT do
         local dur, maxDur = GetInventoryItemDurability(slot)
         if dur and maxDur and maxDur > 0 then
             current = current + dur
             max = max + maxDur
+            lowest = math.min(lowest, math.floor((dur / maxDur) * 100 + 0.5))
         end
     end
     if max <= 0 then
         return nil
     end
-    return math.floor((current / max) * 100 + 0.5)
+    return math.floor((current / max) * 100 + 0.5), lowest
 end
 
 -- Display window ---------------------------------------------------------------------------------
@@ -147,16 +152,22 @@ local function CheckWarning()
         return
     end
     local threshold = db.threshold or 20
-    if currentPercent <= threshold then
+    local worst = math.min(currentPercent, lowestPercent)
+    if worst <= threshold then
         if not warned then
             warned = true
-            local urgent = currentPercent <= URGENT_THRESHOLD
-            ns:Print(urgent and L["Durability_VeryLow"] or L["Durability_Low"], currentPercent)
+            local urgent = worst <= URGENT_THRESHOLD
+            if lowestPercent < currentPercent then
+                ns:Print(urgent and L["Durability_ItemVeryLow"] or L["Durability_ItemLow"], lowestPercent,
+                    currentPercent)
+            else
+                ns:Print(urgent and L["Durability_VeryLow"] or L["Durability_Low"], currentPercent)
+            end
             if db.sound and PlaySound then
                 PlaySound(urgent and SOUND_URGENT or SOUND_WARN)
             end
         end
-    elseif currentPercent >= threshold + REARM_BUFFER then
+    elseif worst >= threshold + REARM_BUFFER then
         -- Repaired well above the line: re-arm for the next time.
         warned = false
     end
@@ -164,9 +175,10 @@ end
 
 -- Recalculate, refresh display and (re)check the warning.
 local function Refresh()
-    local percent = CalcPercent()
+    local percent, lowest = CalcPercent()
     hasDurability = percent ~= nil
     currentPercent = percent or 100
+    lowestPercent = lowest or 100
     CheckWarning()
     UpdateDisplay()
 end
@@ -195,7 +207,7 @@ local function OnMerchantShow()
         return
     end
     Refresh()
-    if not hasDurability or currentPercent >= REPAIR_REMINDER_BELOW then
+    if not hasDurability or math.min(currentPercent, lowestPercent) >= REPAIR_REMINDER_BELOW then
         return
     end
     local cost, canRepair = GetRepairAllCost()

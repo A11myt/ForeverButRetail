@@ -155,6 +155,9 @@ end
 
 local function OnMoneyLooted(_, _, text)
     -- CHAT_MSG_MONEY only fires for looted money; GetMoney deltas would also catch vendor sells.
+    if type(text) ~= "string" or ns:IsSecret(text) then
+        return
+    end
     local copper = ParseMoney(text)
     if copper then
         Statistics:Add("lootGold", copper)

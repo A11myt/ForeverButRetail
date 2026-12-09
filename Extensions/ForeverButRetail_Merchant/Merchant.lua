@@ -185,14 +185,18 @@ local function RestockPlan()
         local index = need > 0 and MerchantIndexOf(itemID)
         local info = index and C_MerchantFrame.GetItemInfo(index)
         if info and info.isPurchasable and not info.hasExtendedCost and info.price and info.price > 0 then
-            local perItem = info.price / math.max(info.stackCount or 1, 1)
+            -- Some vendors sell bundles (stackCount 5 = one click buys 5): buy whole bundles only, rounding
+            -- the need up, then down again to what stock and gold allow (Blizzard's split uses the same steps).
+            local bundle = math.max(info.stackCount or 1, 1)
+            local perItem = info.price / bundle
+            need = math.ceil(need / bundle) * bundle
             if info.numAvailable and info.numAvailable >= 0 then
-                need = math.min(need, info.numAvailable * math.max(info.stackCount or 1, 1))
+                need = math.min(need, info.numAvailable * bundle)
             end
-            need = math.min(need, math.floor(money / perItem))
+            need = math.floor(math.min(need, math.floor(money / perItem)) / bundle) * bundle
             if need > 0 then
                 money = money - need * perItem
-                plan[#plan + 1] = { index = index, itemID = itemID, count = need, perItem = perItem }
+                plan[#plan + 1] = { index = index, itemID = itemID, count = need, perItem = perItem, bundle = bundle }
             end
         end
     end
@@ -213,7 +217,8 @@ local function BuyStep(plan, step, bought, spent)
     end
     -- Merchant list may have changed (pages, buyback): check the slot still sells this item.
     if GetMerchantItemID(entry.index) == entry.itemID then
-        local maxStack = math.max(GetMerchantItemMaxStack(entry.index) or 1, 1)
+        local bundle = entry.bundle or 1
+        local maxStack = math.max(math.floor((GetMerchantItemMaxStack(entry.index) or 1) / bundle) * bundle, bundle)
         local count = math.min(entry.count, maxStack)
         BuyMerchantItem(entry.index, count)
         entry.count = entry.count - count

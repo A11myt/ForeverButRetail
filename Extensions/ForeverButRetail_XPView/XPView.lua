@@ -69,6 +69,7 @@ local function NewSession()
         startXP = 0,
         lastXP = UnitXP("player") or 0,
         lastXPMax = UnitXPMax("player") or 0,
+        lastLevel = UnitLevel and UnitLevel("player") or nil,
         kills = 0, killXP = 0,
         quests = 0, questXP = 0,
     }
@@ -331,14 +332,19 @@ local function OnXPUpdate()
         return
     end
     local xp = UnitXP("player") or 0
+    local level = UnitLevel and UnitLevel("player")
     local delta = xp - session.lastXP
-    if delta < 0 then
+    -- A level change counts as a wrap even when the new XP is not below the old reading (a big quest
+    -- reward from 100/1000 to 200 in the next level is 1100 XP, not 100).
+    local leveled = level and session.lastLevel and level > session.lastLevel
+    if delta < 0 or leveled then
         -- Wrapped into a new level (works whichever of XP_UPDATE / LEVEL_UP fires first): the rest of
         -- the old level plus what is already in the new one.
         delta = math.max(0, (session.lastXPMax or 0) - session.lastXP) + xp
     end
     session.lastXP = xp
     session.lastXPMax = UnitXPMax("player") or session.lastXPMax
+    session.lastLevel = level or session.lastLevel
     if delta > 0 then
         session.startXP = session.startXP + delta
         if questTurnIn then

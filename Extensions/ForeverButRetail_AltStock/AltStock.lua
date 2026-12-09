@@ -108,9 +108,10 @@ local function ScanMail()
     local numItems = Plain(GetInboxNumItems()) or 0
     for index = 1, numItems do
         for attachment = 1, MAIL_ATTACHMENTS do
-            local _, id, _, count = GetInboxItem(index, attachment)
+            -- 7th return isCurrency: then id is a currency ID, not an item (would show up on a random item).
+            local _, id, _, count, _, _, isCurrency = GetInboxItem(index, attachment)
             id = Plain(id)
-            if id then
+            if id and not Plain(isCurrency) then
                 counts[id] = (counts[id] or 0) + (Plain(count) or 1)
             end
         end
