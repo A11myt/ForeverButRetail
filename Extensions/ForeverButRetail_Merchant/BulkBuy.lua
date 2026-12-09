@@ -83,7 +83,7 @@ local function BuyNext()
     BuyMerchantItem(run.index, count)
     run.left = run.left - count
     if run.left > 0 then
-        C_Timer.After(BUY_STEP, BuyNext)
+        ns:After(BUY_STEP, BuyNext)
     else
         run = nil
     end
@@ -203,7 +203,7 @@ local function Hook()
         return
     end
     hooked = true
-    hooksecurefunc(StackSplitFrame, "OpenStackSplitFrame", function(_, _, owner)
+    ns:Hook(StackSplitFrame, "OpenStackSplitFrame", function(_, _, owner)
         ns:SafeCall(OnStackSplitOpened, owner)
     end)
 end

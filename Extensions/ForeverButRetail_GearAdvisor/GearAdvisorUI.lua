@@ -781,12 +781,12 @@ function GearAdvisor:HookCharacter()
         return
     end
     characterHooked = true
-    CharacterFrame:HookScript("OnShow", function()
+    ns:HookScript(CharacterFrame, "OnShow", function()
         if GearAdvisor.enabled and GearAdvisor.db.openWithCharacter then
             ns:SafeCall(GearAdvisor.ShowView, GearAdvisor, true)
         end
     end)
-    CharacterFrame:HookScript("OnHide", function()
+    ns:HookScript(CharacterFrame, "OnHide", function()
         if GearAdvisor.db.openWithCharacter then
             GearAdvisor:HideView()
         end

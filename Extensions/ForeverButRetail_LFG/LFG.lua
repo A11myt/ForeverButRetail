@@ -322,7 +322,7 @@ function LFG:ProcessWhoQueue()
     end)
     -- Safety timeout: if no result comes back, drop the request so the next click can send another.
     if C_Timer and C_Timer.After then
-        C_Timer.After(5, function()
+        ns:After(5, function()
             if self.whoAwaiting == name then
                 self.whoAwaiting = nil
             end

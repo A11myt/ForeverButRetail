@@ -34,7 +34,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### Testablauf (ohne Screenshots vom Nutzer)
 1. `pwsh -File tools\deploy.ps1`
 2. Nutzer: `/reload` (neue Dateien/TOC: Spiel neu starten). Der Selbsttest läuft 3 s nach Login automatisch – nur im **Entwicklermodus** (Esc → Optionen → AddOns → ForeverButRetail; bestehende Installationen haben ihn an); danach braucht es ein weiteres `/reload`, damit WoW die SavedVariables schreibt.
-3. `pwsh -File tools\read-selftest.ps1` (Testsession-Antworten: `-Key testSession`, auf Linux `tools/read-testsession.sh <Datei>`) – Module, Retail-Grafik-Status, Positionen wichtiger Frames, eigene Lua-Fehler.
+3. `pwsh -File tools\read-selftest.ps1` (Testsession-Antworten: `-Key testSession`, auf Linux `tools/read-testsession.sh <Datei>`, Fehlerprotokoll: `-Key diagnostics` bzw. `tools/read-report.sh <Datei>`) – Module, Retail-Grafik-Status, Positionen wichtiger Frames, eigene Lua-Fehler (`checks.storedErrors`).
 4. `pwsh -File tools\screenshot.ps1 -Out <scratchpad>\wow.png [-Crop "x,y,w,h"]` – Screenshot des WoW-Monitors (X=0) und mit Read ansehen.
 - Spiel nie per Tastendruck-Simulation steuern (Blizzard-ToS), nie hart beenden (SavedVariables gehen verloren).
 - Retail-Atlas-Daten neu erzeugen: Hilfs-Addon `tools/RetailAtlasDump` liegt in `_retail_\Interface\AddOns`; Retail einloggen, `/reload`, dann `pwsh -File tools\build-retail-atlas.ps1`.

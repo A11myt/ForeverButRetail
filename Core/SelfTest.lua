@@ -325,6 +325,16 @@ function ns:RunSelfTest(trigger)
     local checks = result.checks
     checks.retailData = self.retailAtlas and tostring(CountKeys(self.retailAtlas)) or "none"
     checks.retailArtActive = tostring(self.retailArtActive)
+    -- Stored error log (/fbr report, Core/Diagnostics.lua): "<total> (<module> <count>, ...)".
+    if self.GetErrorCounts then
+        local parts, total = {}, 0
+        for module, count in pairs(self:GetErrorCounts()) do
+            parts[#parts + 1] = ("%s %d"):format(module, count)
+            total = total + count
+        end
+        table.sort(parts)
+        checks.storedErrors = #parts > 0 and ("%d (%s)"):format(total, table.concat(parts, ", ")) or "0"
+    end
     checks.retailMainBar = ("%d/12"):format(CountRetailButtons("ActionButton", 12))
     checks.retailBar2 = ("%d/12"):format(CountRetailButtons("MultiBarBottomLeftButton", 12))
     local hud = self.modules.Bars and self.modules.Bars.Hud
@@ -456,7 +466,7 @@ end, "Help_SelfTest", true)
 local selfTestOwner = {}
 ns:RegisterEvent("PLAYER_LOGIN", selfTestOwner, function()
     ns:UnregisterEvent("PLAYER_LOGIN", selfTestOwner)
-    C_Timer.After(LOGIN_DELAY, function()
+    ns:After(LOGIN_DELAY, function()
         if ns:IsDevMode() then
             ns:SafeCall(ns.RunSelfTest, ns, "login")
         end
@@ -472,8 +482,9 @@ local function OnActionBlocked(_, event, blockedAddon, func)
     end
     local focus = GetMouseFoci and GetMouseFoci()[1]
     local focusName = focus and focus.GetDebugName and focus:GetDebugName() or "?"
+    local module = blockedAddon:match("^ForeverButRetail_(.+)$") or "Core"
     ns:LogError(("%s: %s (mouse: %s, combat: %s)"):format(event, tostring(func), tostring(focusName),
-        tostring(InCombatLockdown())))
+        tostring(InCombatLockdown())), "blocked", module)
 end
 
 local blockedOwner = {}

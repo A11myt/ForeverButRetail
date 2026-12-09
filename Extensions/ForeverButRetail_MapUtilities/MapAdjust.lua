@@ -40,12 +40,12 @@ function MapUtilities:SetMapMovable(on)
     self.dragHandle = handle
     if not dragHooked then
         dragHooked = true
-        handle:HookScript("OnDragStart", function()
+        ns:HookScript(handle, "OnDragStart", function()
             if MapUtilities.enabled and MapUtilities.db.movable and WorldMapFrame:IsMovable() then
                 WorldMapFrame:StartMoving()
             end
         end)
-        handle:HookScript("OnDragStop", function()
+        ns:HookScript(handle, "OnDragStop", function()
             ns:SafeCall(SaveAndStop)
         end)
     end

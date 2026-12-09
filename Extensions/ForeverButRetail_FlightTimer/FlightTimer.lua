@@ -157,7 +157,7 @@ local function CreateBar()
     bar.time = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     bar.time:SetPoint("RIGHT", -6, 0)
     bar.elapsed = 0
-    bar:SetScript("OnUpdate", function(self, elapsed)
+    ns:SetScript(bar, "OnUpdate", function(self, elapsed)
         self.elapsed = self.elapsed + elapsed
         if self.elapsed >= UPDATE_INTERVAL then
             self.elapsed = 0
@@ -256,7 +256,7 @@ local function WatchLanding(self)
     if landingTicker then
         return
     end
-    landingTicker = C_Timer.NewTicker(LANDING_CHECK_INTERVAL, function()
+    landingTicker = ns:NewTicker(LANDING_CHECK_INTERVAL, function()
         if not (self.enabled and self.charDB.current) then
             StopLandingWatch()
         elseif not UnitOnTaxi("player") then
@@ -270,7 +270,7 @@ local function OnControlLost(self)
     if not pending then
         return
     end
-    C_Timer.After(START_CHECK_DELAY, function()
+    ns:After(START_CHECK_DELAY, function()
         local route = pending
         if not (route and self.enabled) or GetTime() - route.time > PENDING_SECONDS then
             pending = nil
@@ -432,7 +432,7 @@ local function HookFlightMap()
         return
     end
     flightMapHooked = true
-    hooksecurefunc(mixin, "OnMouseEnter", function(pin)
+    ns:Hook(mixin, "OnMouseEnter", function(pin)
         ns:SafeCall(OnFlightPinEnter, pin)
     end)
 end
@@ -443,21 +443,21 @@ function FlightTimer:OnEnable()
     if not hooked then
         hooked = true
         if TakeTaxiNode then
-            hooksecurefunc("TakeTaxiNode", function(slot)
+            ns:Hook("TakeTaxiNode", function(slot)
                 ns:SafeCall(OnTaxiTaken, slot)
             end)
         end
         if TaxiRequestEarlyLanding then
-            hooksecurefunc("TaxiRequestEarlyLanding", MarkPartial)
+            ns:Hook("TaxiRequestEarlyLanding", MarkPartial)
         end
         if TaxiNodeOnButtonEnter then
-            hooksecurefunc("TaxiNodeOnButtonEnter", function(button)
+            ns:Hook("TaxiNodeOnButtonEnter", function(button)
                 ns:SafeCall(OnTaxiButtonEnter, button)
             end)
         end
         -- Keep the native leave button in our flight UI zone whenever Blizzard shows it.
         if MainMenuBarVehicleLeaveButton and MainMenuBarVehicleLeaveButton.HookScript then
-            MainMenuBarVehicleLeaveButton:HookScript("OnShow", function()
+            ns:HookScript(MainMenuBarVehicleLeaveButton, "OnShow", function()
                 ns:SafeCall(RepositionLeaveButton)
             end)
         end
@@ -477,7 +477,7 @@ function FlightTimer:OnEnable()
     self:RefreshBar()
     self:RefreshExit()
     if C_Timer and C_Timer.NewTicker and not self.exitTicker then
-        self.exitTicker = C_Timer.NewTicker(1, function() ns:SafeCall(self.RefreshExit, self) end)
+        self.exitTicker = ns:NewTicker(1, function() self:RefreshExit() end)
     end
 end
 

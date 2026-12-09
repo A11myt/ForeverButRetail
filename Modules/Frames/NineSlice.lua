@@ -138,7 +138,7 @@ end
 -- Blizzard lays a frame out again (e.g. ButtonFrameTemplate_HidePortrait → new layout): sizes and
 -- anchors are Forever's again while the Retail art stays (RetailArt's SetAtlas hook). Redo the fix.
 if NineSliceUtil and NineSliceUtil.ApplyLayout then
-    hooksecurefunc(NineSliceUtil, "ApplyLayout", function(container)
+    ns:Hook(NineSliceUtil, "ApplyLayout", function(container)
         if container and container.comfyNineActive and container.comfyNineFrame then
             ns:SafeCall(NineSlice.Update, container.comfyNineFrame, true, container.comfyNineAfter)
         end

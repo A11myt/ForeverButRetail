@@ -254,7 +254,7 @@ function Statistics:OnEnable()
     -- Flights: count takeoffs (same hook the FlightTimer uses, kept independent).
     if not self.taxiHooked and type(TakeTaxiNode) == "function" then
         self.taxiHooked = true
-        hooksecurefunc("TakeTaxiNode", function()
+        ns:Hook("TakeTaxiNode", function()
             Statistics:Add("flightsTaken", 1)
         end)
     end

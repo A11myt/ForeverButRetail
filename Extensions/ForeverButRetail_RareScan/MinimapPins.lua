@@ -128,7 +128,7 @@ local function UpdatePins()
 end
 
 local elapsedSinceUpdate = 0
-updater:SetScript("OnUpdate", function(_, elapsed)
+ns:SetScript(updater, "OnUpdate", function(_, elapsed)
     elapsedSinceUpdate = elapsedSinceUpdate + elapsed
     if elapsedSinceUpdate >= UPDATE_INTERVAL then
         elapsedSinceUpdate = 0

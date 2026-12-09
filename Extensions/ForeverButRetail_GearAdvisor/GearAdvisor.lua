@@ -828,7 +828,7 @@ local function EquipStep(self, run, waited)
         return
     end
     if BindPopupOpen() and waited < POPUP_TIMEOUT then
-        C_Timer.After(EQUIP_STEP, function() ns:SafeCall(EquipStep, self, run, waited + EQUIP_STEP) end)
+        ns:After(EQUIP_STEP, function() EquipStep(self, run, waited + EQUIP_STEP) end)
         return
     end
     local nextItem = table.remove(run.queue, 1)
@@ -838,7 +838,7 @@ local function EquipStep(self, run, waited)
     end
     C_Item.EquipItemByName(nextItem.link, nextItem.slotID)
     run.count = run.count + 1
-    C_Timer.After(EQUIP_STEP, function() ns:SafeCall(EquipStep, self, run, 0) end)
+    ns:After(EQUIP_STEP, function() EquipStep(self, run, 0) end)
 end
 
 -- Equips the best-scoring bag item in each slot (best effort, out of combat only).
@@ -907,7 +907,7 @@ local function OnGearChanged(self, event, _itemID, success)
         end
     end
     if C_Timer and C_Timer.After then
-        C_Timer.After(0.2, run)
+        ns:After(0.2, run)
     else
         run()
     end

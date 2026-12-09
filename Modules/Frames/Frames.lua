@@ -121,7 +121,7 @@ local function WatchHealthFill(fill)
     end
     fill.comfyHealthHooked = true
     fill.comfyHealthAtlas = ns:GetAtlasName(fill)
-    hooksecurefunc(fill, "SetAtlas", function(t, atlas)
+    ns:Hook(fill, "SetAtlas", function(t, atlas)
         if not settingFill and atlas and not ns:IsSecret(atlas) then
             t.comfyHealthAtlas = atlas
             if healthColored then
@@ -178,7 +178,7 @@ local function WatchPowerBar(bar)
     bar.comfyPowerHooked = true
     local current = bar:GetStatusBarTexture()
     bar.comfyPowerAtlas = ns:GetAtlasName(current)
-    hooksecurefunc(bar, "SetStatusBarTexture", function(b, texture)
+    ns:Hook(bar, "SetStatusBarTexture", function(b, texture)
         if settingFill or type(texture) ~= "string" then
             return
         end
@@ -290,7 +290,7 @@ local function OnFrameContentChanged(_, event, unit)
     end
     if not rescanPending then
         rescanPending = true
-        C_Timer.After(0, RescanUnitFrames)
+        ns:After(0, RescanUnitFrames)
     end
 end
 

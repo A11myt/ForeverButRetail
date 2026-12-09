@@ -148,7 +148,7 @@ local function WatchXPBar(statusBar)
     statusBar.comfyXPHooked = true
     local fill = statusBar:GetStatusBarTexture()
     statusBar.comfyXPAtlas = ns:GetAtlasName(fill) or DEFAULT_XP_ATLAS
-    hooksecurefunc(statusBar, "SetStatusBarTexture", function(bar, texture)
+    ns:Hook(statusBar, "SetStatusBarTexture", function(bar, texture)
         if settingXP or type(texture) ~= "string" then
             return
         end
@@ -206,7 +206,7 @@ function Hud.ApplyXPText(enabled)
             if bar.isExpBar and bar.UpdateCurrentText then
                 if not bar.comfyXPTextHooked then
                     bar.comfyXPTextHooked = true
-                    hooksecurefunc(bar, "UpdateCurrentText", function(b)
+                    ns:Hook(bar, "UpdateCurrentText", function(b)
                         if xpTextActive then
                             ns:SafeCall(SetXPText, b)
                         end

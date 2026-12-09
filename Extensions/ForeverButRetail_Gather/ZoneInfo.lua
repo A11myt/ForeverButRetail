@@ -193,7 +193,7 @@ local function SetHoverWatch(map, active)
     if not hover then
         hover = CreateFrame("Frame", nil, map.ScrollContainer or map)
         hover.elapsed = 0
-        hover:SetScript("OnUpdate", function(self, elapsed)
+        ns:SetScript(hover, "OnUpdate", function(self, elapsed)
             ns:SafeCall(OnHoverUpdate, self, elapsed)
         end)
     end

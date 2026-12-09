@@ -84,12 +84,12 @@ local function WatchFrame(frame)
         return
     end
     frame.comfyBagHooked = true
-    frame:HookScript("OnShow", OnFrameChanged)
+    ns:HookScript(frame, "OnShow", OnFrameChanged)
     if frame.UpdateItemLayout then
-        hooksecurefunc(frame, "UpdateItemLayout", OnFrameChanged)
+        ns:Hook(frame, "UpdateItemLayout", OnFrameChanged)
     end
     if frame.UpdateFrameSize then
-        hooksecurefunc(frame, "UpdateFrameSize", OnFrameResized)
+        ns:Hook(frame, "UpdateFrameSize", OnFrameResized)
     end
 end
 

@@ -71,14 +71,14 @@ local function Watch(frame)
     end
     frame.comfyAvoidHooked = true
     frame.comfyAnchor = { frame:GetPoint(1) }
-    hooksecurefunc(frame, "SetPoint", function(self, ...)
+    ns:Hook(frame, "SetPoint", function(self, ...)
         if not self.comfyAdjusting then
             self.comfyAnchor = { ... }
             Adjust(self)
         end
     end)
-    frame:HookScript("OnSizeChanged", Adjust)
-    frame:HookScript("OnShow", Adjust)
+    ns:HookScript(frame, "OnSizeChanged", Adjust)
+    ns:HookScript(frame, "OnShow", Adjust)
     Adjust(frame)
 end
 
@@ -103,7 +103,7 @@ end
 -- Called from Setup:OnEnable.
 function Setup:EnableTrackerAvoid()
     for _, delay in ipairs(FIND_DELAYS) do
-        C_Timer.After(delay, function()
+        ns:After(delay, function()
             if Setup.enabled then
                 FindTrackers()
             end
@@ -113,8 +113,8 @@ function Setup:EnableTrackerAvoid()
     for _, bar in ipairs({ MultiBarRight, MultiBarLeft }) do
         if bar and not bar.comfyAvoidHooked then
             bar.comfyAvoidHooked = true
-            bar:HookScript("OnShow", function() Setup:AdjustTrackers() end)
-            bar:HookScript("OnHide", function() Setup:AdjustTrackers() end)
+            ns:HookScript(bar, "OnShow", function() Setup:AdjustTrackers() end)
+            ns:HookScript(bar, "OnHide", function() Setup:AdjustTrackers() end)
         end
     end
 end

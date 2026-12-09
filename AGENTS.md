@@ -14,7 +14,7 @@ Kein Ersatz des Blizzard-UIs, sondern **Reskin + Zusatzmodule**. Alles, was Bliz
   (`## Dependencies: ForeverButRetail`, `## Group: ForeverButRetail`, `## Category: |cff66ccffForever|rButRetail`), eigenen
   Texten (`Locales.lua`) und eigenen Daten. In der Addon-Liste erscheint sie eingeklappt unter der Basis und ist dort einzeln abschaltbar.
 - Erweiterungen nutzen nur die öffentliche Basis-API `ForeverButRetail` (= `ns` der Basis): `RegisterModule`, `RegisterEvent`, `RegisterUnitEvent` (nur für bestimmte Einheiten, z.B. "player" – spart CPU),
-  `RegisterSlashCommand` (3. Argument: Locale-Key des Hilfetexts für `/fbr help`, 4.: nur im Entwicklermodus), `RunOutOfCombat`, `GetCharacterKey` (Name bzw. Name-Realm), `L`, `SetRetailAtlas`/`RetailizeFrame`, `SetMinimapButtonShown`, `CreateWindow`/`AddWindowSection`
+  `Hook`/`HookScript` (Hooks über `SafeCall`), `After`/`NewTicker`/`SetScript` (Timer/OnUpdate über `SafeCall`), `RecordError`, `RegisterSlashCommand` (3. Argument: Locale-Key des Hilfetexts für `/fbr help`, 4.: nur im Entwicklermodus), `RunOutOfCombat`, `GetCharacterKey` (Name bzw. Name-Realm), `L`, `SetRetailAtlas`/`RetailizeFrame`, `SetMinimapButtonShown`, `CreateWindow`/`AddWindowSection`
   (gemeinsamer Fenster-Stil, `Core/Window.lua`), `IsSecret`, `GetAtlasName` usw. Ihre Daten liegen in `ForeverButRetailDB.modules[<Name>]`. Gemeinsame Helfer gehören in die Basis, nicht kopiert in Erweiterungen.
 - Neue Features **standardmäßig als Erweiterung** bauen; in die Basis nur, was zum Standard-Styling oder Core gehört.
 - Andere UI-Addons (ElvUI, Bartender, Bagnon, SexyMap, TipTac …): Bereiche, die sie übernehmen, fragen `ns:GetConflict(part)`
@@ -24,7 +24,7 @@ Kein Ersatz des Blizzard-UIs, sondern **Reskin + Zusatzmodule**. Alles, was Bliz
 
 | Modul | Ort | Zweck | Status |
 |---|---|---|---|
-| `Core` | Basis | Modulsystem, Event-Dispatcher, SavedVariables, Optionen, Selbsttest, Erweiterungs-API, Ingame-Testsession `/fbr test` (`TestSession.lua`, Punkte in `TestSessionData.lua` = `docs/testsession-checkliste.md`, Entwicklermodus) | umgesetzt |
+| `Core` | Basis | Modulsystem, Event-Dispatcher, SavedVariables, Optionen, Selbsttest, Erweiterungs-API, Ingame-Testsession `/fbr test` (`TestSession.lua`, Punkte in `TestSessionData.lua` = `docs/testsession-checkliste.md`, Entwicklermodus), **Fehlerprotokoll + Fehlerbericht** (`Diagnostics.lua`: eigene Fehler anonymisiert und zusammengefasst in `ForeverButRetailDB.diagnostics`, Modul aus dem Dateipfad, BugGrabber-Import ohne Doppelzählung; `Report.lua`: `/fbr report` Kopiertext mit Versionen/Modulen/Fremd-Addons/Fehlern, Chat-Hinweis einmal je Sitzung, Fehlerzahl in `/fbr list` und im Modul-Tooltip der Optionen, Abschalt-Knöpfe je fehlerhaftem Modul, **Fehlerbremse** (Opt-in `ui.errorBrake`: 50 Fehler je Sitzung → Modul bis `/reload` aus, `module.braked`)) | umgesetzt, ingame ungetestet |
 | `Bars` | Basis | Retail-Look für Aktionsleisten, Begleiter/Haltung, Taschen, Mikromenü, XP-Leiste – originale Retail-Grafik aus dem Client (`Data/RetailAtlas.lua`), eigene Texturen als Rückfall | umgesetzt, ingame bestätigt |
 | `Frames` | Basis | Retail-Grafik für Einheitenfenster, Zauberleiste, Minimap (inkl. Retail-Anordnung der Knöpfe), Taschen, Blizzard-Fenster inkl. Gruppensuche/`LFGParentFrame` (`Windows.lua`, Metallrahmen über `NineSlice.lua`) | umgesetzt, ingame ungetestet |
 | `Setup` | Basis | Retail-Layout automatisch, Komfort-CVars, Begrüßung | umgesetzt, Layout bestätigt |
@@ -121,7 +121,11 @@ comfyUi/            # Basis, wird als AddOns\ForeverButRetail ausgeliefert (tool
 - **Geschützte Frames** (Aktionsleisten, Unitframes, Gruppen-Frames) nie im Kampf bewegen, skalieren, anzeigen/verstecken oder neu parenten.
 - Texturen, Farben und Fonts setzen ist erlaubt – deshalb Reskin statt Rebuild.
 - Alles Layout-Relevante nur außerhalb des Kampfes; bei `InCombatLockdown()` auf `PLAYER_REGEN_ENABLED` verschieben.
-- Keine Blizzard-Funktionen überschreiben. Nur `hooksecurefunc` bzw. `HookScript` verwenden.
+- Keine Blizzard-Funktionen überschreiben. Nur `hooksecurefunc` bzw. `HookScript` verwenden – und zwar über
+  `ns:Hook([tabelle,] name, fn)` / `ns:HookScript(frame, script, fn)` (Core/Init.lua): die laufen über `SafeCall`, ein
+  Fehler in unserem Hook landet im Fehlerprotokoll (`/fbr report`) und bricht Blizzards aufrufenden Code nicht ab.
+  Ebenso Timer und OnUpdate: `ns:After`/`ns:NewTicker` statt `C_Timer.After`/`NewTicker`, `ns:SetScript(frame, "OnUpdate", fn)`
+  statt `frame:SetScript` (ein fehlerhaftes OnUpdate stoppt sich, statt jeden Frame denselben Fehler zu werfen).
 - Keine globalen Blizzard-Tabellen verändern.
 - **Weltkarte nicht unnötig anfassen** (BugGrabber 2026-12-02): `SetScale`/`SetPoint`/`PlayerMovementFrameFader.AddDeferredFrame` auf `WorldMapFrame` aus Addon-Code machen Blizzards Karten-Refresh unsauber (Taint) – öffnet man die Karte danach im Kampf, wird `SetPassThroughButtons` der Quest-Pins blockiert. Nur ändern, wenn der Nutzer vom Standard abweicht, nie im Kampf (MapAdjust).
 - Verbotene (forbidden) Frames beim Durchlaufen von `GetChildren` überspringen (`frame:IsForbidden()`), z.B. im Handelsfenster.
@@ -227,7 +231,8 @@ Die Version steht **nur** in den TOCs (`## Version`), für Basis und alle Erweit
   = luacheck mit den WoW-Globals der Forever-API. Fängt Lua-/API-/Taint-Fehler früh ab, ersetzt aber keinen Ingame-Test
   (kein Rendering). Neue Features bekommen ein Szenario in `tools/sim/scenarios/` (siehe `tools/sim/README.md`).
 - **Ingame-Testsession:** `/fbr test` (Entwicklermodus) – Checkliste mit Ja/Nein/Notiz, Antworten in
-  `ForeverButRetailDB.testSession`; Auswertung `tools/read-testsession.sh <SavedVariables/ForeverButRetail.lua>`.
+  `ForeverButRetailDB.testSession`; Auswertung `tools/read-testsession.sh <SavedVariables/ForeverButRetail.lua>` (mit Fehlerprotokoll; allein
+  `tools/read-report.sh`).
   Neue Erweiterung → Stichprobenpunkt in `Core/TestSessionData.lua` und `docs/testsession-checkliste.md` (der Simulator
   meldet Module ohne Testpunkt).
 - Jede Änderung im Ergebnis mit kurzer Test-Anleitung abschließen (was ingame prüfen, welcher Slash-Command).

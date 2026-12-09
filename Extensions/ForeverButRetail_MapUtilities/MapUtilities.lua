@@ -189,7 +189,7 @@ local function CreateCoordBar()
     end
     bar.text:SetPoint("CENTER")
     bar.elapsed = 0
-    bar:SetScript("OnUpdate", function(self, elapsed)
+    ns:SetScript(bar, "OnUpdate", function(self, elapsed)
         self.elapsed = self.elapsed + elapsed
         if self.elapsed < COORD_INTERVAL then
             return

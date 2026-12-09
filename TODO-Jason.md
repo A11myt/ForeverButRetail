@@ -39,6 +39,10 @@ oder die nur ingame gehen. Ingame-Fragen im Detail: [docs/questions.md](docs/que
 - [ ] **Profile / Import-Export** der Einstellungen (release.md 11, ROADMAP „Danach“): als nächstes Vorhaben
       freigeben? „Alles zurücksetzen“ ist inzwischen umgesetzt (setzt nur Einstellungen zurück, keine Daten).
 
+- [ ] **Issue-Vorlage „Bug report“** (Entwurf `docs/ci/bug_report.yml`, 2026-12-08): bittet um den Text aus `/fbr report`
+      (Versionen, Module, Namen der anderen Addons, letzte Fehler – ohne Charaktername/Realm/Pfade). Datenschutz-Hinweis
+      ok? Dann nach `.github/ISSUE_TEMPLATE/bug_report.yml` kopieren (oder mir „ja“ sagen).
+
 - [ ] **PowerShell auf der claude-box?** Die `.ps1`-Werkzeuge (`lint.ps1`, `shot-session.ps1`, `deploy.ps1` …) kann ich auf
       Linux nicht einmal auf Syntaxfehler prüfen. Ohne sudo ginge `dotnet tool install --global PowerShell` (.NET 10 ist
       da) – das wollte ich nicht ungefragt installieren (2026-12-07). Freigeben? Dann ergänze ich in `tools/sim/lint.sh`

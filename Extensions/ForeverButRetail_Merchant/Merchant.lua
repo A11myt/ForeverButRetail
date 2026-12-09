@@ -104,7 +104,7 @@ local function Repair()
     end
     RepairAllItems(true)
     -- Not enough guild funds or daily limit: something is still broken afterwards.
-    C_Timer.After(GUILD_REPAIR_WAIT, function()
+    ns:After(GUILD_REPAIR_WAIT, function()
         if RepairCost() < cost then
             Report(L["Merchant_RepairedGuild"], Money(cost - RepairCost()))
         end
@@ -148,7 +148,7 @@ local function SellBatch(junk, index, sold, earned)
         end
     end
     if last < #junk then
-        C_Timer.After(SELL_STEP, function()
+        ns:After(SELL_STEP, function()
             SellBatch(junk, last + 1, sold, earned)
         end)
     elseif sold > 0 then
@@ -225,7 +225,7 @@ local function BuyStep(plan, step, bought, spent)
     else
         step = step + 1
     end
-    C_Timer.After(BUY_STEP, function()
+    ns:After(BUY_STEP, function()
         BuyStep(plan, step, bought, spent)
     end)
 end
@@ -294,7 +294,7 @@ local function OnMerchantShow()
     end
     if Merchant.db.restock then
         -- After repair so the repair bill is paid first and the money check below sees the rest.
-        C_Timer.After(GUILD_REPAIR_WAIT + 0.2, function()
+        ns:After(GUILD_REPAIR_WAIT + 0.2, function()
             if merchantOpen then
                 Restock()
             end

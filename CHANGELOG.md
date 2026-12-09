@@ -2,6 +2,15 @@
 
 ## 0.6.1 (beta, in Arbeit)
 
+- **Bug report** (`/fbr report`, button on the main settings page): one text to copy into an issue – versions,
+  enabled modules, other add-ons and ForeverButRetail's recent errors, without character name, realm or paths.
+  Errors are kept across /reload (repeats counted, with the module they came from; BugGrabber's finds included),
+  `/fbr list` shows the error count per module, and one chat line per session points to the report (can be turned off).
+  Module tooltips in the settings show their error count; the report window has a button to switch off a failing
+  module. Optional **error brake** (off by default): a module with 50 errors in one session switches itself off
+  until /reload.
+- An error in one of ForeverButRetail's hooks no longer breaks the Blizzard window it hooks into. Errors in timers and
+  frame updates are logged too; a frame update that fails stops instead of repeating the error every frame.
 - New extension **Statistics**: a Retail-style statistics window (`/fbr stats`) counting gold from quests,
   gold looted, vendor spending, quests completed, zones visited, flights, deaths, enemies slain, levels,
   biggest hit, honorable kills and items looted – per character and account-wide. Counts from install

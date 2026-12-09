@@ -83,6 +83,8 @@ function ns:SetModuleEnabled(name, enabled)
     end
     module.db.enabled = enabled and true or false
     module.failed = nil
+    -- An explicit choice also lifts the error brake (Core/Report.lua) and starts its count afresh.
+    module.braked, module.sessionErrors = nil, 0
     if enabled then
         self:EnableModule(name)
     else

@@ -19,6 +19,7 @@ Core\RetailArt.lua
 Core\Events.lua
 Core\Combat.lua
 Core\DB.lua
+Core\Diagnostics.lua
 Core\ItemSeed.lua
 Core\QuestRewardSeed.lua
 Core\ItemDB.lua
@@ -29,6 +30,7 @@ Core\Options.lua
 Core\Compat.lua
 Core\Slash.lua
 Core\Reset.lua
+Core\Report.lua
 Core\SelfTest.lua
 Core\TestSessionData.lua
 Core\TestSession.lua

@@ -303,7 +303,7 @@ local function OnUserWaypointUpdated()
         local d = Markers:Distance(active)
         if db.autoNext and d and d <= math.max(db.arriveYards, CLIENT_ARRIVE_YARDS) then
             -- Not inside Blizzard's own clear: set the next pin a frame later.
-            C_Timer.After(0, function()
+            ns:After(0, function()
                 ns:SafeCall(Arrive, active)
             end)
         else
@@ -331,7 +331,7 @@ local function OnUserWaypointUpdated()
     Markers:RefreshAll()
     -- Blizzard's Ctrl+click turns following off right after setting the pin; the new marker should be
     -- followed (diamond, distance, arrival time).
-    C_Timer.After(0, function()
+    ns:After(0, function()
         if Markers.enabled and db.activeID == marker.id and C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
             C_SuperTrack.SetSuperTrackedUserWaypoint(true)
         end
@@ -498,7 +498,7 @@ function Markers:OnEnable()
     ns:RegisterEvent("USER_WAYPOINT_UPDATED", self, OnUserWaypointUpdated)
     ns:RegisterSlashCommand("way", OnSlash)
     ns:RegisterSlashCommand("marker", OnSlash)
-    ticker = ticker or C_Timer.NewTicker(TICK, function()
+    ticker = ticker or ns:NewTicker(TICK, function()
         if Markers.enabled then
             ns:SafeCall(Tick)
         end

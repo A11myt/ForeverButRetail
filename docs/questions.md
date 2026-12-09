@@ -13,7 +13,8 @@ Fehler zeigt BugSack; einfach „Fehler in Block X“ sagen, den Text lese ich a
 [testsession-checkliste.md](testsession-checkliste.md) als Fenster (Basis + je ein Punkt pro Erweiterung, ≈ 30 min), mit
 Hinweisen je Punkt und Chat-Erinnerung, sobald z. B. ein Händler offen ist. Am Ende `/reload` und „Testsession fertig“ schreiben
 oder die **Kurzantwort** (Knopf unten rechts, `/fbr test summary`) schicken; die Antworten lese ich mit
-`tools/read-testsession.sh` aus den SavedVariables.
+`tools/read-testsession.sh` aus den SavedVariables – dahinter steht automatisch das Fehlerprotokoll (`/fbr report`;
+allein: `tools/read-report.sh`). Ein Fehler-Screenshot ist also nicht mehr nötig, `/reload` reicht.
 
 ### Kurzfassung – 15 Punkte, ≈ 30 min (zuerst die Basis)
 

@@ -24,7 +24,7 @@ local function ScheduleRefresh()
         return
     end
     refreshPending = true
-    C_Timer.After(REFRESH_DELAY, function()
+    ns:After(REFRESH_DELAY, function()
         refreshPending = false
         Journal:RefreshWindow()
     end)

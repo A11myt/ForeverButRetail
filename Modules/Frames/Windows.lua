@@ -55,7 +55,7 @@ local function WatchWindow(frame)
         return
     end
     frame.comfyWindowHooked = true
-    frame:HookScript("OnShow", OnShow)
+    ns:HookScript(frame, "OnShow", OnShow)
 end
 
 local function ApplyWindows(names)

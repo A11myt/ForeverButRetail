@@ -156,13 +156,13 @@ function Tooltips:OnEnable()
     end)
     -- Only the colour is set here; the value can be secret and is never read.
     if HealthBar_OnValueChanged then
-        hooksecurefunc("HealthBar_OnValueChanged", function(bar)
+        ns:Hook("HealthBar_OnValueChanged", function(bar)
             if barColor and bar == GameTooltip.StatusBar and Tooltips.enabled and Tooltips.db.classColor then
                 bar:SetStatusBarColor(barColor.r, barColor.g, barColor.b)
             end
         end)
     end
-    GameTooltip:HookScript("OnTooltipCleared", function()
+    ns:HookScript(GameTooltip, "OnTooltipCleared", function()
         barColor = nil
     end)
 end

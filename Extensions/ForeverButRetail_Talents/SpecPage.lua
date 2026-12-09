@@ -449,7 +449,7 @@ local function ScheduleRefresh()
         return
     end
     refreshPending = true
-    C_Timer.After(0, function()
+    ns:After(0, function()
         refreshPending = false
         ns:SafeCall(Refresh)
     end)
@@ -588,7 +588,7 @@ end
 
 -- TalentsUI creates its bar one frame after the window shows; look a moment later.
 local function ScheduleAttach()
-    C_Timer.After(0.1, function()
+    ns:After(0.1, function()
         ns:SafeCall(AttachSpecButton)
     end)
 end
@@ -601,7 +601,7 @@ local function InstallTalentFrameHook()
         return
     end
     installed = true
-    talentsFrame:HookScript("OnShow", ScheduleAttach)
+    ns:HookScript(talentsFrame, "OnShow", ScheduleAttach)
     if talentsFrame:IsVisible() then
         ScheduleAttach()
     end
@@ -619,7 +619,7 @@ else
 end
 
 -- Keeps the page in sync when the path is chosen elsewhere (bar in the talent window, slash).
-hooksecurefunc(Talents, "SetPreset", ScheduleRefresh)
+ns:Hook(Talents, "SetPreset", ScheduleRefresh)
 
 -- "/fbr talents" has no hook for sub-commands, so the page gets its own command.
 ns:RegisterSlashCommand("spec", function()
