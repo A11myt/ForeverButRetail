@@ -86,7 +86,20 @@ local function OnQuestDetail()
     if Paused() then
         return
     end
-    if AutoQuest.db.accept and AcceptQuest then
+    if not AutoQuest.db.accept then
+        return
+    end
+    -- PvP-flagging quests need Blizzard's confirmation (CONFIRM_ACCEPT_PVP_QUEST): leave them to the player.
+    if QuestFlagsPVP and QuestFlagsPVP() then
+        return
+    end
+    -- Auto-accept quests (QuestGetAutoAccept) are already taken; Blizzard's button only acknowledges them
+    -- (QuestDetailAcceptButton_OnClick in Mainline/QuestFrame.lua) – AcceptQuest would be wrong there.
+    if QuestGetAutoAccept and QuestGetAutoAccept() then
+        if AcknowledgeAutoAcceptQuest then
+            AcknowledgeAutoAcceptQuest()
+        end
+    elseif AcceptQuest then
         AcceptQuest()
     end
 end

@@ -235,11 +235,14 @@ function Chat:OnEnable()
     end
 
     -- A registered handler marks the link as handled, so Blizzard does not open an empty item tooltip.
-    if LinkUtil and LinkUtil.RegisterLinkHandler and LinkUtil.IsLinkHandlerRegistered
-        and not LinkUtil.IsLinkHandlerRegistered("url") then
-        LinkUtil.RegisterLinkHandler("url", function(link)
-            OpenUrlLink(link)
-        end)
+    -- If another chat add-on already owns the "url" link type, its handler opens our links too; hooking
+    -- SetItemRef on top of it would show a second copy box for every click.
+    if LinkUtil and LinkUtil.RegisterLinkHandler and LinkUtil.IsLinkHandlerRegistered then
+        if not LinkUtil.IsLinkHandlerRegistered("url") then
+            LinkUtil.RegisterLinkHandler("url", function(link)
+                OpenUrlLink(link)
+            end)
+        end
     else
         ns:Hook("SetItemRef", OpenUrlLink)
     end
